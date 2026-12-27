@@ -1,0 +1,1447 @@
+<!doctype html>
+<html lang="ko" data-wide data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F3F5F9">
+<title>[7호기 베타] 시트 협업 결정함</title>
+<script>
+(function(){
+  try{
+    var t = localStorage.getItem('s7_theme');
+    if(t !== 'light' && t !== 'dark'){
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+  }catch(e){}
+})();
+</script>
+<style>
+/* ===== 3-tier surfaces: ground -> card -> fill ===== */
+:root{
+  color-scheme: light;
+  --ground:#F3F5F9;
+  --card:#FFFFFF;
+  --fill:#ECEFF5;
+  --fill-hi:#D9E0EA;
+  --text:#111827;
+  --quiet:#48546A;
+  --faint:#5E6A7F;
+  --key:#1F4FD6;
+  --on-key:#FFFFFF;
+  --key-ink:#17368F;
+  --key-soft:#E5EDFD;
+  --sel-bg:#E5EDFD;
+  --sel-ring:#1F4FD6;
+  --sel-ink:#12307F;
+  --ok-ink:#0A5C39;
+  --ok-soft:#DCF2E6;
+  --warn-ink:#6B4200;
+  --warn-soft:#FAECC4;
+  --danger:#A8241B;
+  --danger-soft:#FBE7E3;
+  --focus:#1F4FD6;
+  --toast-bg:#111827;
+  --toast-text:#FFFFFF;
+  --scrim: rgb(12 18 30 / .48);
+  --shadow: 0 12px 34px rgb(12 18 30 / .22);
+}
+html[data-theme="dark"]{
+  color-scheme: dark;
+  --ground:#0D1117;
+  --card:#161B24;
+  --fill:#212836;
+  --fill-hi:#33405A;
+  --text:#F1F4FA;
+  --quiet:#B4BDCD;
+  --faint:#98A3B6;
+  --key:#8BABFF;
+  --on-key:#0A1230;
+  --key-ink:#C6D5FF;
+  --key-soft:#1B2949;
+  --sel-bg:#1C2C52;
+  --sel-ring:#8BABFF;
+  --sel-ink:#DEE8FF;
+  --ok-ink:#7CE2B1;
+  --ok-soft:#123323;
+  --warn-ink:#F5C86A;
+  --warn-soft:#392B0C;
+  --danger:#FF9D93;
+  --danger-soft:#3B1916;
+  --focus:#9BB8FF;
+  --toast-bg:#F1F4FA;
+  --toast-text:#0D1117;
+  --scrim: rgb(0 0 0 / .6);
+  --shadow: 0 14px 38px rgb(0 0 0 / .55);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--ground); color:var(--text);
+  font-size:15px; line-height:1.5;
+  font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  font-variant-numeric:tabular-nums; word-break:keep-all; overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent;
+  transition:background .2s, color .2s;
+}
+body.lock{overflow:hidden}
+[hidden]{display:none !important}
+button,a,input,select,textarea{font:inherit; color:inherit}
+button{cursor:pointer}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+ul,ol{list-style:none; padding:0}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.wrap{max-width:560px; margin:0 auto; padding:14px 16px calc(36px + env(safe-area-inset-bottom))}
+
+/* ===== Header ===== */
+.top{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:4px 2px 12px}
+.brand{min-width:0}
+.beta-tag{display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.01em; color:var(--key-ink); background:var(--key-soft); padding:3px 9px; border-radius:999px; line-height:1.35}
+.top h1{margin:6px 0 0; font-size:21px; line-height:1.25; font-weight:800; letter-spacing:-.025em}
+.promise{margin:3px 0 0; font-size:13px; color:var(--quiet); font-weight:600; letter-spacing:-.01em}
+.top-actions{display:flex; gap:8px; flex:0 0 auto}
+.icon-btn{width:44px; height:44px; border:0; border-radius:14px; background:var(--card); color:var(--text); display:grid; place-items:center; transition:transform .12s ease-out, background .15s}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn svg{width:20px; height:20px}
+html[data-theme="dark"] .ic-sun{display:none}
+html:not([data-theme="dark"]) .ic-moon{display:none}
+
+/* ===== Tabs ===== */
+.tabbar{position:sticky; top:0; z-index:30; background:var(--ground); margin:0 -16px; padding:6px 16px 10px}
+.tabs{display:flex; background:var(--card); border-radius:999px; padding:4px; gap:4px}
+.tab{flex:1; min-height:46px; border:0; border-radius:999px; background:transparent; color:var(--quiet); font-size:14.5px; font-weight:700; letter-spacing:-.01em; transition:transform .12s ease-out, background .15s, color .15s}
+.tab[aria-selected="true"]{background:var(--key); color:var(--on-key)}
+.tab:active{transform:scale(.98)}
+.panel{padding-top:4px}
+
+/* ===== Sample bar ===== */
+.sample-bar{display:flex; align-items:center; gap:10px; background:var(--card); border-radius:16px; padding:12px 14px; margin-top:6px}
+.sample-pill{flex:0 0 auto; background:var(--key); color:var(--on-key); font-size:12.5px; font-weight:800; padding:5px 10px; border-radius:999px; line-height:1.3; white-space:nowrap}
+.sample-bar.real .sample-pill{background:var(--warn-soft); color:var(--warn-ink)}
+.sample-text{margin:0; font-size:13px; line-height:1.45; color:var(--quiet); font-weight:500}
+
+/* ===== Summary ===== */
+.summary{padding:20px 2px 4px}
+.summary-title{margin:0; font-size:22px; line-height:1.32; font-weight:800; letter-spacing:-.025em; text-wrap:balance}
+.summary-meta{margin:7px 0 0; font-size:14px; color:var(--quiet); font-weight:500}
+.summary-meta b{color:var(--text); font-weight:700}
+.summary-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:10px}
+.state-pill{display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 14px; border:0; border-radius:999px; font-size:13px; font-weight:700; letter-spacing:-.01em; transition:transform .12s ease-out}
+.state-pill:active{transform:scale(.97)}
+.state-pill .dot{width:8px; height:8px; border-radius:50%; flex:0 0 auto}
+.state-pill.warn{background:var(--warn-soft); color:var(--warn-ink)}
+.state-pill.warn .dot{background:var(--warn-ink)}
+.state-pill.ok{background:var(--ok-soft); color:var(--ok-ink)}
+.state-pill.ok .dot{background:var(--ok-ink)}
+.pill-hint{font-size:12px; color:var(--faint)}
+
+/* ===== Cards ===== */
+.stack{display:flex; flex-direction:column; gap:12px; margin-top:14px}
+.card{background:var(--card); border-radius:20px; padding:18px}
+.item-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.item-id{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12px; font-weight:700; color:var(--quiet)}
+.item-kind{font-size:12px; font-weight:700; color:var(--warn-ink); background:var(--warn-soft); padding:3px 8px; border-radius:8px; line-height:1.35}
+.badge{margin-left:auto; font-size:12px; font-weight:700; padding:5px 10px; border-radius:999px; line-height:1.35; white-space:nowrap}
+.badge.neutral{background:var(--fill-hi); color:var(--text)}
+.badge.sent{background:var(--warn-soft); color:var(--warn-ink)}
+.badge.done{background:var(--ok-soft); color:var(--ok-ink)}
+.badge.info{background:var(--key-soft); color:var(--key-ink)}
+.badge.warn{background:var(--warn-soft); color:var(--warn-ink)}
+.badge.ok{background:var(--ok-soft); color:var(--ok-ink)}
+.item-title{margin:12px 0 0; font-size:18px; line-height:1.42; font-weight:700; letter-spacing:-.02em; text-wrap:balance}
+.item-detail{margin:6px 0 0; font-size:14.5px; line-height:1.55; color:var(--quiet)}
+
+/* options */
+.options{display:flex; flex-direction:column; gap:8px; margin-top:14px}
+.option{display:flex; align-items:center; gap:10px; width:100%; min-height:52px; padding:10px 14px; border:0; border-radius:12px; background:var(--fill); color:var(--text); font-size:15px; font-weight:600; letter-spacing:-.01em; text-align:left; line-height:1.4; transition:transform .12s ease-out, background .15s}
+.option:active{transform:scale(.985)}
+.option .opt-key{flex:0 0 auto; font-weight:800; color:var(--quiet); font-size:15px}
+.option .opt-text{flex:1; min-width:0}
+.option .opt-check{flex:0 0 auto; width:20px; height:20px; color:var(--sel-ring); opacity:0}
+.option[aria-checked="true"]{background:var(--sel-bg); box-shadow:inset 0 0 0 2px var(--sel-ring); color:var(--sel-ink)}
+.option[aria-checked="true"] .opt-key{color:var(--sel-ink)}
+.option[aria-checked="true"] .opt-check{opacity:1}
+.option:disabled{opacity:.7}
+.hint{margin:10px 0 0; font-size:13px; font-weight:700; color:var(--warn-ink)}
+
+/* buttons */
+.acts{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px}
+.acts.single{grid-template-columns:1fr}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:48px; padding:8px 12px; border:0; border-radius:14px; font-size:14px; font-weight:700; letter-spacing:-.01em; line-height:1.3; text-align:center; text-decoration:none; cursor:pointer; transition:transform .12s ease-out, background .15s}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--key); color:var(--on-key)}
+.btn.secondary{background:var(--fill); color:var(--text)}
+.btn[disabled]{background:var(--fill); color:var(--quiet); transform:none; cursor:default}
+.btn[disabled].done{background:var(--ok-soft); color:var(--ok-ink)}
+.btn.big{min-height:54px; font-size:15.5px; border-radius:16px; width:100%}
+.notice{margin-top:14px; background:var(--fill); border-radius:12px; padding:12px 14px}
+.notice-text{margin:0; font-size:13.5px; font-weight:600; line-height:1.5; color:var(--text)}
+.notice-meta{margin:4px 0 0; font-size:12px; color:var(--quiet); line-height:1.45}
+
+/* ===== Receipt ===== */
+.receipt{padding:0}
+.rcpt-head{display:flex; align-items:flex-start; gap:10px; width:100%; padding:18px; border:0; background:transparent; color:inherit; text-align:left; border-radius:20px; transition:transform .12s ease-out}
+.rcpt-head:active{transform:scale(.99)}
+.rcpt-main{flex:1; min-width:0}
+.rcpt-label{display:block; font-size:12px; font-weight:700; color:var(--quiet); letter-spacing:-.01em}
+.rcpt-title{display:block; margin-top:4px; font-size:16px; font-weight:700; line-height:1.42; letter-spacing:-.015em}
+.rcpt-meta{display:block; margin-top:4px; font-size:13px; color:var(--quiet); line-height:1.45}
+.rcpt-side{display:flex; align-items:center; gap:6px; flex:0 0 auto; padding-top:2px}
+.rcpt-chev{width:20px; height:20px; color:var(--quiet); transition:transform .16s ease-out}
+.rcpt-head[aria-expanded="true"] .rcpt-chev{transform:rotate(180deg)}
+.rcpt-body{padding:0 18px 18px}
+.rcpt-list{display:flex; flex-direction:column; gap:8px}
+.rcpt{background:var(--fill); border-radius:12px; padding:13px 14px}
+.rcpt-top{display:flex; align-items:flex-start; gap:8px}
+.rcpt-name{flex:1; min-width:0; font-size:14.5px; font-weight:600; line-height:1.45; letter-spacing:-.01em}
+.rcpt .rcpt-meta{margin-top:4px}
+.rcpt-tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.tag{display:inline-block; font-size:12px; font-weight:700; line-height:1.4; padding:4px 9px; border-radius:8px; background:var(--warn-soft); color:var(--warn-ink)}
+.rcpt-legend{margin:12px 2px 0; font-size:12px; line-height:1.55; color:var(--quiet)}
+
+/* ===== Bottom actions ===== */
+.bottom-actions{margin-top:22px; display:flex; flex-direction:column; gap:10px}
+.btn-sub{margin:-2px 0 6px; text-align:center; font-size:12.5px; color:var(--quiet); line-height:1.5}
+
+/* ===== Token ring preview ===== */
+.ring-sec{margin-top:16px}
+.ring-toggle{display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:0 16px 0 10px; border:0; border-radius:999px; background:var(--card); color:var(--quiet); font-size:13px; font-weight:700; letter-spacing:-.01em}
+.ring-toggle[aria-checked="true"]{background:var(--key-soft); color:var(--key-ink)}
+.ring-switch{width:34px; height:20px; border-radius:999px; background:var(--fill-hi); position:relative; flex:0 0 auto; transition:background .15s}
+.ring-switch::after{content:""; position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:50%; background:var(--card); transition:transform .16s ease-out}
+.ring-toggle[aria-checked="true"] .ring-switch{background:var(--key)}
+.ring-toggle[aria-checked="true"] .ring-switch::after{transform:translateX(14px); background:var(--on-key)}
+.ring-caption{margin:8px 2px 0; font-size:12px; color:var(--quiet); line-height:1.5}
+.rings{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px}
+.ring-card{display:flex; align-items:center; gap:10px; background:var(--card); border-radius:16px; padding:12px 11px; min-width:0}
+.ring-viz{flex:0 0 auto; width:42px; height:42px; position:relative}
+.ring-viz svg{width:42px; height:42px; transform:rotate(-90deg); display:block}
+.ring-track{fill:none; stroke:var(--fill-hi); stroke-width:5}
+.ring-bar{fill:none; stroke:var(--key); stroke-width:5; stroke-linecap:round}
+.ring-viz.unknown .ring-track{stroke-dasharray:3 4}
+.ring-val{position:absolute; inset:0; display:grid; place-items:center; font-size:11px; font-weight:800; color:var(--quiet)}
+.ring-info{min-width:0; flex:1}
+.ring-name{display:block; font-size:12.5px; font-weight:700; color:var(--quiet); line-height:1.3}
+.ring-pct{display:block; font-size:20px; font-weight:800; letter-spacing:-.02em; line-height:1.25}
+.ring-sub{display:block; margin-top:2px; font-size:11.5px; color:var(--quiet); line-height:1.4}
+.foot-note{margin:22px 4px 0; font-size:12px; color:var(--quiet); line-height:1.55; text-align:center}
+
+/* ===== Team onboarding ===== */
+.team-hero{padding:14px 2px 2px}
+.team-hero h2{margin:0; font-size:22px; line-height:1.34; font-weight:800; letter-spacing:-.025em; text-wrap:balance}
+.lead{margin:8px 0 0; font-size:14.5px; color:var(--quiet); line-height:1.55}
+.note-det{margin-top:10px}
+.note-det summary{min-height:44px; display:flex; align-items:center; font-size:13.5px; font-weight:700; color:var(--key-ink); cursor:pointer; list-style:none}
+.note-det summary::-webkit-details-marker{display:none}
+.note-det summary::after{content:""; width:7px; height:7px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg); margin-left:7px; flex:0 0 auto; transition:transform .16s}
+.note-det[open] summary::after{transform:rotate(-135deg)}
+.note-det p{margin:0 0 6px; font-size:13.5px; color:var(--quiet); line-height:1.6; background:var(--card); padding:13px 14px; border-radius:12px}
+.team-progress{margin:12px 2px 0; font-size:13px; font-weight:600; color:var(--quiet)}
+.team-progress b{color:var(--text); font-weight:800}
+.steps{display:flex; flex-direction:column; gap:12px; margin-top:10px}
+.step-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.step-num{width:26px; height:26px; border-radius:50%; background:var(--key); color:var(--on-key); display:grid; place-items:center; font-size:13px; font-weight:800; flex:0 0 auto}
+.step.is-done .step-num{background:var(--ok-soft); color:var(--ok-ink)}
+.step-head h3{margin:0; font-size:16.5px; font-weight:700; letter-spacing:-.015em; line-height:1.35; flex:1; min-width:0}
+.step-state{font-size:12px; font-weight:700; padding:4px 9px; border-radius:999px; background:var(--fill-hi); color:var(--text); white-space:nowrap}
+.step.is-done .step-state{background:var(--ok-soft); color:var(--ok-ink)}
+.step-desc{margin:10px 0 0; font-size:14px; color:var(--quiet); line-height:1.55}
+.sub-h{margin:18px 0 0; font-size:14.5px; font-weight:700; letter-spacing:-.015em; line-height:1.4}
+.sub-desc{margin:4px 0 0; font-size:13px; color:var(--quiet); line-height:1.5}
+.choice-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px}
+.choice{display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:2px; width:100%; min-height:58px; padding:10px 12px; border:0; border-radius:12px; background:var(--fill); color:var(--text); text-align:left; font-size:14px; font-weight:700; letter-spacing:-.01em; line-height:1.35; transition:transform .12s ease-out}
+.choice small{font-size:12px; font-weight:600; color:var(--quiet)}
+.choice[aria-checked="true"]{background:var(--sel-bg); box-shadow:inset 0 0 0 2px var(--sel-ring); color:var(--sel-ink)}
+.choice[aria-checked="true"] small{color:var(--sel-ink)}
+.choice:active{transform:scale(.98)}
+.choice-note{margin:10px 0 0; background:var(--fill); border-radius:12px; padding:11px 13px; font-size:13px; line-height:1.55; color:var(--quiet)}
+.choice-note.warn{background:var(--warn-soft); color:var(--warn-ink); font-weight:600}
+.preset-list{display:flex; flex-direction:column; gap:8px; margin-top:10px}
+.preset{display:flex; flex-direction:column; align-items:flex-start; gap:1px; width:100%; min-height:58px; padding:11px 14px; border:0; border-radius:12px; background:var(--fill); color:var(--text); text-align:left; transition:transform .12s ease-out}
+.preset:active{transform:scale(.985)}
+.preset b{font-size:15px; font-weight:700; letter-spacing:-.01em}
+.preset span{font-size:13px; color:var(--quiet); font-weight:500}
+.preset[aria-checked="true"]{background:var(--sel-bg); box-shadow:inset 0 0 0 2px var(--sel-ring); color:var(--sel-ink)}
+.preset[aria-checked="true"] span{color:var(--sel-ink)}
+.preset-hint{margin:10px 2px 0; font-size:13px; color:var(--quiet); line-height:1.5}
+.preset-detail{margin-top:14px}
+.pd-cap{margin:0 0 6px; font-size:12px; font-weight:700; color:var(--quiet)}
+.pd-cap.mt{margin-top:14px}
+.mini-rows{display:flex; flex-direction:column; gap:9px}
+.mini-rows li{display:flex; align-items:baseline; justify-content:space-between; gap:10px}
+.mr-name{font-size:13.5px; font-weight:600; line-height:1.45; color:var(--text)}
+.mr-tag{flex:0 0 auto; font-size:11.5px; font-weight:700; color:var(--quiet); white-space:nowrap}
+.prompt-box{margin:0; background:var(--fill); border-radius:12px; padding:12px 14px; font-size:13.5px; line-height:1.6; color:var(--text); font-weight:500}
+.preset-detail .btn{margin-top:10px}
+.warn-line{margin:12px 0 0; background:var(--warn-soft); color:var(--warn-ink); border-radius:12px; padding:11px 13px; font-size:13.5px; font-weight:600; line-height:1.55}
+.step .btn.big{margin-top:12px}
+.check-list{display:flex; flex-direction:column; gap:8px; margin-top:12px}
+.check-row{display:flex; align-items:center; gap:12px; width:100%; min-height:56px; padding:10px 12px; border:0; border-radius:12px; background:var(--fill); text-align:left; color:var(--text); transition:transform .12s ease-out}
+.check-row:active{transform:scale(.985)}
+.check-box{width:22px; height:22px; border-radius:7px; border:1.5px solid var(--quiet); flex:0 0 auto; display:grid; place-items:center; color:transparent}
+.check-box svg{width:14px; height:14px}
+.check-row[aria-checked="true"] .check-box{background:var(--key); border-color:var(--key); color:var(--on-key)}
+.check-text{min-width:0; display:flex; flex-direction:column; gap:1px}
+.check-text b{font-size:14px; font-weight:700; line-height:1.4}
+.check-text small{font-size:12.5px; color:var(--quiet); line-height:1.4}
+.progress-line{margin:10px 0 0; font-size:13px; font-weight:700; color:var(--quiet)}
+.progress-line.done{color:var(--ok-ink)}
+.help h3{margin:0 0 2px; font-size:16.5px; font-weight:800; letter-spacing:-.015em}
+.help details p{margin:0 0 12px; font-size:13.5px; line-height:1.6; color:var(--quiet)}
+.help summary{min-height:48px; display:flex; align-items:center; font-size:14.5px; font-weight:700; cursor:pointer; list-style:none; letter-spacing:-.01em}
+.help summary::-webkit-details-marker{display:none}
+.help summary::before{content:""; width:7px; height:7px; border-right:2px solid var(--quiet); border-bottom:2px solid var(--quiet); transform:rotate(-45deg); margin-right:12px; flex:0 0 auto; transition:transform .16s}
+.help details[open] summary::before{transform:rotate(45deg)}
+
+/* ===== Sheets ===== */
+.scrim{position:fixed; inset:0; background:var(--scrim); z-index:60; opacity:0; pointer-events:none; transition:opacity .18s ease-out}
+.scrim.open{opacity:1; pointer-events:auto}
+.sheet{position:fixed; left:50%; bottom:0; width:100%; max-width:560px; max-height:88vh; overflow-y:auto; z-index:61; background:var(--card); border-radius:24px 24px 0 0; box-shadow:var(--shadow); padding:10px 18px calc(20px + env(safe-area-inset-bottom)); transform:translate(-50%, 104%); visibility:hidden; transition:transform .24s cubic-bezier(.22,.8,.3,1), visibility 0s linear .24s}
+.sheet.open{transform:translate(-50%, 0); visibility:visible; transition:transform .24s cubic-bezier(.22,.8,.3,1), visibility 0s}
+.grab{width:38px; height:4px; border-radius:99px; background:var(--fill-hi); margin:0 auto 12px}
+.sheet-head{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.sheet-head h2{font-size:19px; font-weight:800; letter-spacing:-.02em; line-height:1.3}
+.confirm-warn{margin:14px 0 0; background:var(--warn-soft); color:var(--warn-ink); border-radius:14px; padding:14px 15px; font-size:14.5px; font-weight:600; line-height:1.55}
+.confirm-note{margin:10px 0 0; font-size:13.5px; color:var(--quiet); line-height:1.55}
+.confirm-facts{margin-top:12px; background:var(--fill); border-radius:12px; padding:12px 14px; display:flex; flex-direction:column; gap:6px}
+.confirm-facts p{display:flex; justify-content:space-between; gap:10px; font-size:13.5px; color:var(--quiet)}
+.confirm-facts b{color:var(--text); font-weight:700}
+.confirm-sample{margin:10px 2px 0; font-size:12.5px; color:var(--quiet); line-height:1.5}
+.modal-acts{display:grid; grid-template-columns:1fr 1.5fr; gap:10px; margin-top:16px}
+.set-block{padding:12px 0}
+.set-row{display:flex; align-items:center; justify-content:space-between; gap:14px}
+.set-title{font-size:15px; font-weight:700; letter-spacing:-.01em; display:block; line-height:1.45}
+.set-desc{margin:5px 0 0; font-size:13px; line-height:1.55; color:var(--quiet)}
+.switch{width:56px; height:44px; min-width:56px; border:0; background:transparent; position:relative; padding:0; flex:0 0 auto}
+.switch::before{content:""; position:absolute; left:2px; right:2px; top:6px; bottom:6px; border-radius:999px; background:var(--fill-hi); transition:background .15s}
+.switch span{position:absolute; top:9px; left:5px; width:26px; height:26px; border-radius:50%; background:var(--card); transition:transform .16s ease-out; z-index:1}
+.switch[aria-checked="true"]::before{background:var(--key)}
+.switch[aria-checked="true"] span{transform:translateX(20px); background:var(--on-key)}
+.adv summary{min-height:44px; display:flex; align-items:center; font-size:14.5px; font-weight:700; cursor:pointer; list-style:none}
+.adv summary::-webkit-details-marker{display:none}
+.adv summary::after{content:""; width:7px; height:7px; border-right:2px solid var(--quiet); border-bottom:2px solid var(--quiet); transform:rotate(45deg); margin-left:8px; transition:transform .16s}
+.adv[open] summary::after{transform:rotate(-135deg)}
+.seg{display:flex; background:var(--fill); border-radius:999px; padding:4px; gap:4px; margin-top:10px}
+.seg button{flex:1; min-height:44px; border:0; border-radius:999px; background:transparent; color:var(--quiet); font-size:12.5px; font-weight:700; padding:0 4px; white-space:nowrap}
+.seg button[aria-checked="true"]{background:var(--key); color:var(--on-key)}
+.freq-warn{margin:10px 0 0; background:var(--warn-soft); color:var(--warn-ink); border-radius:12px; padding:11px 13px; font-size:13px; line-height:1.55; font-weight:600}
+.safety{margin-top:2px}
+#resetSampleBtn{margin-top:10px}
+
+/* ===== Toast ===== */
+.toast{position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom)); transform:translate(-50%, 10px); z-index:90; max-width:calc(100vw - 40px); width:max-content; background:var(--toast-bg); color:var(--toast-text); font-size:13.5px; font-weight:700; line-height:1.45; padding:12px 18px; border-radius:14px; text-align:center; opacity:0; pointer-events:none; transition:opacity .18s, transform .18s}
+.toast.show{opacity:1; transform:translate(-50%, 0)}
+
+@media (max-width:359px){
+  .wrap{padding-left:12px; padding-right:12px}
+  .tabbar{margin-left:-12px; margin-right:-12px; padding-left:12px; padding-right:12px}
+  .card{padding:16px}
+  .summary-title{font-size:20px}
+  .team-hero h2{font-size:20px}
+  .choice-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition:none !important}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/>
+    </symbol>
+    <symbol id="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>
+    </symbol>
+    <symbol id="ic-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 7h9M18 7h2M4 12h2M10 12h10M4 17h9M18 17h2"/>
+      <circle cx="15.5" cy="7" r="2.2"/><circle cx="7.5" cy="12" r="2.2"/><circle cx="15.5" cy="17" r="2.2"/>
+    </symbol>
+    <symbol id="ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+      <path d="M6 6l12 12M18 6 6 18"/>
+    </symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m5 12.5 4.2 4.2L19 6.8"/>
+    </symbol>
+    <symbol id="ic-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m6 9 6 6 6-6"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <span class="beta-tag">7호기 베타</span>
+      <h1>시트 협업 결정함</h1>
+      <p class="promise">앱은 주문서, 피클은 실행자</p>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="다크 모드로 바꾸기">
+        <svg class="ic-sun" aria-hidden="true"><use href="#ic-sun"/></svg>
+        <svg class="ic-moon" aria-hidden="true"><use href="#ic-moon"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="settingsBtn" aria-label="설정 열기">
+        <svg aria-hidden="true"><use href="#ic-sliders"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="tabbar">
+    <div class="tabs" role="tablist" aria-label="화면 고르기">
+      <button type="button" class="tab" role="tab" id="tabSheet" aria-controls="panelSheet" aria-selected="true" tabindex="0">결정함</button>
+      <button type="button" class="tab" role="tab" id="tabTeam" aria-controls="panelTeam" aria-selected="false" tabindex="-1">내 팀 만들기</button>
+    </div>
+  </div>
+
+  <main>
+    <!-- ================= 결정함 ================= -->
+    <section class="panel" id="panelSheet" role="tabpanel" aria-labelledby="tabSheet">
+
+      <div class="sample-bar" id="sampleBar">
+        <span class="sample-pill" id="samplePill">샘플 체험 · 0토큰</span>
+        <p class="sample-text" id="sampleText">로컬 미리보기야. 실제 시트나 피클 채팅으로는 아무것도 보내지 않아.</p>
+      </div>
+
+      <section class="summary" aria-label="오늘 요약">
+        <h2 class="summary-title">오늘 결정할 것 2개 · 막힌 일 1개</h2>
+        <p class="summary-meta">마지막 확인 <b id="lastCheck">07:03</b> · 다음 확인 <b>10:00</b></p>
+        <div class="summary-row">
+          <button type="button" class="state-pill warn" id="reservePill" aria-pressed="false" title="눌러서 예약 상태 미리보기">
+            <span class="dot" aria-hidden="true"></span><span id="reservePillText">예약 미등록 · 수동 확인만 가능</span>
+          </button>
+          <span class="pill-hint">눌러서 예약 상태 미리보기</span>
+        </div>
+      </section>
+
+      <div class="stack">
+
+        <!-- 결정 1 -->
+        <article class="card decision" id="cardD01" data-id="#D-01" data-state="none" data-has-choice="1">
+          <div class="item-head">
+            <span class="item-id">#D-01</span>
+            <span class="badge neutral" data-role="state">결정 전</span>
+          </div>
+          <h3 class="item-title">오늘 글 제목 2안 중 하나로 골라줘</h3>
+          <div class="options" role="radiogroup" aria-label="글 제목 2안">
+            <button type="button" class="option" role="radio" aria-checked="false" data-choice="A">
+              <span class="opt-key">A.</span> <span class="opt-text">단톡 토큰 그만 태우는 법</span>
+              <svg class="opt-check" aria-hidden="true"><use href="#ic-check"/></svg>
+            </button>
+            <button type="button" class="option" role="radio" aria-checked="false" data-choice="B">
+              <span class="opt-key">B.</span> <span class="opt-text">AI끼리 일하고 결과만 받는 법</span>
+              <svg class="opt-check" aria-hidden="true"><use href="#ic-check"/></svg>
+            </button>
+          </div>
+          <p class="hint" id="hintD01" hidden>먼저 A·B 중 하나를 골라 줘.</p>
+          <div class="acts">
+            <button type="button" class="btn primary act-sample" data-key="d01" data-act="approve" data-label="피클에게 승인 전달">피클에게 승인 전달</button>
+            <button type="button" class="btn secondary act-sample" data-key="d01" data-act="hold" data-label="피클에게 보류 전달">피클에게 보류 전달</button>
+            <button type="button" class="btn primary act-dummy" id="approveDummyD01" hidden>피클에게 승인 전달</button>
+            <a class="btn primary act-real" data-key="d01" data-act="approve" data-choice="A" href="prompt:시트 협업 결정함 #D-01 승인: 'A. 단톡 토큰 그만 태우는 법'으로 정해. 시트에 기록하고 다음 확인 때 영수증으로 보여 줘." hidden>피클에게 승인 전달</a>
+            <a class="btn primary act-real" data-key="d01" data-act="approve" data-choice="B" href="prompt:시트 협업 결정함 #D-01 승인: 'B. AI끼리 일하고 결과만 받는 법'으로 정해. 시트에 기록하고 다음 확인 때 영수증으로 보여 줘." hidden>피클에게 승인 전달</a>
+            <a class="btn secondary act-real" data-key="d01" data-act="hold" href="prompt:시트 협업 결정함 #D-01 보류: 오늘 글 제목은 지금 정하지 말고 다음 확인 때 다시 물어봐 줘." hidden>피클에게 보류 전달</a>
+          </div>
+          <div class="notice" data-role="notice" hidden>
+            <p class="notice-text">피클 채팅으로 전달했어. 시트 기록은 다음 확인 때 반영돼.</p>
+            <p class="notice-meta"></p>
+          </div>
+        </article>
+
+        <!-- 결정 2 -->
+        <article class="card decision" id="cardD02" data-id="#D-02" data-state="none">
+          <div class="item-head">
+            <span class="item-id">#D-02</span>
+            <span class="badge neutral" data-role="state">결정 전</span>
+          </div>
+          <h3 class="item-title">이번 주 할 일 5개 중 하나는 미뤄야 해</h3>
+          <p class="item-detail">마감 임박한 것부터 남기고, 나머지는 다음 주로 넘길까?</p>
+          <div class="acts">
+            <button type="button" class="btn primary act-sample" data-key="d02" data-act="approve" data-label="피클에게 승인 전달">피클에게 승인 전달</button>
+            <button type="button" class="btn secondary act-sample" data-key="d02" data-act="hold" data-label="피클에게 보류 전달">피클에게 보류 전달</button>
+            <a class="btn primary act-real" data-key="d02" data-act="approve" href="prompt:시트 협업 결정함 #D-02 승인: 이번 주 할 일은 마감 임박한 것부터 남기고 나머지는 다음 주로 넘겨. 시트에 기록해 줘." hidden>피클에게 승인 전달</a>
+            <a class="btn secondary act-real" data-key="d02" data-act="hold" href="prompt:시트 협업 결정함 #D-02 보류: 이번 주 할 일 정리는 지금 하지 말고 다음 확인 때 다시 물어봐 줘." hidden>피클에게 보류 전달</a>
+          </div>
+          <div class="notice" data-role="notice" hidden>
+            <p class="notice-text">피클 채팅으로 전달했어. 시트 기록은 다음 확인 때 반영돼.</p>
+            <p class="notice-meta"></p>
+          </div>
+        </article>
+
+        <!-- 막힌 일 1개 -->
+        <article class="card decision" id="cardB01" data-id="#B-01" data-state="none">
+          <div class="item-head">
+            <span class="item-id">#B-01</span>
+            <span class="item-kind">막힌 일</span>
+            <span class="badge neutral" data-role="state">결정 전</span>
+          </div>
+          <h3 class="item-title">파트너 AI 기록에 시각이 없어</h3>
+          <p class="item-detail">오래된 기록인지 판단할 수 없어. 다시 확인을 요청할까?</p>
+          <div class="acts single">
+            <button type="button" class="btn primary act-sample" data-key="b01" data-act="request" data-label="피클에게 다시 확인 요청">피클에게 다시 확인 요청</button>
+            <a class="btn primary act-real" data-key="b01" data-act="request" href="prompt:시트 협업 결정함 #B-01 다시 확인: 파트너 AI 기록에 시각이 없어. 담당과 기록 시각을 다시 확인해서 시트에 남겨 줘." hidden>피클에게 다시 확인 요청</a>
+          </div>
+          <div class="notice" data-role="notice" hidden>
+            <p class="notice-text">피클 채팅으로 전달했어. 시트 기록은 다음 확인 때 반영돼.</p>
+            <p class="notice-meta"></p>
+          </div>
+        </article>
+
+        <!-- 최신 교차 영수증 -->
+        <article class="card receipt" id="receiptCard">
+          <button type="button" class="rcpt-head" id="receiptToggle" aria-expanded="false" aria-controls="receiptBody">
+            <span class="rcpt-main">
+              <span class="rcpt-label">최신 교차 영수증</span>
+              <span class="rcpt-title">파트너 AI가 소재 3개를 모았고, 피클이 검수했어</span>
+              <span class="rcpt-meta">07:02 수집 → 07:05 검수 · 원본 링크 있음</span>
+            </span>
+            <span class="rcpt-side">
+              <span class="badge ok">확인됨</span>
+              <svg class="rcpt-chev" aria-hidden="true"><use href="#ic-chev"/></svg>
+            </span>
+          </button>
+          <div class="rcpt-body" id="receiptBody" hidden>
+            <ul class="rcpt-list">
+              <li class="rcpt">
+                <div class="rcpt-top">
+                  <span class="rcpt-name">파트너 AI가 소재 3개를 모았고, 피클이 검수했어</span>
+                </div>
+                <p class="rcpt-meta">07:02 수집 → 07:05 검수 · 원본 링크 있음 · 확인됨</p>
+              </li>
+              <li class="rcpt">
+                <div class="rcpt-top">
+                  <span class="rcpt-name">파트너 AI가 초안 재료 2개를 정리했어</span>
+                  <span class="badge info">기록 있음</span>
+                </div>
+                <p class="rcpt-meta">담당 파트너 AI · 07:08 기록 · 원본 링크 있음</p>
+                <div class="rcpt-tags"><span class="tag">검수 전</span></div>
+              </li>
+              <li class="rcpt">
+                <div class="rcpt-top">
+                  <span class="rcpt-name">파트너 AI가 참고 링크 3개를 모았어</span>
+                  <span class="badge warn">확인 필요</span>
+                </div>
+                <p class="rcpt-meta">담당 파트너 AI · 원본 링크 있음</p>
+                <div class="rcpt-tags"><span class="tag">기록 시각 없음 · 오래됐는지 판단 불가</span></div>
+              </li>
+              <li class="rcpt">
+                <div class="rcpt-top">
+                  <span class="rcpt-name">할 일 2개를 정리했어</span>
+                  <span class="badge warn">확인 필요</span>
+                </div>
+                <p class="rcpt-meta">07:09 기록</p>
+                <div class="rcpt-tags"><span class="tag">담당 미정</span><span class="tag">원본 링크 없음</span></div>
+              </li>
+            </ul>
+            <p class="rcpt-legend">신뢰 단계 · 확인됨 (담당·검수자·시각 모두 있음) / 기록 있음 (한쪽 기록만 있음) / 확인 필요 (시각 없음·오래됨·비어 있음)</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- bottom actions -->
+      <div class="bottom-actions">
+        <button type="button" class="btn primary big" id="checkNowBtn">피클에게 지금 확인 요청</button>
+        <p class="btn-sub" id="checkNowSub">오늘 추가 확인 3/3회 남음 · 한 번 하면 60분 동안 다시 못 눌러</p>
+        <button type="button" class="btn secondary big" id="copyNextBtn" data-toast="복사했어. 피클 채팅에 붙여 넣어 줘.">다음 지시 복사</button>
+      </div>
+
+      <!-- token ring preview -->
+      <section class="ring-sec" aria-label="토큰 링 미리보기">
+        <button type="button" class="ring-toggle" id="ringToggle" role="switch" aria-checked="false">
+          <span class="ring-switch" aria-hidden="true"></span>
+          <span id="ringToggleLabel">토큰 링 OFF (기본)</span>
+        </button>
+        <p class="ring-caption">토큰 링은 15:00 연결 시험을 통과하면 하단 보조로만 붙어. 꺼도 결정함은 그대로 완성돼.</p>
+        <div class="rings" id="ringCards" hidden>
+          <div class="ring-card">
+            <div class="ring-viz" aria-hidden="true">
+              <svg viewBox="0 0 42 42"><circle class="ring-track" cx="21" cy="21" r="17"/><circle class="ring-bar" cx="21" cy="21" r="17" stroke-dasharray="81.2 106.8"/></svg>
+              <span class="ring-val">76</span>
+            </div>
+            <div class="ring-info">
+              <span class="ring-name">뮤즈</span>
+              <span class="ring-pct">76%</span>
+              <span class="ring-sub">출처 조회 · 리셋 12/31</span>
+            </div>
+          </div>
+          <div class="ring-card">
+            <div class="ring-viz unknown" aria-hidden="true">
+              <svg viewBox="0 0 42 42"><circle class="ring-track" cx="21" cy="21" r="17"/></svg>
+              <span class="ring-val">?</span>
+            </div>
+            <div class="ring-info">
+              <span class="ring-name">피클</span>
+              <span class="ring-pct">모름</span>
+              <span class="ring-sub">내부 미노출</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <p class="foot-note">이 앱은 시트를 직접 읽거나 쓰지 않아. 확인은 피클이 예약된 시각이나 요청할 때만 해.</p>
+    </section>
+
+    <!-- ================= 내 팀 만들기 ================= -->
+    <section class="panel" id="panelTeam" role="tabpanel" aria-labelledby="tabTeam" hidden>
+
+      <div class="team-hero">
+        <h2>피클이랑 무료 AI 하나만 있으면 시작할 수 있어.</h2>
+        <p class="lead">파트너 AI는 모으고 정리하고, 피클은 검수하고 결정함에 올려. 2인 미니팀으로 시작해.</p>
+        <details class="note-det">
+          <summary>대기 일이 쌓일 때 3·4인 추가</summary>
+          <p>처음부터 빈 슬롯을 네 개 보여 주면 미완성처럼 보여서 기본은 2인 팀이야. 대기 일이 5개를 넘거나 검수할 사람이 따로 필요할 때 파트너 AI를 하나 더 추가해서 3·4인으로 늘려. 늘릴 때는 시트에 담당 칸을 하나 더 두고 역할을 나눠 줘.</p>
+        </details>
+      </div>
+
+      <p class="team-progress" id="teamProgress">4단계 중 <b>0</b>단계 완료</p>
+
+      <ol class="steps">
+
+        <!-- Step 1 -->
+        <li class="card step" id="step1">
+          <div class="step-head">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>30초 샘플 결정함 체험</h3>
+            <span class="step-state">대기</span>
+          </div>
+          <p class="step-desc" id="step1Desc">결정함에서 아무 결정이나 하나 눌러 보면 체험이 끝나.</p>
+          <button type="button" class="btn secondary big" id="goSampleBtn">샘플 결정함 열기</button>
+        </li>
+
+        <!-- Step 2 -->
+        <li class="card step" id="step2">
+          <div class="step-head">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>파트너 AI 1개와 결과 프리셋 고르기</h3>
+            <span class="step-state">대기</span>
+          </div>
+          <p class="step-desc">파트너 AI 1개와 결과 프리셋 1개를 고르면 돼.</p>
+
+          <h4 class="sub-h">파트너 AI 1개</h4>
+          <div class="choice-grid" id="partnerGrid" role="radiogroup" aria-label="파트너 AI 고르기">
+            <button type="button" class="choice" role="radio" aria-checked="false" data-partner="muse"><b>뮤즈</b><small>시트에 기록</small></button>
+            <button type="button" class="choice" role="radio" aria-checked="false" data-partner="gemini"><b>제미나이</b><small>시트에 기록</small></button>
+            <button type="button" class="choice" role="radio" aria-checked="false" data-partner="bird"><b>버드</b><small>독스 별도 경로</small></button>
+            <button type="button" class="choice" role="radio" aria-checked="false" data-partner="other"><b>기타 무료 AI</b><small>수동 전달</small></button>
+          </div>
+          <p class="choice-note" id="partnerNote" hidden></p>
+
+          <h4 class="sub-h">결과 프리셋 1개</h4>
+          <p class="sub-desc">내일 아침 뭘 받게 되는지로 골라 봐.</p>
+          <div class="preset-list" id="presetList" role="radiogroup" aria-label="결과 프리셋 고르기">
+            <button type="button" class="preset" role="radio" aria-checked="false" data-preset="morning"><b>아침 수집</b><span>매일 볼 것만 모아줘</span></button>
+            <button type="button" class="preset" role="radio" aria-checked="false" data-preset="content"><b>콘텐츠 소재</b><span>아이디어와 초안 재료를 쌓아줘</span></button>
+            <button type="button" class="preset" role="radio" aria-checked="false" data-preset="work"><b>내 일 정리</b><span>할 일, 예약, 막힌 일을 정리해줘</span></button>
+          </div>
+          <p class="preset-hint" id="presetHint">프리셋을 고르면 다음 확인 때 보이는 샘플 행 3개와 첫 지시문이 같이 나와.</p>
+
+          <div class="preset-detail" data-detail="morning" hidden>
+            <p class="pd-cap">다음 확인 때 이렇게 보여</p>
+            <ul class="mini-rows">
+              <li><span class="mr-name">오늘 읽을 것 3개 골라오기</span><span class="mr-tag">파트너 AI · 대기</span></li>
+              <li><span class="mr-name">마감 임박한 일정 1개 표시</span><span class="mr-tag">파트너 AI · 대기</span></li>
+              <li><span class="mr-name">중요한 것 3줄로 요약</span><span class="mr-tag">피클 · 검수 전</span></li>
+            </ul>
+            <p class="pd-cap mt">첫 지시문</p>
+            <p class="prompt-box" id="instrMorning">오늘 아침에 볼 것만 모아 줘. 항목마다 제목·출처 링크·담당·기록 시각을 시트에 남기고, 중요한 것 3줄로 요약해 줘.</p>
+            <button type="button" class="btn secondary big" data-copy="instrMorning" data-toast="복사했어. 파트너 AI에게 붙여 넣어 줘.">지시문 복사</button>
+          </div>
+
+          <div class="preset-detail" data-detail="content" hidden>
+            <p class="pd-cap">다음 확인 때 이렇게 보여</p>
+            <ul class="mini-rows">
+              <li><span class="mr-name">비슷한 주제 글 3개 찾아오기</span><span class="mr-tag">파트너 AI · 대기</span></li>
+              <li><span class="mr-name">초안에 쓸 사례 2개 정리</span><span class="mr-tag">파트너 AI · 대기</span></li>
+              <li><span class="mr-name">제목 2안 검수</span><span class="mr-tag">피클 · 검수 전</span></li>
+            </ul>
+            <p class="pd-cap mt">첫 지시문</p>
+            <p class="prompt-box" id="instrContent">다음 글에 쓸 아이디어와 초안 재료 3개를 찾아 시트에 쌓아 줘. 각 재료에 출처 링크와 한 줄 요약을 붙이고, 검수 전 상태로 남겨 줘.</p>
+            <button type="button" class="btn secondary big" data-copy="instrContent" data-toast="복사했어. 파트너 AI에게 붙여 넣어 줘.">지시문 복사</button>
+          </div>
+
+          <div class="preset-detail" data-detail="work" hidden>
+            <p class="pd-cap">다음 확인 때 이렇게 보여</p>
+            <ul class="mini-rows">
+              <li><span class="mr-name">이번 주 할 일 목록 정리</span><span class="mr-tag">파트너 AI · 대기</span></li>
+              <li><span class="mr-name">예약 잡힌 일 2개 표시</span><span class="mr-tag">파트너 AI · 대기</span></li>
+              <li><span class="mr-name">막힌 일 1개 표시하고 승인 요청</span><span class="mr-tag">피클 · 검수 전</span></li>
+            </ul>
+            <p class="pd-cap mt">첫 지시문</p>
+            <p class="prompt-box" id="instrWork">이번 주 할 일과 예약, 막힌 일을 시트에 정리해 줘. 막힌 일에는 뭐가 막혔는지 한 줄로 적고, 내가 승인할 수 있게 결정함에 올려 줘.</p>
+            <button type="button" class="btn secondary big" data-copy="instrWork" data-toast="복사했어. 파트너 AI에게 붙여 넣어 줘.">지시문 복사</button>
+          </div>
+
+          <h4 class="sub-h">에이전트들이 같은 구글 계정을 쓰나요?</h4>
+          <div class="choice-grid" id="googleGroup" role="radiogroup" aria-label="같은 구글 계정 사용 여부">
+            <button type="button" class="choice" role="radio" aria-checked="false" data-google="same"><b>예 · 권한 단계 단순화</b></button>
+            <button type="button" class="choice" role="radio" aria-checked="false" data-google="diff"><b>아니오 · 공유 안내 표시</b></button>
+          </div>
+          <p class="choice-note" id="googleSame" hidden>같은 계정이면 시트 복사만 하면 돼. 권한 설정 단계가 거의 사라져. 시트를 복사한 뒤 파트너 AI에게 지시문을 그대로 전하면 돼.</p>
+          <p class="choice-note warn" id="googleDiff" hidden>시트 공유 화면에서 파트너 AI가 쓰는 구글 계정 이메일을 편집자로 초대해. 링크가 있는 사람 누구나 편집은 기본값으로 쓰지 마. 누구나 열 수 있게 되면 보안 사고 위험이 커.</p>
+        </li>
+
+        <!-- Step 3 -->
+        <li class="card step" id="step3">
+          <div class="step-head">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>하루 두 번 확인 예약 등록</h3>
+            <span class="step-state">대기</span>
+          </div>
+          <p class="warn-line">앱은 예약을 대신 등록할 수 없어. 아래 문구를 복사해서 피클 채팅에 붙여 넣으면 등록돼.</p>
+          <p class="prompt-box" id="reservePromptText" style="margin-top:10px">매일 07:00과 10:00에 시트 협업 결정함을 확인하는 예약을 등록해 줘. 시트를 한 번씩 읽고, 결정할 것과 막힌 일이 있을 때만 짧게 알려 주고, 확인 시각과 교차 영수증도 함께 남겨 줘.</p>
+          <button type="button" class="btn primary big" data-copy="reservePromptText" data-toast="복사했어. 피클 채팅에 붙여 넣어서 예약을 등록해 줘.">예약 지시문 복사</button>
+          <div class="check-list">
+            <button type="button" class="check-row" id="reserveConfirm" role="checkbox" aria-checked="false">
+              <span class="check-box" aria-hidden="true"><svg><use href="#ic-check"/></svg></span>
+              <span class="check-text"><b>피클 채팅에 붙여 넣고 등록 확인했어</b><small>체크하면 결정함에 예약됨 07:00 · 10:00으로 표시돼</small></span>
+            </button>
+          </div>
+        </li>
+
+        <!-- Step 4 -->
+        <li class="card step" id="step4">
+          <div class="step-head">
+            <span class="step-num" aria-hidden="true">4</span>
+            <h3>첫 기록 시험</h3>
+            <span class="step-state">0/2</span>
+          </div>
+          <p class="step-desc">파트너 AI와 피클이 각각 한 줄씩 기록을 남기면 돼. 2개 AI가 첫 기록 남기면 완료야.</p>
+          <p class="pd-cap mt">첫 기록 시험 지시문</p>
+          <p class="prompt-box" id="firstRecPromptText">첫 기록 시험이야. 시트에 '테스트 작업' 한 줄을 남기고 작업 이름·담당·기록 시각을 적어 줘. 이어서 피클이 검수자와 검수 시각을 남겨 줘.</p>
+          <button type="button" class="btn secondary big" data-copy="firstRecPromptText" data-toast="복사했어. 파트너 AI와 피클에게 붙여 넣어 줘.">첫 기록 시험 지시문 복사</button>
+          <div class="check-list">
+            <button type="button" class="check-row" id="chkPartner" role="checkbox" aria-checked="false">
+              <span class="check-box" aria-hidden="true"><svg><use href="#ic-check"/></svg></span>
+              <span class="check-text"><b>파트너 AI 첫 기록</b><small>시트에 작업 이름·기록 시각이 있어</small></span>
+            </button>
+            <button type="button" class="check-row" id="chkPickle" role="checkbox" aria-checked="false">
+              <span class="check-box" aria-hidden="true"><svg><use href="#ic-check"/></svg></span>
+              <span class="check-text"><b>피클 검수 기록</b><small>시트에 검수자·검수 시각이 있어</small></span>
+            </button>
+          </div>
+          <p class="progress-line" id="firstRecProgress">0/2 기록됨</p>
+        </li>
+
+        <!-- Error help -->
+        <li class="card help" id="helpCard">
+          <h3>막혔을 때</h3>
+          <details>
+            <summary>안 써져요</summary>
+            <p>① 지시문이 그 에이전트에 전달됐는지 확인해. ② 시트 공유 권한이 편집자인지 확인해. ③ 같은 날 같은 작업 번호로 이미 적힌 기록이 있는지도 봐. 그래도 안 되면 피클에게 시트 기록이 안 보인다고 다시 확인을 요청해 줘.</p>
+          </details>
+          <details>
+            <summary>중복으로 쌓여요</summary>
+            <p>날짜 + 에이전트 + 작업 번호를 한 키로 잡아. 같은 키가 이미 있으면 새 줄을 만들지 말고 그 줄을 고쳐 달라고 피클에게 말해 줘.</p>
+          </details>
+          <details>
+            <summary>오래된 기록이에요</summary>
+            <p>기록 시각이 없거나 24시간이 지났으면 노란불만 띄우지 말고 기록 시각 없음 · 오래됐는지 판단 불가라고 적어 줘. 결정함에서 지금 확인을 요청하면 다시 읽어서 최신 상태로 맞춰 줘.</p>
+          </details>
+          <details>
+            <summary>버드 시트 쓰기가 실패해요 (독스 우회)</summary>
+            <p>버드는 시트가 아니라 독스에 기록하는 별도 경로야. 실패가 아니라 다른 기록 경로로 표시하고, 독스에 적힌 시각과 원본 링크를 그대로 영수증에 옮겨 줘.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+  </main>
+</div>
+
+<!-- ================= scrim + sheets ================= -->
+<div class="scrim" id="scrim"></div>
+
+<div class="sheet" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" aria-hidden="true">
+  <div class="grab" aria-hidden="true"></div>
+  <h2 id="confirmTitle">지금 확인 요청할까?</h2>
+  <p class="confirm-warn">지금 확인하면 선택한 에이전트들이 시트를 한 번씩 다시 읽어요. 토큰이 추가로 나갑니다.</p>
+  <p class="confirm-note" id="modalPending"></p>
+  <div class="confirm-facts">
+    <p><span>오늘 남은 추가 확인</span><b id="modalQuota">3/3회</b></p>
+    <p><span>확인 후 다시 요청까지</span><b>60분</b></p>
+  </div>
+  <p class="confirm-sample" id="modalSampleNote">샘플 미리보기라 실제로 시트를 읽거나 토큰이 나가지는 않아.</p>
+  <div class="modal-acts">
+    <button type="button" class="btn secondary big" id="confirmCancel" data-autofocus>취소</button>
+    <button type="button" class="btn primary big" id="confirmOk">피클에게 확인 요청</button>
+    <a class="btn primary big" id="confirmOkReal" href="prompt:시트 협업 결정함을 지금 한 번 확인해 줘. 시트를 다시 읽고 오늘 결정할 것과 막힌 일을 정리해서 알려 줘." hidden>피클에게 확인 요청</a>
+  </div>
+</div>
+
+<div class="sheet" id="settingsSheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" aria-hidden="true">
+  <div class="grab" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <h2 id="settingsTitle">설정</h2>
+    <button type="button" class="icon-btn" id="settingsClose" aria-label="설정 닫기">
+      <svg aria-hidden="true"><use href="#ic-x"/></svg>
+    </button>
+  </div>
+
+  <section class="set-block">
+    <div class="set-row">
+      <div>
+        <b class="set-title">샘플 체험 모드</b>
+        <p class="set-desc" id="sampleModeDesc">켜짐 · 버튼을 눌러도 이 화면 안에서만 바뀌어. 실제 시트에는 쓰지 않아.</p>
+      </div>
+      <button type="button" class="switch" id="sampleModeSwitch" role="switch" aria-checked="true" aria-label="샘플 체험 모드"><span></span></button>
+    </div>
+  </section>
+
+  <section class="set-block">
+    <details class="adv" id="advDetails">
+      <summary>고급 · 하루 4·6회 예약</summary>
+      <p class="set-desc">기본은 하루 2회야. 확인 횟수를 늘리는 만큼 에이전트가 시트를 더 자주 읽어서 토큰이 더 나가. 바쁜 날에만 켜는 걸 추천해.</p>
+      <div class="seg" id="freqGroup" role="radiogroup" aria-label="하루 확인 횟수">
+        <button type="button" role="radio" aria-checked="true" data-freq="2">하루 2회 (기본)</button>
+        <button type="button" role="radio" aria-checked="false" data-freq="4">하루 4회</button>
+        <button type="button" role="radio" aria-checked="false" data-freq="6">하루 6회</button>
+      </div>
+      <p class="freq-warn" id="freqWarn" hidden></p>
+    </details>
+  </section>
+
+  <section class="set-block safety">
+    <b class="set-title">시트에 개인정보·API 키·결제정보를 넣지 마세요.</b>
+    <p class="set-desc">이 앱은 시트를 직접 읽거나 쓰지 않아. 시트 내용은 피클이 확인할 때만 다뤄지니까 민감한 값은 처음부터 넣지 않는 게 안전해.</p>
+  </section>
+
+  <button type="button" class="btn secondary big" id="resetSampleBtn">샘플 체험 처음부터 다시</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  var ls = {
+    get: function(k){ try{ return window.localStorage.getItem(k); }catch(e){ return null; } },
+    set: function(k, v){ try{ if(v === null || v === undefined) window.localStorage.removeItem(k); else window.localStorage.setItem(k, String(v)); }catch(e){} },
+    del: function(k){ try{ window.localStorage.removeItem(k); }catch(e){} }
+  };
+  var ss = {
+    get: function(k){ try{ return window.sessionStorage.getItem(k); }catch(e){ return null; } },
+    set: function(k, v){ try{ window.sessionStorage.setItem(k, v); }catch(e){} },
+    del: function(k){ try{ window.sessionStorage.removeItem(k); }catch(e){} }
+  };
+
+  var ITEMS = ['d01','d02','b01'];
+  var NEXT_PROMPT = '시트 협업 결정함에서 승인한 건을 시트에 반영하고, 다음 확인 때 담당·검수자·기록 시각·원본 링크가 담긴 교차 영수증으로 보여 줘.';
+  var PARTNER_NOTES = {
+    muse: '뮤즈는 시트에 직접 기록하는 파트너야. 같은 구글 계정이면 권한 설정이 거의 필요 없어.',
+    gemini: '제미나이가 시트를 읽고 쓸 수 있는지 먼저 확인해 줘. 안 되면 기타 무료 AI처럼 수동 전달로 기록돼.',
+    bird: '버드는 시트 대신 독스에 기록해 (독스 별도 경로). 영수증에도 독스 경로로 표시돼.',
+    other: '시트를 직접 읽고 쓰지 못하는 AI는 결과를 붙여 넣는 수동 전달로 기록돼. 영수증에도 수동 전달로 표시돼.'
+  };
+  var FREQ_SPAN = 7 * 24 * 60 * 60 * 1000;
+  var COOLDOWN = 60 * 60 * 1000;
+
+  var state = {
+    theme: 'light',
+    ring: ls.get('s7_ring') === 'on',
+    mode: ls.get('s7_mode') === 'real' ? 'real' : 'sample',
+    reserve: ls.get('s7_reserve') === 'on',
+    items: {},
+    check: null,
+    freq: '2',
+    freqExp: 0,
+    partner: ls.get('s7_partner') || '',
+    preset: ls.get('s7_preset') || '',
+    google: ls.get('s7_google') || '',
+    chkPartner: ls.get('s7_chk_partner') === '1',
+    chkPickle: ls.get('s7_chk_pickle') === '1'
+  };
+  var tab = ss.get('s7_tab') === 'team' ? 'team' : 'sheet';
+
+  function p2(n){ return (n < 10 ? '0' : '') + n; }
+  function hhmm(d){ return p2(d.getHours()) + ':' + p2(d.getMinutes()); }
+  function dayKey(d){ return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }
+
+  function parseItem(v){
+    if(!v) return {state:'none', act:'', choice:'', at:''};
+    var p = String(v).split('|');
+    return {state: p[0] || 'none', act: p[1] || '', choice: p[2] || '', at: p[3] || ''};
+  }
+  function saveItem(k){
+    var it = state.items[k];
+    if(!it || it.state === 'none'){ ls.del('s7_' + k); return; }
+    ls.set('s7_' + k, [it.state, it.act, it.choice, it.at].join('|'));
+  }
+
+  function loadCheck(){
+    var c = null;
+    try{ c = JSON.parse(ls.get('s7_check') || 'null'); }catch(e){ c = null; }
+    var today = dayKey(new Date());
+    if(!c || c.day !== today || typeof c.n !== 'number' || typeof c.last !== 'number'){
+      c = {day: today, n: 0, last: 0};
+    }
+    state.check = c;
+  }
+  function saveCheck(){ ls.set('s7_check', JSON.stringify(state.check)); }
+
+  function loadFreq(){
+    state.freq = ls.get('s7_freq') || '2';
+    state.freqExp = Number(ls.get('s7_freq_exp') || 0) || 0;
+    if(state.freq !== '4' && state.freq !== '6'){ state.freq = '2'; state.freqExp = 0; return; }
+    if(!state.freqExp){
+      state.freqExp = Date.now() + FREQ_SPAN;
+      ls.set('s7_freq_exp', String(state.freqExp));
+    } else if(state.freqExp <= Date.now()){
+      state.freq = '2'; state.freqExp = 0;
+      ls.set('s7_freq', '2'); ls.del('s7_freq_exp');
+    }
+  }
+
+  function applyTheme(){
+    document.documentElement.setAttribute('data-theme', state.theme);
+    var meta = $('meta[name="theme-color"]');
+    if(meta) meta.setAttribute('content', state.theme === 'dark' ? '#0D1117' : '#F3F5F9');
+    var tb = $('#themeBtn');
+    if(tb) tb.setAttribute('aria-label', state.theme === 'dark' ? '라이트 모드로 바꾸기' : '다크 모드로 바꾸기');
+  }
+  function initTheme(){
+    var saved = ls.get('s7_theme');
+    if(saved === 'light' || saved === 'dark'){ state.theme = saved; }
+    else { state.theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'; }
+    applyTheme();
+  }
+
+  /* ---------- toast ---------- */
+  var toastTimer = null;
+  function toast(msg){
+    var t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2400);
+  }
+
+  /* ---------- clipboard ---------- */
+  /* 미니앱 화면에서는 navigator.clipboard가 막혀 있어서(iPhone은 호출을 거부), 탭의 사용자 제스처가 살아 있는
+     지금 시점에 textarea 선택 + execCommand('copy')를 먼저 시도하고, 실패할 때만 clipboard API로 넘어간다. */
+  function copyText(text){
+    if(legacyCopy(text)) return Promise.resolve(true);
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return false; });
+    }
+    return Promise.resolve(false);
+  }
+  function legacyCopy(text){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.setAttribute('aria-hidden', 'true');
+      ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0';
+      ta.style.width = '1px'; ta.style.height = '1px'; ta.style.padding = '0'; ta.style.border = '0';
+      ta.style.opacity = '0'; ta.style.fontSize = '16px';
+      document.body.appendChild(ta);
+      ta.focus({preventScroll:true});
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    }catch(e){ return false; }
+  }
+  function flashCopied(btn){
+    if(!btn.dataset.label) btn.dataset.label = btn.textContent.trim();
+    btn.textContent = '복사됨';
+    clearTimeout(btn._copyT);
+    btn._copyT = setTimeout(function(){ btn.textContent = btn.dataset.label; }, 1600);
+  }
+
+  /* ---------- tabs ---------- */
+  function renderTabs(){
+    var isSheet = tab === 'sheet';
+    var a = $('#tabSheet'), b = $('#tabTeam');
+    a.setAttribute('aria-selected', String(isSheet));
+    b.setAttribute('aria-selected', String(!isSheet));
+    a.setAttribute('tabindex', isSheet ? '0' : '-1');
+    b.setAttribute('tabindex', isSheet ? '-1' : '0');
+    $('#panelSheet').hidden = !isSheet;
+    $('#panelTeam').hidden = isSheet;
+  }
+  function setTab(t){
+    tab = t;
+    ss.set('s7_tab', t);
+    renderTabs();
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- mode ---------- */
+  function renderMode(){
+    var real = state.mode === 'real';
+    var bar = $('#sampleBar');
+    bar.classList.toggle('real', real);
+    $('#samplePill').textContent = real ? '실제 전달 모드' : '샘플 체험 · 0토큰';
+    $('#sampleText').textContent = real
+      ? '버튼을 누르면 피클 채팅으로 넘어가 (prompt 전달). 시트 기록은 피클이 확인할 때 반영돼.'
+      : '로컬 미리보기야. 실제 시트나 피클 채팅으로는 아무것도 보내지 않아.';
+  }
+
+  /* ---------- summary ---------- */
+  function renderSummary(){
+    var pill = $('#reservePill');
+    pill.classList.toggle('ok', state.reserve);
+    pill.classList.toggle('warn', !state.reserve);
+    pill.setAttribute('aria-pressed', String(state.reserve));
+    $('#reservePillText').textContent = state.reserve ? '예약됨 07:00 · 10:00' : '예약 미등록 · 수동 확인만 가능';
+    var last = (state.check && state.check.last) ? hhmm(new Date(state.check.last)) : '07:03';
+    $('#lastCheck').textContent = last;
+  }
+
+  /* ---------- decision items ---------- */
+  function actWord(act){
+    if(act === 'approve') return '승인';
+    if(act === 'hold') return '보류';
+    return '다시 확인 요청';
+  }
+  function renderItem(key){
+    var card = document.getElementById('card' + key.toUpperCase());
+    if(!card) return;
+    var it = state.items[key];
+    var st = it.state;
+    var badge = card.querySelector('[data-role="state"]');
+    var real = state.mode === 'real';
+
+    if(st === 'sent'){ badge.className = 'badge sent'; badge.textContent = '전달됨 · 기록 확인 대기'; }
+    else if(st === 'confirmed'){ badge.className = 'badge done'; badge.textContent = '기록 확인됨'; }
+    else { badge.className = 'badge neutral'; badge.textContent = '결정 전'; }
+    card.dataset.state = st;
+    card.classList.toggle('is-locked', st !== 'none');
+
+    // options (d01)
+    $$('.option', card).forEach(function(btn){
+      btn.setAttribute('aria-checked', String(it.choice === btn.dataset.choice));
+      btn.disabled = st !== 'none';
+    });
+
+    // sample buttons
+    $$('.act-sample', card).forEach(function(btn){
+      var act = btn.dataset.act;
+      btn.hidden = real && st === 'none';
+      btn.disabled = st !== 'none';
+      btn.classList.toggle('done', st !== 'none' && it.act === act);
+      if(st !== 'none' && it.act === act){
+        if(act === 'approve') btn.textContent = '승인 전달됨' + (it.choice ? ' · ' + it.choice : '');
+        else if(act === 'hold') btn.textContent = '보류 전달됨';
+        else btn.textContent = '다시 확인 요청됨';
+      } else {
+        btn.textContent = btn.dataset.label;
+      }
+    });
+
+    // dummy approve button for real mode without a chosen option (d01 only)
+    var dummy = $('.act-dummy', card);
+    if(dummy) dummy.hidden = !(real && st === 'none' && !it.choice);
+
+    // real prompt links
+    $$('.act-real', card).forEach(function(a){
+      var act = a.dataset.act;
+      var show = real && st === 'none';
+      if(show && act === 'approve' && a.dataset.choice){ show = it.choice === a.dataset.choice; }
+      a.hidden = !show;
+    });
+
+    // notice
+    var notice = card.querySelector('.notice');
+    if(st === 'none'){
+      notice.hidden = true;
+    } else {
+      notice.hidden = false;
+      var nt = notice.querySelector('.notice-text');
+      var nm = notice.querySelector('.notice-meta');
+      var idTxt = card.dataset.id;
+      var what = actWord(it.act) + (it.choice ? ' ' + it.choice : '');
+      if(st === 'sent'){
+        nt.textContent = '피클 채팅으로 전달했어. 시트 기록은 다음 확인 때 반영돼.';
+        nm.textContent = real
+          ? [idTxt, what, '피클 채팅으로 전달됨'].join(' · ')
+          : [idTxt, what, '샘플 미리보기 · 실제 시트에는 쓰지 않아'].join(' · ');
+      } else {
+        nt.textContent = '기록 확인됨 · 시트에 반영된 걸 확인했어.';
+        nm.textContent = [idTxt, what, (it.at || '') + ' 확인', '샘플 미리보기 · 실제 시트에는 쓰지 않아'].join(' · ');
+      }
+    }
+  }
+
+  function sampleAct(key, act){
+    var it = state.items[key];
+    if(it.state !== 'none') return;
+    if(key === 'd01' && act === 'approve' && !it.choice){
+      var hint = $('#hintD01');
+      hint.hidden = false;
+      var first = $('#cardD01 .option');
+      if(first) first.focus({preventScroll:true});
+      return;
+    }
+    if(key === 'd01'){ $('#hintD01').hidden = true; }
+    it.state = 'sent'; it.act = act; it.at = '';
+    saveItem(key);
+    renderAll();
+  }
+
+  function pickOption(choice){
+    var it = state.items.d01;
+    if(it.state !== 'none') return;
+    it.choice = choice;
+    saveItem('d01');
+    $('#hintD01').hidden = true;
+    renderAll();
+  }
+
+  /* ---------- cooldown & extra check ---------- */
+  function cooldownLeft(){
+    if(!state.check || !state.check.last) return 0;
+    return Math.max(0, COOLDOWN - (Date.now() - state.check.last));
+  }
+  function remainingToday(){ return Math.max(0, 3 - (state.check ? state.check.n : 0)); }
+  function allConfirmed(){ return ITEMS.every(function(k){ return state.items[k].state === 'confirmed'; }); }
+
+  function renderCheck(){
+    var btn = $('#checkNowBtn'), sub = $('#checkNowSub');
+    var cl = cooldownLeft(), rem = remainingToday();
+    if(cl > 0){
+      var mins = Math.max(1, Math.ceil(cl / 60000));
+      btn.disabled = true;
+      btn.textContent = '다음 확인까지 ' + mins + '분';
+      sub.textContent = '한 번 확인하면 60분 동안 다시 못 눌러 · 오늘 추가 확인 ' + rem + '/3회 남음';
+    } else if(rem <= 0){
+      btn.disabled = true;
+      btn.textContent = '오늘 추가 확인을 다 썼어';
+      sub.textContent = '추가 확인은 하루 3회까지야. 다음 확인 10:00에 다시 만나.';
+    } else {
+      btn.disabled = false;
+      btn.textContent = '피클에게 지금 확인 요청';
+      sub.textContent = '오늘 추가 확인 ' + rem + '/3회 남음 · 한 번 하면 60분 동안 다시 못 눌러';
+    }
+  }
+
+  function openConfirm(){
+    if(cooldownLeft() > 0 || remainingToday() <= 0) return;
+    if(allConfirmed()){
+      toast('지금 확인해도 새로 바뀌는 건 없어. 다음 확인은 10:00이야.');
+      return;
+    }
+    var sent = ITEMS.filter(function(k){ return state.items[k].state === 'sent'; }).length;
+    var untouched = ITEMS.filter(function(k){ return state.items[k].state === 'none'; }).length;
+    var note;
+    if(sent > 0 && untouched > 0) note = '전달해 둔 ' + sent + '건이 기록 확인됨으로 바뀌는지 같이 보고, 아직 결정 전인 ' + untouched + '개도 새 상태로 정리해 와.';
+    else if(sent > 0) note = '전달해 둔 ' + sent + '건이 기록 확인됨으로 바뀌었는지 이번 확인에서 같이 봐.';
+    else note = '아직 결정 전인 ' + untouched + '개와 막힌 일을 새 상태로 정리해 와.';
+    $('#modalPending').textContent = note;
+    $('#modalQuota').textContent = remainingToday() + '/3회';
+    var real = state.mode === 'real';
+    $('#modalSampleNote').hidden = real;
+    $('#confirmOk').hidden = real;
+    $('#confirmOkReal').hidden = !real;
+    openSheet($('#confirmModal'));
+  }
+
+  function doCheck(kind){
+    var now = new Date();
+    var c = state.check;
+    c.n = Math.min(3, (c.n || 0) + 1);
+    c.last = now.getTime();
+    saveCheck();
+    var advanced = 0;
+    if(kind === 'sample'){
+      ITEMS.forEach(function(k){
+        var it = state.items[k];
+        if(it.state === 'sent'){ it.state = 'confirmed'; it.at = hhmm(now); saveItem(k); advanced++; }
+      });
+      toast(advanced ? ('확인 완료 · 전달한 ' + advanced + '건이 기록 확인됨으로 바뀌었어 (샘플)') : '확인 완료 · 최신 영수증을 다시 읽었어 (샘플)');
+    } else {
+      toast('피클 채팅으로 확인 요청을 보냈어. 결과는 다음 확인 때 반영돼.');
+    }
+    renderAll();
+  }
+
+  /* ---------- ring preview ---------- */
+  function renderRing(){
+    var t = $('#ringToggle');
+    t.setAttribute('aria-checked', String(state.ring));
+    $('#ringToggleLabel').textContent = state.ring ? '토큰 링 ON (시험 통과 시)' : '토큰 링 OFF (기본)';
+    $('#ringCards').hidden = !state.ring;
+  }
+
+  /* ---------- team ---------- */
+  function setStepState(id, done, txt){
+    var el = document.getElementById(id);
+    el.classList.toggle('is-done', !!done);
+    el.querySelector('.step-state').textContent = txt;
+  }
+  function renderTeam(){
+    var done1 = ITEMS.some(function(k){ return state.items[k].state !== 'none'; });
+    var done2 = !!(state.partner && state.preset);
+    var done3 = state.reserve;
+    var done4 = state.chkPartner && state.chkPickle;
+    var done = [done1, done2, done3, done4].filter(Boolean).length;
+    $('#teamProgress').innerHTML = '4단계 중 <b>' + done + '</b>단계 완료';
+    var chk = (state.chkPartner ? 1 : 0) + (state.chkPickle ? 1 : 0);
+    setStepState('step1', done1, done1 ? '완료' : '대기');
+    setStepState('step2', done2, done2 ? '완료' : '대기');
+    setStepState('step3', done3, done3 ? '완료' : '대기');
+    setStepState('step4', done4, done4 ? '완료' : (chk + '/2'));
+    $('#step1Desc').textContent = done1
+      ? '샘플 결정을 눌러 봤어. 이제 팀을 만들 차례야.'
+      : '결정함에서 아무 결정이나 하나 눌러 보면 체험이 끝나.';
+
+    $$('#partnerGrid .choice').forEach(function(b){ b.setAttribute('aria-checked', String(state.partner === b.dataset.partner)); });
+    var pn = $('#partnerNote');
+    if(state.partner && PARTNER_NOTES[state.partner]){ pn.hidden = false; pn.textContent = PARTNER_NOTES[state.partner]; }
+    else { pn.hidden = true; pn.textContent = ''; }
+
+    $$('#presetList .preset').forEach(function(b){ b.setAttribute('aria-checked', String(state.preset === b.dataset.preset)); });
+    $$('[data-detail]').forEach(function(d){ d.hidden = d.dataset.detail !== state.preset; });
+    $('#presetHint').hidden = !!state.preset;
+
+    $$('#googleGroup .choice').forEach(function(b){ b.setAttribute('aria-checked', String(state.google === b.dataset.google)); });
+    $('#googleSame').hidden = state.google !== 'same';
+    $('#googleDiff').hidden = state.google !== 'diff';
+
+    $('#reserveConfirm').setAttribute('aria-checked', String(state.reserve));
+    $('#chkPartner').setAttribute('aria-checked', String(state.chkPartner));
+    $('#chkPickle').setAttribute('aria-checked', String(state.chkPickle));
+    var pr = $('#firstRecProgress');
+    if(chk === 2){ pr.textContent = '2/2 · 첫 기록 완료 — 2개 AI가 기록을 남겼어.'; pr.classList.add('done'); }
+    else { pr.textContent = chk + '/2 기록됨'; pr.classList.remove('done'); }
+  }
+
+  /* ---------- settings ---------- */
+  function renderSettings(){
+    var sw = $('#sampleModeSwitch');
+    var sample = state.mode !== 'real';
+    sw.setAttribute('aria-checked', String(sample));
+    $('#sampleModeDesc').textContent = sample
+      ? '켜짐 · 버튼을 눌러도 이 화면 안에서만 바뀌어. 실제 시트에는 쓰지 않아.'
+      : '꺼짐 · 버튼이 피클 채팅으로 넘어가 (prompt 전달). 실제 시트에 기록돼.';
+    $$('#freqGroup [data-freq]').forEach(function(b){ b.setAttribute('aria-checked', String(b.dataset.freq === state.freq)); });
+    var fw = $('#freqWarn');
+    if(state.freq === '4' || state.freq === '6'){
+      var exp = new Date(state.freqExp);
+      fw.hidden = false;
+      fw.textContent = '하루 ' + state.freq + '회 예약은 7일 뒤 자동 만료돼 (만료 ' + (exp.getMonth() + 1) + '/' + exp.getDate() + ' ' + hhmm(exp) + '). 확인을 늘린 만큼 에이전트가 시트를 더 자주 읽어서 토큰이 더 나가.';
+    } else {
+      fw.hidden = true; fw.textContent = '';
+    }
+  }
+
+  function renderAll(){
+    applyTheme();
+    renderTabs();
+    renderMode();
+    renderSummary();
+    ITEMS.forEach(renderItem);
+    renderCheck();
+    renderRing();
+    renderTeam();
+    renderSettings();
+  }
+
+  /* ---------- sheets ---------- */
+  var openSheetEl = null, lastFocus = null;
+  function openSheet(el){
+    lastFocus = document.activeElement;
+    if(openSheetEl && openSheetEl !== el){ openSheetEl.classList.remove('open'); openSheetEl.setAttribute('aria-hidden', 'true'); }
+    openSheetEl = el;
+    $('#scrim').classList.add('open');
+    el.classList.add('open');
+    el.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('lock');
+    var f = el.querySelector('[data-autofocus]') || el.querySelector('button, a');
+    if(f) setTimeout(function(){ try{ f.focus({preventScroll:true}); }catch(e){} }, 80);
+  }
+  function closeSheet(){
+    if(!openSheetEl) return;
+    openSheetEl.classList.remove('open');
+    openSheetEl.setAttribute('aria-hidden', 'true');
+    openSheetEl = null;
+    $('#scrim').classList.remove('open');
+    document.body.classList.remove('lock');
+    if(lastFocus && lastFocus.focus){ try{ lastFocus.focus({preventScroll:true}); }catch(e){} }
+  }
+
+  /* ================= listeners ================= */
+  $('#themeBtn').addEventListener('click', function(){
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    ls.set('s7_theme', state.theme);
+    applyTheme();
+  });
+  $('#settingsBtn').addEventListener('click', function(){ openSheet($('#settingsSheet')); });
+  $('#settingsClose').addEventListener('click', closeSheet);
+  $('#scrim').addEventListener('click', closeSheet);
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && openSheetEl) closeSheet();
+  });
+
+  $('#tabSheet').addEventListener('click', function(){ setTab('sheet'); });
+  $('#tabTeam').addEventListener('click', function(){ setTab('team'); });
+  $('.tabs').addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+      var t = tab === 'sheet' ? 'team' : 'sheet';
+      setTab(t);
+      document.getElementById(t === 'sheet' ? 'tabSheet' : 'tabTeam').focus();
+    }
+  });
+
+  $('#reservePill').addEventListener('click', function(){
+    state.reserve = !state.reserve;
+    ls.set('s7_reserve', state.reserve ? 'on' : 'off');
+    renderSummary(); renderTeam();
+    toast(state.reserve ? '미리보기: 예약됨 07:00 · 10:00' : '미리보기: 예약 미등록 · 수동 확인만 가능');
+  });
+
+  // decision options
+  $$('#cardD01 .option').forEach(function(btn){
+    btn.addEventListener('click', function(){ pickOption(btn.dataset.choice); });
+  });
+  // sample-mode actions
+  $$('.act-sample').forEach(function(btn){
+    btn.addEventListener('click', function(){ sampleAct(btn.dataset.key, btn.dataset.act); });
+  });
+  // dummy approve in real mode when no option chosen
+  var dummyBtn = $('#approveDummyD01');
+  if(dummyBtn) dummyBtn.addEventListener('click', function(){
+    var hint = $('#hintD01'); hint.hidden = false;
+    var first = $('#cardD01 .option'); if(first) first.focus({preventScroll:true});
+  });
+  // real prompt anchors (mini-app prompt: bridge). The default action is not prevented.
+  $$('.act-real').forEach(function(a){
+    a.addEventListener('click', function(){
+      var key = a.dataset.key, act = a.dataset.act;
+      var it = state.items[key];
+      if(it.state !== 'none') return;
+      if(key === 'd01' && act === 'approve' && !it.choice) return;
+      it.state = 'sent'; it.act = act; it.at = '';
+      if(a.dataset.choice && key === 'd01') it.choice = a.dataset.choice;
+      saveItem(key);
+      renderAll();
+    });
+  });
+
+  // receipt expand
+  $('#receiptToggle').addEventListener('click', function(){
+    var body = $('#receiptBody');
+    var open = body.hidden;
+    body.hidden = !open;
+    $('#receiptToggle').setAttribute('aria-expanded', String(open));
+  });
+
+  // check now
+  $('#checkNowBtn').addEventListener('click', openConfirm);
+  $('#confirmCancel').addEventListener('click', closeSheet);
+  $('#confirmOk').addEventListener('click', function(){ closeSheet(); doCheck('sample'); });
+  $('#confirmOkReal').addEventListener('click', function(){ closeSheet(); doCheck('real'); });
+
+  // copy next instruction
+  $('#copyNextBtn').addEventListener('click', function(){
+    var btn = this;
+    copyText(NEXT_PROMPT).then(function(ok){
+      if(ok){ toast(btn.dataset.toast || '복사했어.'); flashCopied(btn); }
+      else toast('복사가 안 됐어. 문구를 길게 눌러 직접 복사해 줘.');
+    });
+  });
+  // generic copy buttons
+  $$('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var el = document.getElementById(btn.dataset.copy);
+      if(!el) return;
+      var text = el.textContent.replace(/\s+/g, ' ').trim();
+      copyText(text).then(function(ok){
+        if(ok){ toast(btn.dataset.toast || '복사했어.'); flashCopied(btn); }
+        else toast('복사가 안 됐어. 문구를 길게 눌러 직접 복사해 줘.');
+      });
+    });
+  });
+
+  // ring preview
+  $('#ringToggle').addEventListener('click', function(){
+    state.ring = !state.ring;
+    ls.set('s7_ring', state.ring ? 'on' : 'off');
+    renderRing();
+  });
+
+  // team: partner / preset / google
+  $$('#partnerGrid .choice').forEach(function(b){
+    b.addEventListener('click', function(){ state.partner = b.dataset.partner; ls.set('s7_partner', state.partner); renderTeam(); });
+  });
+  $$('#presetList .preset').forEach(function(b){
+    b.addEventListener('click', function(){ state.preset = b.dataset.preset; ls.set('s7_preset', state.preset); renderTeam(); });
+  });
+  $$('#googleGroup .choice').forEach(function(b){
+    b.addEventListener('click', function(){ state.google = b.dataset.google; ls.set('s7_google', state.google); renderTeam(); });
+  });
+  $('#goSampleBtn').addEventListener('click', function(){ setTab('sheet'); });
+
+  $('#reserveConfirm').addEventListener('click', function(){
+    state.reserve = !state.reserve;
+    ls.set('s7_reserve', state.reserve ? 'on' : 'off');
+    renderAll();
+  });
+  $('#chkPartner').addEventListener('click', function(){
+    state.chkPartner = !state.chkPartner;
+    ls.set('s7_chk_partner', state.chkPartner ? '1' : null);
+    renderTeam();
+  });
+  $('#chkPickle').addEventListener('click', function(){
+    state.chkPickle = !state.chkPickle;
+    ls.set('s7_chk_pickle', state.chkPickle ? '1' : null);
+    renderTeam();
+  });
+
+  // settings: sample mode switch
+  $('#sampleModeSwitch').addEventListener('click', function(){
+    state.mode = state.mode === 'real' ? 'sample' : 'real';
+    ls.set('s7_mode', state.mode);
+    renderAll();
+    toast(state.mode === 'real' ? '실제 전달 모드야. 버튼이 피클 채팅으로 넘어가.' : '샘플 체험 모드야. 버튼을 눌러도 화면 안에서만 바뀌어.');
+  });
+  // settings: frequency
+  $$('#freqGroup [data-freq]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var f = b.dataset.freq;
+      if(f === '2'){ state.freq = '2'; state.freqExp = 0; }
+      else { state.freq = f; state.freqExp = Date.now() + FREQ_SPAN; }
+      ls.set('s7_freq', state.freq);
+      ls.set('s7_freq_exp', state.freqExp ? String(state.freqExp) : null);
+      renderSettings();
+      if(f !== '2') toast('하루 ' + f + '회 예약으로 바꿨어. 7일 뒤 자동 만료돼.');
+    });
+  });
+  $('#resetSampleBtn').addEventListener('click', function(){
+    ['s7_d01','s7_d02','s7_b01','s7_check','s7_reserve','s7_ring','s7_partner','s7_preset','s7_google','s7_chk_partner','s7_chk_pickle','s7_freq','s7_freq_exp','s7_mode'].forEach(function(k){ ls.del(k); });
+    ss.del('s7_tab');
+    location.reload();
+  });
+
+  /* ---------- timers ---------- */
+  function tick(){
+    var today = dayKey(new Date());
+    if(!state.check || state.check.day !== today){ loadCheck(); saveCheck(); renderAll(); return; }
+    if((state.freq === '4' || state.freq === '6') && state.freqExp && state.freqExp <= Date.now()){
+      loadFreq(); renderSettings(); return;
+    }
+    renderCheck();
+  }
+  setInterval(tick, 30000);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) tick(); });
+
+  /* ---------- init ---------- */
+  loadCheck();
+  loadFreq();
+  ITEMS.forEach(function(k){ state.items[k] = parseItem(ls.get('s7_' + k)); });
+  initTheme();
+  renderAll();
+})();
+</script>
+</body>
+</html>
