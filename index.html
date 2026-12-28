@@ -10,7 +10,7 @@
 <script>
 (function(){
   try{
-    var t = localStorage.getItem('s7_theme');
+    var t = localStorage.getItem('app_theme');
     if(t !== 'light' && t !== 'dark'){
       t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
     }
@@ -94,15 +94,15 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
 ul,ol{list-style:none; padding:0}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
 .mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-.wrap{max-width:560px; margin:0 auto; padding:14px 16px calc(36px + env(safe-area-inset-bottom))}
+.wrap{max-width:560px; margin:0 auto; padding:10px 16px calc(36px + env(safe-area-inset-bottom))}
 
 /* ===== Header ===== */
-.top{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:4px 2px 12px}
+.top{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:2px 2px 8px}
 .brand{min-width:0}
-.beta-tag{display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.01em; color:var(--key-ink); background:var(--key-soft); padding:3px 9px; border-radius:999px; line-height:1.35}
-.top h1{margin:6px 0 0; font-size:21px; line-height:1.25; font-weight:800; letter-spacing:-.025em}
-.promise{margin:3px 0 0; font-size:13px; color:var(--quiet); font-weight:600; letter-spacing:-.01em}
-.top-actions{display:flex; gap:8px; flex:0 0 auto}
+.beta-tag{display:inline-block; font-size:11px; font-weight:700; letter-spacing:.01em; color:var(--key-ink); background:var(--key-soft); padding:2px 8px; border-radius:999px; line-height:1.35}
+.top h1{margin:4px 0 0; font-size:20px; line-height:1.25; font-weight:800; letter-spacing:-.025em}
+.promise{margin:2px 0 0; font-size:12.5px; color:var(--quiet); font-weight:600; letter-spacing:-.01em}
+.top-actions{display:flex; gap:6px; flex:0 0 auto}
 .icon-btn{width:44px; height:44px; border:0; border-radius:14px; background:var(--card); color:var(--text); display:grid; place-items:center; transition:transform .12s ease-out, background .15s}
 .icon-btn:active{transform:scale(.94)}
 .icon-btn svg{width:20px; height:20px}
@@ -110,37 +110,33 @@ html[data-theme="dark"] .ic-sun{display:none}
 html:not([data-theme="dark"]) .ic-moon{display:none}
 
 /* ===== Tabs ===== */
-.tabbar{position:sticky; top:0; z-index:30; background:var(--ground); margin:0 -16px; padding:6px 16px 10px}
+.tabbar{position:sticky; top:0; z-index:30; background:var(--ground); margin:0 -16px; padding:4px 16px 8px}
 .tabs{display:flex; background:var(--card); border-radius:999px; padding:4px; gap:4px}
-.tab{flex:1; min-height:46px; border:0; border-radius:999px; background:transparent; color:var(--quiet); font-size:14.5px; font-weight:700; letter-spacing:-.01em; transition:transform .12s ease-out, background .15s, color .15s}
+.tab{flex:1; min-height:44px; border:0; border-radius:999px; background:transparent; color:var(--quiet); font-size:14.5px; font-weight:700; letter-spacing:-.01em; transition:transform .12s ease-out, background .15s, color .15s}
 .tab[aria-selected="true"]{background:var(--key); color:var(--on-key)}
 .tab:active{transform:scale(.98)}
-.panel{padding-top:4px}
+.panel{padding-top:2px}
 
-/* ===== Sample bar ===== */
-.sample-bar{display:flex; align-items:center; gap:10px; background:var(--card); border-radius:16px; padding:12px 14px; margin-top:6px}
-.sample-pill{flex:0 0 auto; background:var(--key); color:var(--on-key); font-size:12.5px; font-weight:800; padding:5px 10px; border-radius:999px; line-height:1.3; white-space:nowrap}
+/* ===== Sample bar (thin 1-line) ===== */
+.sample-bar{display:flex; align-items:center; gap:8px; background:var(--card); border-radius:12px; padding:7px 12px; margin-top:2px; min-height:36px}
+.sample-pill{flex:0 0 auto; background:var(--key); color:var(--on-key); font-size:11.5px; font-weight:800; padding:3px 8px; border-radius:999px; line-height:1.3; white-space:nowrap}
 .sample-bar.real .sample-pill{background:var(--warn-soft); color:var(--warn-ink)}
-.sample-text{margin:0; font-size:13px; line-height:1.45; color:var(--quiet); font-weight:500}
+.sample-text{margin:0; flex:1; min-width:0; font-size:12px; line-height:1.4; color:var(--quiet); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 
-/* ===== Summary ===== */
-.summary{padding:20px 2px 4px}
-.summary-title{margin:0; font-size:22px; line-height:1.32; font-weight:800; letter-spacing:-.025em; text-wrap:balance}
-.summary-meta{margin:7px 0 0; font-size:14px; color:var(--quiet); font-weight:500}
-.summary-meta b{color:var(--text); font-weight:700}
-.summary-flow{margin:8px 0 0; font-size:13.5px; font-weight:700; color:var(--key-ink); letter-spacing:-.01em}
-.summary-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:10px}
-.state-pill{display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 14px; border:0; border-radius:999px; font-size:13px; font-weight:700; letter-spacing:-.01em; transition:transform .12s ease-out}
-.state-pill:active{transform:scale(.97)}
-.state-pill .dot{width:8px; height:8px; border-radius:50%; flex:0 0 auto}
-.state-pill.warn{background:var(--warn-soft); color:var(--warn-ink)}
-.state-pill.warn .dot{background:var(--warn-ink)}
-.state-pill.ok{background:var(--ok-soft); color:var(--ok-ink)}
-.state-pill.ok .dot{background:var(--ok-ink)}
-.pill-hint{font-size:12px; color:var(--faint)}
+/* ===== Summary: one line (counts + last + reserve absorbed) ===== */
+.summary{padding:10px 2px 0}
+.summary-line{display:flex; align-items:center; flex-wrap:wrap; gap:2px 2px; font-size:12px; font-weight:600; color:var(--quiet); line-height:1.4}
+.summary-line b{color:var(--text); font-weight:800}
+.summary-line .sep{color:var(--faint); font-weight:700}
+.reserve-inline{display:inline-flex; align-items:center; gap:4px; min-height:44px; padding:0 10px; border:0; border-radius:999px; font-size:11.5px; font-weight:700; letter-spacing:-.01em; transition:transform .12s ease-out}
+.reserve-inline.warn{background:var(--warn-soft); color:var(--warn-ink)}
+.reserve-inline.ok{background:var(--ok-soft); color:var(--ok-ink)}
+.reserve-inline:disabled{cursor:default}
+.summary-flow{margin:0 0 0; font-size:12.5px; font-weight:700; color:var(--key-ink); letter-spacing:-.01em}
 
 /* ===== Cards ===== */
-.stack{display:flex; flex-direction:column; gap:12px; margin-top:14px}
+.stack{display:flex; flex-direction:column; gap:12px; margin-top:10px}
+#liveCards{display:flex; flex-direction:column; gap:12px}
 .card{background:var(--card); border-radius:20px; padding:18px}
 .item-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
 .item-id{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12px; font-weight:700; color:var(--quiet)}
@@ -152,13 +148,16 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
 .badge.info{background:var(--key-soft); color:var(--key-ink)}
 .badge.warn{background:var(--warn-soft); color:var(--warn-ink)}
 .badge.ok{background:var(--ok-soft); color:var(--ok-ink)}
-.item-title{margin:12px 0 0; font-size:18px; line-height:1.42; font-weight:700; letter-spacing:-.02em; text-wrap:balance}
+.card-sync{margin:6px 0 0; font-size:12px; font-weight:600; color:var(--quiet); line-height:1.4}
+.item-title{margin:8px 0 0; font-size:18px; line-height:1.42; font-weight:700; letter-spacing:-.02em; text-wrap:balance}
 .item-detail{margin:6px 0 0; font-size:14.5px; line-height:1.55; color:var(--quiet)}
 .task-list{display:flex; flex-direction:column; gap:6px; margin-top:12px}
 .task-list li{display:flex; align-items:baseline; gap:9px; background:var(--fill); border-radius:10px; padding:9px 12px; font-size:14px; font-weight:600; line-height:1.45; letter-spacing:-.01em}
 .task-num{flex:0 0 auto; font-weight:800; color:var(--quiet)}
 .task-badge{margin-left:auto; flex:0 0 auto; font-size:11.5px; font-weight:700; color:var(--warn-ink); background:var(--warn-soft); padding:2px 8px; border-radius:8px; white-space:nowrap; line-height:1.5}
-.state-pill:disabled{cursor:default; transform:none}
+.sync-steps{display:flex; flex-direction:column; gap:6px; margin-top:12px}
+.sync-steps li{display:flex; align-items:baseline; gap:8px; font-size:13.5px; font-weight:600; color:var(--quiet); line-height:1.5}
+.sync-steps .task-num{color:var(--key-ink)}
 
 /* options */
 .options{display:flex; flex-direction:column; gap:8px; margin-top:14px}
@@ -170,7 +169,7 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
 .option[aria-checked="true"]{background:var(--sel-bg); box-shadow:inset 0 0 0 2px var(--sel-ring); color:var(--sel-ink)}
 .option[aria-checked="true"] .opt-key{color:var(--sel-ink)}
 .option[aria-checked="true"] .opt-check{opacity:1}
-.option:disabled{opacity:.7}
+.option:disabled{cursor:default}
 .hint{margin:10px 0 0; font-size:13px; font-weight:700; color:var(--warn-ink)}
 
 /* buttons */
@@ -186,6 +185,14 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
 .notice{margin-top:14px; background:var(--fill); border-radius:12px; padding:12px 14px}
 .notice-text{margin:0; font-size:13.5px; font-weight:600; line-height:1.5; color:var(--text)}
 .notice-meta{margin:4px 0 0; font-size:12px; color:var(--quiet); line-height:1.45}
+
+/* ===== Failure receipt (never silent) ===== */
+.fail-receipt{margin-top:12px; background:var(--danger-soft); border-radius:12px; padding:11px 13px}
+.fail-title{display:inline-block; font-size:12px; font-weight:800; color:var(--danger); letter-spacing:-.01em}
+.fail-text{margin:4px 0 0; font-size:13px; font-weight:700; line-height:1.5; color:var(--text)}
+.fail-meta{margin:2px 0 0; font-size:12px; color:var(--quiet); line-height:1.45}
+.fail-copy{display:flex; align-items:center; justify-content:center; width:100%; min-height:44px; margin-top:8px; padding:6px 12px; border:0; border-radius:12px; background:var(--card); color:var(--text); font-size:13px; font-weight:700; text-align:center; transition:transform .12s ease-out}
+.fail-copy:active{transform:scale(.98)}
 
 /* ===== Receipt ===== */
 .receipt{padding:0}
@@ -207,33 +214,18 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
 .rcpt-tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
 .tag{display:inline-block; font-size:12px; font-weight:700; line-height:1.4; padding:4px 9px; border-radius:8px; background:var(--warn-soft); color:var(--warn-ink)}
 .rcpt-legend{margin:12px 2px 0; font-size:12px; line-height:1.55; color:var(--quiet)}
+.rcpt-empty{margin:2px 0 0; font-size:13px; color:var(--quiet); line-height:1.5}
+
+/* ===== Live guide ===== */
+.guide-title{margin:0; font-size:17px; font-weight:800; letter-spacing:-.015em; line-height:1.35}
+.guide-flow{margin:8px 0 0; font-size:14.5px; font-weight:800; color:var(--key-ink); letter-spacing:-.01em}
+.guide-desc{margin:6px 0 0; font-size:13.5px; color:var(--quiet); line-height:1.55}
+.live-guide .prompt-box{margin-top:10px}
+.live-guide .btn.big{margin-top:10px}
 
 /* ===== Bottom actions ===== */
-.bottom-actions{margin-top:22px; display:flex; flex-direction:column; gap:10px}
+.bottom-actions{margin-top:18px; display:flex; flex-direction:column; gap:10px}
 .btn-sub{margin:-2px 0 6px; text-align:center; font-size:12.5px; color:var(--quiet); line-height:1.5}
-
-/* ===== Token ring preview ===== */
-.ring-sec{margin-top:16px}
-.ring-toggle{display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:0 16px 0 10px; border:0; border-radius:999px; background:var(--card); color:var(--quiet); font-size:13px; font-weight:700; letter-spacing:-.01em}
-.ring-toggle[aria-checked="true"]{background:var(--key-soft); color:var(--key-ink)}
-.ring-switch{width:34px; height:20px; border-radius:999px; background:var(--fill-hi); position:relative; flex:0 0 auto; transition:background .15s}
-.ring-switch::after{content:""; position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:50%; background:var(--card); transition:transform .16s ease-out}
-.ring-toggle[aria-checked="true"] .ring-switch{background:var(--key)}
-.ring-toggle[aria-checked="true"] .ring-switch::after{transform:translateX(14px); background:var(--on-key)}
-.ring-review{margin:0 2px 6px; font-size:12px; font-weight:700; color:var(--quiet); line-height:1.5}
-.ring-caption{margin:8px 2px 0; font-size:12px; color:var(--quiet); line-height:1.5}
-.rings{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px}
-.ring-card{display:flex; align-items:center; gap:10px; background:var(--card); border-radius:16px; padding:12px 11px; min-width:0}
-.ring-viz{flex:0 0 auto; width:42px; height:42px; position:relative}
-.ring-viz svg{width:42px; height:42px; transform:rotate(-90deg); display:block}
-.ring-track{fill:none; stroke:var(--fill-hi); stroke-width:5}
-.ring-bar{fill:none; stroke:var(--key); stroke-width:5; stroke-linecap:round}
-.ring-viz.unknown .ring-track{stroke-dasharray:3 4}
-.ring-val{position:absolute; inset:0; display:grid; place-items:center; font-size:11px; font-weight:800; color:var(--quiet)}
-.ring-info{min-width:0; flex:1}
-.ring-name{display:block; font-size:12.5px; font-weight:700; color:var(--quiet); line-height:1.3}
-.ring-pct{display:block; font-size:20px; font-weight:800; letter-spacing:-.02em; line-height:1.25}
-.ring-sub{display:block; margin-top:2px; font-size:11.5px; color:var(--quiet); line-height:1.4}
 .foot-note{margin:22px 4px 0; font-size:12px; color:var(--quiet); line-height:1.55; text-align:center}
 
 /* ===== Team onboarding ===== */
@@ -264,6 +256,10 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
 .choice[aria-checked="true"]{background:var(--sel-bg); box-shadow:inset 0 0 0 2px var(--sel-ring); color:var(--sel-ink)}
 .choice[aria-checked="true"] small{color:var(--sel-ink)}
 .choice:active{transform:scale(.98)}
+.choice.is-soon{box-shadow:inset 0 0 0 1.5px var(--fill-hi); color:var(--quiet); cursor:default}
+.choice.is-soon b{color:var(--quiet)}
+.choice.is-soon:active{transform:none}
+.soon-badge{display:inline-block; font-size:11px; font-weight:800; color:var(--warn-ink); background:var(--warn-soft); padding:1px 6px; border-radius:6px; margin-left:3px; vertical-align:middle; line-height:1.5}
 .choice-note{margin:10px 0 0; background:var(--fill); border-radius:12px; padding:11px 13px; font-size:13px; line-height:1.55; color:var(--quiet)}
 .choice-note.warn{background:var(--warn-soft); color:var(--warn-ink); font-weight:600}
 .sub-tag{display:inline-block; font-size:11.5px; font-weight:700; color:var(--quiet); background:var(--fill); padding:2px 7px; border-radius:8px; margin-left:4px; vertical-align:middle; line-height:1.4}
@@ -280,6 +276,8 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
 .preset span{font-size:13px; color:var(--quiet); font-weight:500}
 .preset[aria-checked="true"]{background:var(--sel-bg); box-shadow:inset 0 0 0 2px var(--sel-ring); color:var(--sel-ink)}
 .preset[aria-checked="true"] span{color:var(--sel-ink)}
+.rec-badge{display:inline-block; font-size:11px; font-weight:800; color:var(--key-ink); background:var(--key-soft); padding:1px 7px; border-radius:999px; margin-left:4px; vertical-align:middle; line-height:1.5}
+.preset[aria-checked="true"] .rec-badge{background:var(--sel-bg); color:var(--sel-ink)}
 .preset-hint{margin:10px 2px 0; font-size:13px; color:var(--quiet); line-height:1.5}
 .preset-detail{margin-top:14px}
 .pd-cap{margin:0 0 6px; font-size:12px; font-weight:700; color:var(--quiet)}
@@ -355,7 +353,7 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
   .wrap{padding-left:12px; padding-right:12px}
   .tabbar{margin-left:-12px; margin-right:-12px; padding-left:12px; padding-right:12px}
   .card{padding:16px}
-  .summary-title{font-size:20px}
+  .summary-line{font-size:12.5px}
   .team-hero h2{font-size:20px}
   .choice-grid{grid-template-columns:1fr}
 }
@@ -422,29 +420,29 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
 
       <div class="sample-bar" id="sampleBar">
         <span class="sample-pill" id="samplePill">샘플 체험 · 0토큰</span>
-        <p class="sample-text" id="sampleText">로컬 미리보기야. 실제 시트나 피클 채팅으로는 아무것도 보내지 않아.</p>
+        <span class="sample-text" id="sampleText">로컬 미리보기 · 실제 전송 없음</span>
       </div>
 
       <section class="summary" aria-label="오늘 요약">
-        <h2 class="summary-title">오늘 결정할 것 2개 · 막힌 일 1개</h2>
-        <p class="summary-meta" id="summaryMeta">샘플 기준 <b id="lastCheck">07:03</b> · 다음 확인 <b>10:00</b></p>
-        <p class="summary-flow">고르기 → 피클에게 전달 → 다음 확인 때 영수증</p>
-        <div class="summary-row">
-          <button type="button" class="state-pill warn" id="reservePill" aria-pressed="false" title="미리보기 전환 · 실제 등록 아님">
-            <span class="dot" aria-hidden="true"></span><span id="reservePillText">예약 미등록 · 수동 확인만 가능</span>
+        <div class="summary-line" id="summaryLine">
+          <span id="sumWaiting">대기 2건</span><span class="sep" aria-hidden="true">·</span><span id="sumBlocked">막힌 일 1건</span><span class="sep" aria-hidden="true">·</span><span id="sumLast">마지막 확인 <b id="lastCheck">샘플 07:03</b></span>
+          <button type="button" class="reserve-inline warn" id="reservePill" aria-pressed="false" title="미리보기 전환 · 실제 등록 아님">
+            <span id="reservePillText">예약 미등록</span>
           </button>
-          <span class="pill-hint" id="pillHint">미리보기 전환 · 실제 등록 아님</span>
         </div>
+        <p class="summary-flow" id="summaryFlow">고르기 → 피클에게 전달 → 다음 확인 때 영수증</p>
       </section>
 
-      <div class="stack">
+      <!-- ===== 샘플 체험 트랙 ===== -->
+      <div class="stack" id="sampleStack">
 
         <!-- 결정 1 -->
-        <article class="card decision" id="cardD01" data-id="#D-01" data-state="none" data-has-choice="1">
+        <article class="card decision" id="cardD01" data-id="#D-01" data-key="d01" data-state="none">
           <div class="item-head">
             <span class="item-id">#D-01</span>
             <span class="badge neutral" data-role="state">결정 전</span>
           </div>
+          <p class="card-sync" data-role="sync">샘플 기준 07:03</p>
           <h3 class="item-title">오늘 글 제목 2안 중 하나로 골라줘</h3>
           <div class="options" role="radiogroup" aria-label="글 제목 2안">
             <button type="button" class="option" role="radio" aria-checked="false" data-choice="A">
@@ -460,10 +458,6 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
           <div class="acts">
             <button type="button" class="btn primary act-sample" data-key="d01" data-act="approve" data-label="피클에게 승인 전달">피클에게 승인 전달</button>
             <button type="button" class="btn secondary act-sample" data-key="d01" data-act="hold" data-label="피클에게 보류 전달">피클에게 보류 전달</button>
-            <button type="button" class="btn primary act-dummy" id="approveDummyD01" hidden>피클에게 승인 전달</button>
-            <a class="btn primary act-real" data-key="d01" data-act="approve" data-choice="A" href="prompt:시트 협업 결정함 #D-01 승인: 'A. 단톡 토큰 그만 태우는 법'으로 정해. 시트에 기록하고 다음 확인 때 영수증으로 보여 줘." hidden>피클에게 승인 전달</a>
-            <a class="btn primary act-real" data-key="d01" data-act="approve" data-choice="B" href="prompt:시트 협업 결정함 #D-01 승인: 'B. AI끼리 일하고 결과만 받는 법'으로 정해. 시트에 기록하고 다음 확인 때 영수증으로 보여 줘." hidden>피클에게 승인 전달</a>
-            <a class="btn secondary act-real" data-key="d01" data-act="hold" href="prompt:시트 협업 결정함 #D-01 보류: 오늘 글 제목은 지금 정하지 말고 다음 확인 때 다시 물어봐 줘." hidden>피클에게 보류 전달</a>
           </div>
           <div class="notice" data-role="notice" hidden>
             <p class="notice-text"></p>
@@ -472,11 +466,12 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
         </article>
 
         <!-- 결정 2 -->
-        <article class="card decision" id="cardD02" data-id="#D-02" data-state="none">
+        <article class="card decision" id="cardD02" data-id="#D-02" data-key="d02" data-state="none">
           <div class="item-head">
             <span class="item-id">#D-02</span>
             <span class="badge neutral" data-role="state">결정 전</span>
           </div>
+          <p class="card-sync" data-role="sync">샘플 기준 07:03</p>
           <h3 class="item-title">이번 주 할 일 5개 중 하나는 미뤄야 해</h3>
           <p class="item-detail">③ 오래된 파일 폴더 정리를 다음 주로 미루고, 나머지 4개는 이번 주에 남길까?</p>
           <ul class="task-list" aria-label="이번 주 할 일 5개">
@@ -489,8 +484,6 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
           <div class="acts">
             <button type="button" class="btn primary act-sample" data-key="d02" data-act="approve" data-label="피클에게 승인 전달">피클에게 승인 전달</button>
             <button type="button" class="btn secondary act-sample" data-key="d02" data-act="hold" data-label="피클에게 보류 전달">피클에게 보류 전달</button>
-            <a class="btn primary act-real" data-key="d02" data-act="approve" href="prompt:시트 협업 결정함 #D-02 승인: 이번 주 할 일 중 '오래된 파일 폴더 정리'를 다음 주로 미루고 나머지 4개는 이번 주에 남겨. 시트에 기록해 줘." hidden>피클에게 승인 전달</a>
-            <a class="btn secondary act-real" data-key="d02" data-act="hold" href="prompt:시트 협업 결정함 #D-02 보류: 이번 주 할 일 정리는 지금 하지 말고 다음 확인 때 다시 물어봐 줘." hidden>피클에게 보류 전달</a>
           </div>
           <div class="notice" data-role="notice" hidden>
             <p class="notice-text"></p>
@@ -499,17 +492,17 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
         </article>
 
         <!-- 막힌 일 1개 -->
-        <article class="card decision" id="cardB01" data-id="#B-01" data-state="none">
+        <article class="card decision" id="cardB01" data-id="#B-01" data-key="b01" data-state="none">
           <div class="item-head">
             <span class="item-id">#B-01</span>
             <span class="item-kind">막힌 일</span>
             <span class="badge neutral" data-role="state">결정 전</span>
           </div>
+          <p class="card-sync" data-role="sync">샘플 기준 07:03</p>
           <h3 class="item-title">파트너 AI 기록에 시각이 없어</h3>
           <p class="item-detail">오래된 기록인지 판단할 수 없어. 다시 확인을 요청할까?</p>
           <div class="acts single">
             <button type="button" class="btn primary act-sample" data-key="b01" data-act="request" data-label="피클에게 다시 확인 요청">피클에게 다시 확인 요청</button>
-            <a class="btn primary act-real" data-key="b01" data-act="request" href="prompt:시트 협업 결정함 #B-01 다시 확인: 파트너 AI 기록에 시각이 없어. 담당과 기록 시각을 다시 확인해서 시트에 남겨 줘." hidden>피클에게 다시 확인 요청</a>
           </div>
           <div class="notice" data-role="notice" hidden>
             <p class="notice-text"></p>
@@ -568,46 +561,64 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
         </article>
       </div>
 
-      <!-- bottom actions -->
-      <div class="bottom-actions">
-        <button type="button" class="btn primary big" id="checkNowBtn">피클에게 지금 확인 요청</button>
-        <p class="btn-sub" id="checkNowSub">오늘 추가 확인 3/3회 남음 · 한 번 하면 60분 동안 다시 못 눌러</p>
+      <div class="bottom-actions" id="sampleActions">
+        <button type="button" class="btn primary big" id="checkNowBtn">지금 확인 장면 미리보기 (샘플)</button>
+        <p class="btn-sub" id="checkNowSub">샘플 미리보기 · 실제 시트는 읽지 않아 · 오늘 미리보기 3/3회 남음 · 한 번 보면 60분 동안 다시 못 눌러</p>
         <button type="button" class="btn secondary big" id="copyNextBtn" data-toast="복사했어. 피클 채팅에 붙여 넣어 줘.">다음 지시 복사</button>
       </div>
 
-      <!-- token ring preview -->
-      <section class="ring-sec" aria-label="토큰 링 미리보기">
-        <p class="ring-review">검수용 비교 토글 · 출시본은 15:00 시험 후 확정</p>
-        <button type="button" class="ring-toggle" id="ringToggle" role="switch" aria-checked="false">
-          <span class="ring-switch" aria-hidden="true"></span>
-          <span id="ringToggleLabel">토큰 링 OFF (기본)</span>
-        </button>
-        <p class="ring-caption" id="ringCaption">샘플 기준 · 실제 사용량이 아닌 예시 숫자야. 토큰 링은 15:00 연결 시험을 통과하면 하단 보조로만 붙어. 꺼도 결정함은 그대로 완성돼.</p>
-        <div class="rings" id="ringCards" hidden>
-          <div class="ring-card">
-            <div class="ring-viz" aria-hidden="true">
-              <svg viewBox="0 0 42 42"><circle class="ring-track" cx="21" cy="21" r="17"/><circle class="ring-bar" cx="21" cy="21" r="17" stroke-dasharray="72.6 106.8"/></svg>
-              <span class="ring-val">68</span>
-            </div>
-            <div class="ring-info">
-              <span class="ring-name"><span id="ringPartnerName">파트너 AI</span> · 샘플 예시</span>
-              <span class="ring-pct">68%</span>
-              <span class="ring-sub">샘플 기준 · 출처 조회</span>
-            </div>
+      <!-- ===== 실제 모드 트랙 (피클 State 동기화) ===== -->
+      <div class="stack" id="liveStack" hidden>
+        <article class="card live-empty" id="liveEmpty">
+          <div class="item-head">
+            <span class="item-id">실제 모드</span>
+            <span class="badge neutral" data-role="sync">동기화 대기</span>
           </div>
-          <div class="ring-card">
-            <div class="ring-viz unknown" aria-hidden="true">
-              <svg viewBox="0 0 42 42"><circle class="ring-track" cx="21" cy="21" r="17"/></svg>
-              <span class="ring-val">?</span>
-            </div>
-            <div class="ring-info">
-              <span class="ring-name">피클</span>
-              <span class="ring-pct">모름</span>
-              <span class="ring-sub">내부 미노출</span>
-            </div>
+          <h3 class="item-title">아직 첫 동기화 전</h3>
+          <p class="item-detail">피클이 예약된 시각에 시트를 읽어 앱 상태로 넣어 주면 여기에 결정 카드가 나타나. 지금은 가짜 카드를 보여 주지 않아.</p>
+          <ul class="sync-steps">
+            <li><span class="task-num">1</span><span>내 팀 만들기에서 구글 계정·시트 주소를 넣어.</span></li>
+            <li><span class="task-num">2</span><span>동기화 지시문을 복사해 피클 채팅에 붙여 넣어.</span></li>
+            <li><span class="task-num">3</span><span>첫 동기화가 오면 카드와 영수증이 여기에 표시돼.</span></li>
+          </ul>
+          <div id="liveEmptyFail" hidden></div>
+        </article>
+
+        <div id="liveCards"></div>
+
+        <article class="card receipt" id="liveReceiptCard" hidden>
+          <button type="button" class="rcpt-head" id="liveReceiptToggle" aria-expanded="false" aria-controls="liveReceiptBody">
+            <span class="rcpt-main">
+              <span class="rcpt-label">최신 교차 영수증 · 실제</span>
+              <span class="rcpt-title" id="liveReceiptTitle"></span>
+              <span class="rcpt-meta" id="liveReceiptMeta"></span>
+            </span>
+            <span class="rcpt-side">
+              <span class="badge neutral" id="liveReceiptBadge">대기</span>
+              <svg class="rcpt-chev" aria-hidden="true"><use href="#ic-chev"/></svg>
+            </span>
+          </button>
+          <div class="rcpt-body" id="liveReceiptBody" hidden>
+            <div id="liveReceiptFail" hidden></div>
+            <ul class="rcpt-list" id="liveReceiptList"></ul>
+            <p class="rcpt-empty" id="liveReceiptEmpty" hidden>아직 영수증이 없어. 첫 동기화가 오면 여기에 표시돼.</p>
+            <p class="rcpt-legend">신뢰 단계 · 확인됨 (담당·검수자·시각 모두 있음) / 기록 있음 (한쪽 기록만 있음) / 확인 필요 (시각 없음·오래됨·비어 있음)</p>
           </div>
-        </div>
-      </section>
+        </article>
+
+        <article class="card live-guide" id="liveGuide">
+          <h3 class="guide-title">실제 모드 안내</h3>
+          <p class="guide-flow">하루 2회 예약 → 시트 읽기 → 앱 상태 반영</p>
+          <p class="guide-desc">이 앱은 브라우저에서 시트를 직접 읽지 않아. 피클이 하루 2회 예약된 시각에 시트를 읽어 미니앱 State로 넣어 줘.</p>
+          <p class="prompt-box" id="syncPromptText"></p>
+          <button type="button" class="btn primary big" id="syncCopyBtn" data-copy="syncPromptText" data-requires-sheet="1" data-toast="복사했어. 피클 채팅에 붙여 넣어 동기화 예약을 등록해 줘.">동기화 지시문 복사</button>
+        </article>
+      </div>
+
+      <div class="bottom-actions" id="liveActions" hidden>
+        <button type="button" class="btn primary big" id="checkNowLiveBtn">피클에게 지금 확인 요청</button>
+        <p class="btn-sub" id="checkNowLiveSub">오늘 추가 확인 3/3회 남음 · 한 번 하면 60분 동안 다시 못 눌러</p>
+      </div>
 
       <p class="foot-note">이 앱은 시트를 직접 읽거나 쓰지 않아. 확인은 피클이 예약된 시각이나 요청할 때만 해.</p>
     </section>
@@ -632,7 +643,7 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
         <li class="card step" id="step1">
           <div class="step-head">
             <span class="step-num" aria-hidden="true">1</span>
-            <h3>30초 샘플 결정함 체험</h3>
+            <h3 id="step1Title">30초 샘플 결정함 체험</h3>
             <span class="step-state">대기</span>
           </div>
           <p class="step-desc" id="step1Desc">결정함에서 아무 결정이나 하나 눌러 보면 체험이 끝나.</p>
@@ -650,17 +661,18 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
 
           <h4 class="sub-h">파트너 AI 1개 <span class="sub-tag">필수</span></h4>
           <div class="choice-grid" id="partnerGrid" role="radiogroup" aria-label="파트너 AI 고르기">
-            <button type="button" class="choice" role="radio" aria-checked="false" data-partner="muse"><b>뮤즈</b><small>시트에 기록</small></button>
-            <button type="button" class="choice" role="radio" aria-checked="false" data-partner="gemini"><b>제미나이</b><small>시트 기록 가능 여부 확인 필요 (안 되면 수동 전달)</small></button>
-            <button type="button" class="choice" role="radio" aria-checked="false" data-partner="bird"><b>버드</b><small>독스 별도 경로</small></button>
-            <button type="button" class="choice" role="radio" aria-checked="false" data-partner="other"><b>기타 무료 AI</b><small>수동 전달</small></button>
+            <button type="button" class="choice" role="radio" aria-checked="false" data-partner="muse"><b>뮤즈</b><small>시트에 직접 기록 · 검증 완료</small></button>
+            <button type="button" class="choice" role="radio" aria-checked="false" data-partner="gemini"><b>제미나이</b><small>시트에 직접 기록 · 검증 완료</small></button>
+            <button type="button" class="choice is-soon" role="radio" aria-checked="false" aria-disabled="true" data-partner="bird" data-soon="1"><b>버드 <span class="soon-badge">준비 중</span></b><small>v1.1 예정 · 독스 우회</small></button>
+            <button type="button" class="choice is-soon" role="radio" aria-checked="false" aria-disabled="true" data-partner="other" data-soon="1"><b>기타 AI <span class="soon-badge">준비 중</span></b><small>시트 기록 미확인</small></button>
           </div>
           <p class="choice-note" id="partnerNote" hidden></p>
+          <p class="choice-note warn" id="partnerSoonNote" hidden></p>
 
           <h4 class="sub-h">결과 프리셋 1개 <span class="sub-tag">필수</span></h4>
           <p class="sub-desc">내일 아침 뭘 받게 되는지로 골라 봐.</p>
           <div class="preset-list" id="presetList" role="radiogroup" aria-label="결과 프리셋 고르기">
-            <button type="button" class="preset" role="radio" aria-checked="false" data-preset="morning"><b>아침 수집</b><span>매일 볼 것만 모아줘</span></button>
+            <button type="button" class="preset" role="radio" aria-checked="false" data-preset="morning"><b>아침 수집 <span class="rec-badge">추천</span></b><span>매일 볼 것만 모아줘</span></button>
             <button type="button" class="preset" role="radio" aria-checked="false" data-preset="content"><b>콘텐츠 소재</b><span>아이디어와 초안 재료를 쌓아줘</span></button>
             <button type="button" class="preset" role="radio" aria-checked="false" data-preset="work"><b>내 일 정리</b><span>할 일, 예약, 막힌 일을 정리해줘</span></button>
           </div>
@@ -727,8 +739,8 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
             <span class="step-state">대기</span>
           </div>
           <p class="warn-line">앱은 예약을 대신 등록할 수 없어. 아래 문구를 복사해서 피클 채팅에 붙여 넣으면 등록돼.</p>
-          <p class="prompt-box" id="reservePromptText" style="margin-top:10px">매일 07:00과 10:00에 시트([내 시트 이름/주소])의 협업 결정함을 확인하는 예약을 등록해 줘. 시트를 한 번씩 읽고, 결정할 것과 막힌 일이 있을 때만 짧게 알려 주고, 확인 시각과 교차 영수증도 함께 남겨 줘.</p>
-          <button type="button" class="btn primary big" data-copy="reservePromptText" data-requires-sheet="1" data-toast="복사했어. 피클 채팅에 붙여 넣어서 예약을 등록해 줘.">예약 지시문 복사</button>
+          <p class="prompt-box" id="reservePromptText" style="margin-top:10px"></p>
+          <button type="button" class="btn primary big" data-copy="reservePromptText" data-requires-sheet="1" data-toast="복사했어. 피클 채팅에 붙여 넣어서 동기화 예약을 등록해 줘.">예약 지시문 복사</button>
           <div class="check-list">
             <button type="button" class="check-row" id="reserveConfirm" role="checkbox" aria-checked="false">
               <span class="check-box" aria-hidden="true"><svg><use href="#ic-check"/></svg></span>
@@ -746,10 +758,10 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
           </div>
           <p class="step-desc">첫 기록 시험 지시문을 파트너 AI와 피클에게 각각 따로 보내서 한 줄씩 기록을 남기게 해. 시트에 두 기록이 보이면 아래 내 확인 체크를 눌러.</p>
           <p class="pd-cap mt">파트너 AI에게 보낼 지시문</p>
-          <p class="prompt-box" id="firstRecPromptText">첫 기록 시험이야. 시트([내 시트 이름/주소])에 '테스트 작업' 한 줄을 남기고 작업번호·작업명·담당·상태·기록시각을 적어 줘.</p>
+          <p class="prompt-box" id="firstRecPromptText"></p>
           <button type="button" class="btn secondary big" data-copy="firstRecPromptText" data-requires-sheet="1" data-toast="복사했어. 파트너 AI에게 붙여 넣어 줘.">파트너 AI 지시문 복사</button>
           <p class="pd-cap mt">피클에게 보낼 지시문</p>
-          <p class="prompt-box" id="firstRecPickleText">첫 기록 시험이야. 시트([내 시트 이름/주소])의 '테스트 작업' 줄을 검수하고 검수자·검수 시각·상태를 채워 줘.</p>
+          <p class="prompt-box" id="firstRecPickleText"></p>
           <button type="button" class="btn secondary big" data-copy="firstRecPickleText" data-requires-sheet="1" data-toast="복사했어. 피클 채팅에 붙여 넣어 줘.">피클 지시문 복사</button>
           <p class="check-caption" id="firstRecCaption">내 확인 체크 (실제 기록은 다음 확인 때 검증)</p>
           <div class="check-list">
@@ -780,10 +792,6 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
             <summary>오래된 기록이에요</summary>
             <p>기록 시각이 없거나 24시간이 지났으면 노란불만 띄우지 말고 기록 시각 없음 · 오래됐는지 판단 불가라고 적어 줘. 결정함에서 지금 확인을 요청하면 다시 읽어서 최신 상태로 맞춰 줘.</p>
           </details>
-          <details>
-            <summary>버드 시트 쓰기가 실패해요 (독스 우회)</summary>
-            <p>버드는 시트가 아니라 독스에 기록하는 별도 경로야. 실패가 아니라 다른 기록 경로로 표시하고, 독스에 적힌 시각과 원본 링크를 그대로 영수증에 옮겨 줘.</p>
-          </details>
         </li>
       </ol>
     </section>
@@ -806,7 +814,7 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
   <div class="modal-acts">
     <button type="button" class="btn secondary big" id="confirmCancel" data-autofocus>취소</button>
     <button type="button" class="btn primary big" id="confirmOk">다음 확인 장면 보기 (샘플)</button>
-    <a class="btn primary big" id="confirmOkReal" href="prompt:시트 협업 결정함을 지금 한 번 확인해 줘. 시트를 다시 읽고 오늘 결정할 것과 막힌 일을 정리해서 알려 줘." hidden>피클에게 확인 요청</a>
+    <a class="btn primary big" id="confirmOkReal" href="prompt:시트 협업 결정함을 지금 한 번 확인해 줘." hidden>피클에게 확인 요청</a>
   </div>
 </div>
 
@@ -874,87 +882,148 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
   };
 
   var ITEMS = ['d01','d02','b01'];
+  var THEME_KEY = 'app_theme';
+  var MODE_KEY = 'app_mode';
   var NEXT_PROMPT = '시트 협업 결정함에서 승인한 건을 시트에 반영하고, 다음 확인 때 담당·검수자·기록 시각·원본 링크가 담긴 교차 영수증으로 보여 줘.';
   var D02_POSTPONE = '오래된 파일 폴더 정리';
   var SHEET_PLACEHOLDER = '[내 시트 이름/주소]';
-  var PARTNER_NAMES = {muse:'뮤즈', gemini:'제미나이', bird:'버드', other:'기타 무료 AI'};
   var PARTNER_NOTES = {
-    muse: '뮤즈는 시트에 직접 기록하는 파트너야. 같은 구글 계정이면 권한 설정이 거의 필요 없어.',
-    gemini: '제미나이는 시트 기록 가능 여부를 먼저 확인해야 해. 시트에 못 쓰면 수동 전달로 기록해.',
-    bird: '버드는 시트 대신 독스에 기록해 (독스 별도 경로). 영수증에도 독스 경로로 표시돼.',
-    other: '시트를 직접 읽고 쓰지 못하는 AI는 결과를 붙여 넣는 수동 전달로 기록돼. 영수증에도 수동 전달로 표시돼.'
+    muse: '뮤즈는 시트에 직접 기록하는 파트너야. 실측으로 확인됐어.',
+    gemini: '제미나이는 시트에 직접 기록하는 파트너야. 실측으로 확인됐어. 아래 구글 계정 질문을 함께 확인해 줘.'
+  };
+  var PARTNER_SOON = {
+    bird: '버드는 v1.1 예정이야. 독스 우회 기록이라 v1에서는 아직 열지 않아. 스토어 댓글/리뷰로 요청해 줘.',
+    other: '기타 AI는 시트 기록이 아직 확인되지 않았어. 준비 중이야. 스토어 댓글/리뷰로 요청해 줘.'
   };
   var FREQ_SPAN = 7 * 24 * 60 * 60 * 1000;
   var COOLDOWN = 60 * 60 * 1000;
 
-  var state = {
-    theme: 'light',
-    ring: ls.get('s7_ring') === 'on',
-    mode: ls.get('s7_mode') === 'real' ? 'real' : 'sample',
-    reserve: ls.get('s7_reserve') === 'on',
-    items: {},
-    check: null,
-    freq: '2',
-    freqExp: 0,
-    partner: ls.get('s7_partner') || '',
-    preset: ls.get('s7_preset') || '',
-    google: ls.get('s7_google') || '',
-    sheetRef: ls.get('s7_sheet_ref') || '',
-    chkPartner: ls.get('s7_chk_partner') === '1',
-    chkPickle: ls.get('s7_chk_pickle') === '1'
-  };
-  var tab = ss.get('s7_tab') === 'team' ? 'team' : 'sheet';
+  var mode = ls.get(MODE_KEY) === 'live' ? 'live' : 'sample';
+  var theme = 'light';
+  var tab = ss.get('app_tab') === 'team' ? 'team' : 'sheet';
+  var soonNote = '';
+  var snap = null;
 
+  /* ---------- state: sample_* / live_* 완전 분리 ---------- */
   function p2(n){ return (n < 10 ? '0' : '') + n; }
   function hhmm(d){ return p2(d.getHours()) + ':' + p2(d.getMinutes()); }
   function dayKey(d){ return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }
+
+  function blankState(){
+    return {
+      items: {
+        d01: {state:'none', act:'', choice:'', at:''},
+        d02: {state:'none', act:'', choice:'', at:''},
+        b01: {state:'none', act:'', choice:'', at:''}
+      },
+      check: {day: dayKey(new Date()), n: 0, last: 0},
+      reserve: false,
+      partner: '', preset: '', google: '', sheetRef: '',
+      chkPartner: false, chkPickle: false,
+      freq: '2', freqExp: 0
+    };
+  }
 
   function parseItem(v){
     if(!v) return {state:'none', act:'', choice:'', at:''};
     var p = String(v).split('|');
     return {state: p[0] || 'none', act: p[1] || '', choice: p[2] || '', at: p[3] || ''};
   }
-  function saveItem(k){
-    var it = state.items[k];
-    if(!it || it.state === 'none'){ ls.del('s7_' + k); return; }
-    ls.set('s7_' + k, [it.state, it.act, it.choice, it.at].join('|'));
-  }
 
-  function loadCheck(){
-    var c = null;
-    try{ c = JSON.parse(ls.get('s7_check') || 'null'); }catch(e){ c = null; }
-    var today = dayKey(new Date());
-    if(!c || c.day !== today || typeof c.n !== 'number' || typeof c.last !== 'number'){
-      c = {day: today, n: 0, last: 0};
+  var states = { sample: blankState(), live: blankState() };
+
+  function loadMode(m){
+    var p = m + '_';
+    var st = blankState();
+    ITEMS.forEach(function(k){ st.items[k] = parseItem(ls.get(p + k)); });
+    try{
+      var c = JSON.parse(ls.get(p + 'check') || 'null');
+      if(c && c.day === st.check.day && typeof c.n === 'number' && typeof c.last === 'number'){
+        st.check = {day: c.day, n: c.n, last: c.last};
+      }
+    }catch(e){}
+    st.reserve = ls.get(p + 'reserve') === 'on';
+    var pa = ls.get(p + 'partner') || '';
+    st.partner = (pa === 'muse' || pa === 'gemini') ? pa : '';   /* v1 활성 파트너 2곳만 */
+    st.preset = ls.get(p + 'preset') || '';
+    st.google = ls.get(p + 'google') || '';
+    st.sheetRef = ls.get(p + 'sheet_ref') || '';
+    st.chkPartner = ls.get(p + 'chk_partner') === '1';
+    st.chkPickle = ls.get(p + 'chk_pickle') === '1';
+    st.freq = ls.get(p + 'freq') || '2';
+    st.freqExp = Number(ls.get(p + 'freq_exp') || 0) || 0;
+    if(st.freq !== '4' && st.freq !== '6'){ st.freq = '2'; st.freqExp = 0; }
+    else if(!st.freqExp){
+      st.freqExp = Date.now() + FREQ_SPAN;
+      ls.set(p + 'freq_exp', String(st.freqExp));
+    } else if(st.freqExp <= Date.now()){
+      st.freq = '2'; st.freqExp = 0;
+      ls.set(p + 'freq', '2'); ls.del(p + 'freq_exp');
     }
-    state.check = c;
+    states[m] = st;
   }
-  function saveCheck(){ ls.set('s7_check', JSON.stringify(state.check)); }
+  function S(){ return states[mode]; }
+  function curPrefix(){ return mode === 'live' ? 'live_' : 'sample_'; }
+  function pset(k, v){ ls.set(curPrefix() + k, v); }
+  function pdel(k){ ls.del(curPrefix() + k); }
 
-  function loadFreq(){
-    state.freq = ls.get('s7_freq') || '2';
-    state.freqExp = Number(ls.get('s7_freq_exp') || 0) || 0;
-    if(state.freq !== '4' && state.freq !== '6'){ state.freq = '2'; state.freqExp = 0; return; }
-    if(!state.freqExp){
-      state.freqExp = Date.now() + FREQ_SPAN;
-      ls.set('s7_freq_exp', String(state.freqExp));
-    } else if(state.freqExp <= Date.now()){
-      state.freq = '2'; state.freqExp = 0;
-      ls.set('s7_freq', '2'); ls.del('s7_freq_exp');
+  function saveModeItem(m, k){
+    var it = states[m].items[k];
+    var p = m + '_';
+    if(!it || (it.state === 'none' && !it.choice)){ ls.del(p + k); return; }
+    ls.set(p + k, [it.state, it.act, it.choice, it.at].join('|'));
+  }
+  function saveCheckFor(m){ ls.set(m + '_check', JSON.stringify(states[m].check)); }
+
+  function loadSnap(){
+    snap = null;
+    if(mode !== 'live') return;
+    try{
+      var v = JSON.parse(ls.get('live_snapshot') || 'null');
+      if(v && typeof v === 'object' && !Array.isArray(v)) snap = v;
+    }catch(e){ snap = null; }
+  }
+  function liveItems(){
+    if(!snap || !Array.isArray(snap.items)) return [];
+    return snap.items.filter(function(it){ return it && typeof it === 'object' && it.id; });
+  }
+  function liveKey(id){
+    return String(id).replace(/^#/, '').replace(/[^A-Za-z0-9]/g, '').toLowerCase();
+  }
+  function liveSep(){ return snap && typeOfNum(snap.syncedAt) > 0 ? hhmm(new Date(Number(snap.syncedAt))) : ''; }
+  function typeOfNum(v){ return (typeof v === 'number' && isFinite(v)) ? v : (Number(v) || 0); }
+  function snapError(){ return (snap && snap.error && typeof snap.error === 'object') ? snap.error : null; }
+
+  function liveCardState(item){
+    var k = liveKey(item.id);
+    var act = parseItem(ls.get('live_' + k));
+    var confirmed = (item.state === 'confirmed' || item.state === 'done');
+    var st = confirmed ? 'confirmed' : (act.state === 'sent' ? 'sent' : 'none');
+    var merged = {state: st, act: act.act, choice: act.choice, at: act.at};
+    if(confirmed){
+      if(item.action) merged.act = item.action;
+      if(item.choice) merged.choice = item.choice;
+      if(item.at) merged.at = item.at;
     }
+    return merged;
+  }
+  function saveLiveAct(key, o){
+    if((!o.state || o.state === 'none') && !o.choice) ls.del('live_' + key);
+    else ls.set('live_' + key, [o.state || 'none', o.act || '', o.choice || '', o.at || ''].join('|'));
   }
 
+  /* ---------- theme ---------- */
   function applyTheme(){
-    document.documentElement.setAttribute('data-theme', state.theme);
+    document.documentElement.setAttribute('data-theme', theme);
     var meta = $('meta[name="theme-color"]');
-    if(meta) meta.setAttribute('content', state.theme === 'dark' ? '#0D1117' : '#F3F5F9');
+    if(meta) meta.setAttribute('content', theme === 'dark' ? '#0D1117' : '#F3F5F9');
     var tb = $('#themeBtn');
-    if(tb) tb.setAttribute('aria-label', state.theme === 'dark' ? '라이트 모드로 바꾸기' : '다크 모드로 바꾸기');
+    if(tb) tb.setAttribute('aria-label', theme === 'dark' ? '라이트 모드로 바꾸기' : '다크 모드로 바꾸기');
   }
   function initTheme(){
-    var saved = ls.get('s7_theme');
-    if(saved === 'light' || saved === 'dark'){ state.theme = saved; }
-    else { state.theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'; }
+    var saved = ls.get(THEME_KEY);
+    if(saved === 'light' || saved === 'dark'){ theme = saved; }
+    else { theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'; }
     applyTheme();
   }
 
@@ -996,8 +1065,8 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
       return ok;
     }catch(e){ return false; }
   }
-  function flashCopied(btn){
-    if(!btn.dataset.label) btn.dataset.label = btn.textContent.trim();
+  function flashCopied(btn, backLabel){
+    if(!btn.dataset.label) btn.dataset.label = backLabel || btn.textContent.trim();
     btn.textContent = '복사됨';
     clearTimeout(btn._copyT);
     btn._copyT = setTimeout(function(){ btn.textContent = btn.dataset.label; }, 1600);
@@ -1016,131 +1085,129 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
   }
   function setTab(t){
     tab = t;
-    ss.set('s7_tab', t);
+    ss.set('app_tab', t);
     renderTabs();
     window.scrollTo(0, 0);
   }
 
-  /* ---------- mode ---------- */
+  /* ---------- banner + track visibility ---------- */
   function renderMode(){
-    var real = state.mode === 'real';
-    var bar = $('#sampleBar');
-    bar.classList.toggle('real', real);
-    $('#samplePill').textContent = real ? '실제 전달 모드' : '샘플 체험 · 0토큰';
-    var previewed = !real && state.check && state.check.n > 0;
-    $('#sampleText').textContent = real
-      ? '버튼을 누르면 피클 채팅으로 넘어가. 피클 채팅으로 기록을 요청해.'
-      : (previewed ? '샘플 미리보기 · 다음 확인 장면을 앞당겨 보여주는 중이야. 실제 시트는 읽지 않았어.' : '로컬 미리보기야. 실제 시트나 피클 채팅으로는 아무것도 보내지 않아.');
+    var real = mode === 'live';
+    $('#sampleBar').classList.toggle('real', real);
+    if(!real){
+      $('#samplePill').textContent = '샘플 체험 · 0토큰';
+      var previewed = S().check && S().check.n > 0;
+      $('#sampleText').textContent = previewed ? '샘플 미리보기 · 다음 장면을 앞당김' : '로컬 미리보기 · 실제 전송 없음';
+    } else {
+      $('#samplePill').textContent = '실제 모드';
+      $('#sampleText').textContent = liveSep() ? ('마지막 동기화 ' + liveSep() + ' 기준') : '아직 첫 동기화 전';
+    }
+    $('#sampleStack').hidden = real;
+    $('#sampleActions').hidden = real;
+    $('#liveStack').hidden = !real;
+    $('#liveActions').hidden = !real;
   }
 
-  /* ---------- summary ---------- */
+  /* ---------- summary 1 line ---------- */
   function renderSummary(){
+    var real = mode === 'live';
+    var waiting = 0, blocked = 0;
+    if(!real){
+      waiting = ['d01','d02'].filter(function(k){ return S().items[k].state === 'none'; }).length;
+      blocked = 1;
+      var last = (S().check && S().check.last) ? hhmm(new Date(S().check.last)) : '07:03';
+      $('#lastCheck').textContent = '샘플 ' + last;
+    } else {
+      liveItems().forEach(function(it){
+        if(it.kind === 'blocked'){ blocked++; }
+        else if(liveCardState(it).state === 'none'){ waiting++; }
+      });
+      $('#lastCheck').textContent = liveSep() || '아직 첫 동기화 전';
+    }
+    $('#sumWaiting').textContent = '대기 ' + waiting + '건';
+    $('#sumBlocked').textContent = '막힌 일 ' + blocked + '건';
+
     var pill = $('#reservePill');
-    var real = state.mode === 'real';
-    pill.classList.toggle('ok', state.reserve);
-    pill.classList.toggle('warn', !state.reserve);
-    pill.setAttribute('aria-pressed', String(state.reserve));
+    var on = S().reserve;
+    pill.classList.toggle('ok', on);
+    pill.classList.toggle('warn', !on);
+    pill.setAttribute('aria-pressed', String(on));
     pill.disabled = real;
     pill.title = real ? '예약 상태는 Step 3 예약 등록 확인 체크로만 바뀌어' : '미리보기 전환 · 실제 등록 아님';
-    if(state.reserve){
-      $('#reservePillText').textContent = real ? '예약됨 07:00 · 10:00' : '예약됨 07:00 · 10:00 (샘플 미리보기)';
-    } else {
-      $('#reservePillText').textContent = '예약 미등록 · 수동 확인만 가능';
-    }
-    $('#pillHint').hidden = real;
-    var last = (state.check && state.check.last) ? hhmm(new Date(state.check.last)) : '';
-    var meta = $('#summaryMeta');
-    if(real){
-      meta.innerHTML = '마지막 확인 <b>' + (last || '없음') + '</b> · 다음 확인 <b>' + (state.reserve ? '07:00 · 10:00' : '미등록') + '</b>';
-    } else {
-      meta.innerHTML = '샘플 기준 <b>' + (last || '07:03') + '</b> · 다음 확인 <b>10:00</b>';
-    }
+    $('#reservePillText').textContent = on
+      ? (real ? '예약됨 07:00·10:00' : '예약 07:00·10:00 (샘플)')
+      : '예약 미등록';
+    $('#summaryFlow').textContent = real
+      ? '승인 → 전달됨 표시 → 다음 동기화 때 영수증'
+      : '고르기 → 피클에게 전달 → 다음 확인 때 영수증';
   }
 
-  /* ---------- decision items ---------- */
+  /* ---------- sample track: cards ---------- */
   function actWord(act){
     if(act === 'approve') return '승인';
     if(act === 'hold') return '보류';
     return '다시 확인 요청';
   }
-  function renderItem(key){
-    var card = document.getElementById('card' + key.toUpperCase());
-    if(!card) return;
-    var it = state.items[key];
-    var st = it.state;
-    var badge = card.querySelector('[data-role="state"]');
-    var real = state.mode === 'real';
+  function renderSampleItems(){
+    if(mode !== 'sample') return;
+    var st = states.sample;
+    var last = (st.check && st.check.last) ? hhmm(new Date(st.check.last)) : '07:03';
+    var syncTxt = '샘플 기준 ' + last;
+    ITEMS.forEach(function(key){
+      var card = document.getElementById('card' + key.toUpperCase());
+      if(!card) return;
+      var it = st.items[key];
+      var s = it.state;
+      var badge = card.querySelector('[data-role="state"]');
+      if(s === 'sent'){ badge.className = 'badge sent'; badge.textContent = '샘플 전달됨'; }
+      else if(s === 'confirmed'){ badge.className = 'badge done'; badge.textContent = '샘플 · 다음 확인 장면'; }
+      else { badge.className = 'badge neutral'; badge.textContent = '결정 전'; }
+      card.dataset.state = s;
+      card.classList.toggle('is-locked', s !== 'none');
+      var syncEl = card.querySelector('[data-role="sync"]');
+      if(syncEl) syncEl.textContent = syncTxt;
 
-    if(st === 'sent'){ badge.className = 'badge sent'; badge.textContent = real ? '전달됨 · 기록 확인 대기' : '샘플 전달됨'; }
-    else if(st === 'confirmed'){ badge.className = 'badge done'; badge.textContent = real ? '기록 확인됨' : '샘플 · 다음 확인 장면'; }
-    else { badge.className = 'badge neutral'; badge.textContent = '결정 전'; }
-    card.dataset.state = st;
-    card.classList.toggle('is-locked', st !== 'none');
+      $$('.option', card).forEach(function(btn){
+        btn.setAttribute('aria-checked', String(it.choice === btn.dataset.choice));
+        btn.disabled = s !== 'none';
+      });
+      $$('.act-sample', card).forEach(function(btn){
+        var act = btn.dataset.act;
+        btn.disabled = s !== 'none';
+        btn.classList.toggle('done', s !== 'none' && it.act === act);
+        if(s !== 'none' && it.act === act){
+          if(act === 'approve') btn.textContent = '승인 전달됨' + (it.choice ? ' · ' + it.choice : '');
+          else if(act === 'hold') btn.textContent = '보류 전달됨';
+          else btn.textContent = '다시 확인 요청됨';
+        } else {
+          btn.textContent = btn.dataset.label;
+        }
+      });
 
-    // options (d01)
-    $$('.option', card).forEach(function(btn){
-      btn.setAttribute('aria-checked', String(it.choice === btn.dataset.choice));
-      btn.disabled = st !== 'none';
-    });
-
-    // sample buttons
-    $$('.act-sample', card).forEach(function(btn){
-      var act = btn.dataset.act;
-      btn.hidden = real && st === 'none';
-      btn.disabled = st !== 'none';
-      btn.classList.toggle('done', st !== 'none' && it.act === act);
-      if(st !== 'none' && it.act === act){
-        if(act === 'approve') btn.textContent = '승인 전달됨' + (it.choice ? ' · ' + it.choice : '');
-        else if(act === 'hold') btn.textContent = '보류 전달됨';
-        else btn.textContent = '다시 확인 요청됨';
+      var notice = card.querySelector('.notice');
+      if(s === 'none'){
+        notice.hidden = true;
       } else {
-        btn.textContent = btn.dataset.label;
+        notice.hidden = false;
+        var nt = notice.querySelector('.notice-text');
+        var nm = notice.querySelector('.notice-meta');
+        var idTxt = card.dataset.id;
+        var what = actWord(it.act) + (it.choice ? ' ' + it.choice : '');
+        if(key === 'd02' && it.act === 'approve') what = '승인 · 미루기 후보: ' + D02_POSTPONE;
+        if(s === 'sent'){
+          nt.textContent = '샘플 미리보기야. 피클에게 전달된 장면이야. 실제 시트나 피클 채팅으로는 아무것도 보내지 않아.';
+          nm.textContent = [idTxt, what, '샘플 미리보기 · 실제 시트에는 쓰지 않아'].join(' · ');
+        } else {
+          nt.textContent = '샘플 미리보기 · 다음 확인 장면을 앞당겨 보여주는 중이야. 실제 시트를 읽거나 쓰지 않았어.';
+          nm.textContent = [idTxt, what, (it.at || '') + ' 샘플 장면', '실제 시트에는 쓰지 않아'].join(' · ');
+        }
       }
     });
-
-    // dummy approve button for real mode without a chosen option (d01 only)
-    var dummy = $('.act-dummy', card);
-    if(dummy) dummy.hidden = !(real && st === 'none' && !it.choice);
-
-    // real prompt links
-    $$('.act-real', card).forEach(function(a){
-      var act = a.dataset.act;
-      var show = real && st === 'none';
-      if(show && act === 'approve' && a.dataset.choice){ show = it.choice === a.dataset.choice; }
-      a.hidden = !show;
-    });
-
-    // notice
-    var notice = card.querySelector('.notice');
-    if(st === 'none'){
-      notice.hidden = true;
-    } else {
-      notice.hidden = false;
-      var nt = notice.querySelector('.notice-text');
-      var nm = notice.querySelector('.notice-meta');
-      var idTxt = card.dataset.id;
-      var what = actWord(it.act) + (it.choice ? ' ' + it.choice : '');
-      if(key === 'd02' && it.act === 'approve') what = '승인 · 미루기 후보: ' + D02_POSTPONE;
-      if(st === 'sent'){
-        nt.textContent = real
-          ? '피클 채팅으로 기록을 요청했어. 결과는 다음 확인 때 반영돼.'
-          : '샘플 미리보기야. 피클에게 전달된 장면이야. 실제 시트나 피클 채팅으로는 아무것도 보내지 않아.';
-        nm.textContent = real
-          ? [idTxt, what, '피클 채팅으로 기록 요청됨'].join(' · ')
-          : [idTxt, what, '샘플 미리보기 · 실제 시트에는 쓰지 않아'].join(' · ');
-      } else {
-        nt.textContent = real
-          ? '기록 확인됨 · 시트에 반영된 걸 확인했어.'
-          : '샘플 미리보기 · 다음 확인 장면을 앞당겨 보여주는 중이야. 실제 시트를 읽거나 쓰지 않았어.';
-        nm.textContent = real
-          ? [idTxt, what, (it.at || '') + ' 확인'].join(' · ')
-          : [idTxt, what, (it.at || '') + ' 샘플 장면', '실제 시트에는 쓰지 않아'].join(' · ');
-      }
-    }
   }
 
   function sampleAct(key, act){
-    var it = state.items[key];
+    var st = states.sample;
+    var it = st.items[key];
     if(it.state !== 'none') return;
     if(key === 'd01' && act === 'approve' && !it.choice){
       var hint = $('#hintD01');
@@ -1151,186 +1218,513 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
     }
     if(key === 'd01'){ $('#hintD01').hidden = true; }
     it.state = 'sent'; it.act = act; it.at = '';
-    saveItem(key);
+    saveModeItem('sample', key);
     renderAll();
   }
-
-  function pickOption(choice){
-    var it = state.items.d01;
+  function pickSampleOption(choice){
+    var st = states.sample;
+    var it = st.items.d01;
     if(it.state !== 'none') return;
     it.choice = choice;
-    saveItem('d01');
+    saveModeItem('sample', 'd01');
     $('#hintD01').hidden = true;
     renderAll();
   }
 
-  /* ---------- cooldown & extra check ---------- */
-  function cooldownLeft(){
-    if(!state.check || !state.check.last) return 0;
-    return Math.max(0, COOLDOWN - (Date.now() - state.check.last));
+  /* ---------- check quota / cooldown helpers ---------- */
+  function cooldownLeft(st){
+    if(!st.check || !st.check.last) return 0;
+    return Math.max(0, COOLDOWN - (Date.now() - st.check.last));
   }
-  function remainingToday(){ return Math.max(0, 3 - (state.check ? state.check.n : 0)); }
-  function allConfirmed(){ return ITEMS.every(function(k){ return state.items[k].state === 'confirmed'; }); }
+  function remainingToday(st){ return Math.max(0, 3 - (st.check ? st.check.n : 0)); }
 
-  function renderCheck(){
+  function renderSampleCheck(){
+    if(mode !== 'sample') return;
+    var st = states.sample;
     var btn = $('#checkNowBtn'), sub = $('#checkNowSub');
-    var cl = cooldownLeft(), rem = remainingToday();
-    var real = state.mode === 'real';
+    var cl = cooldownLeft(st), rem = remainingToday(st);
     if(cl > 0){
       var mins = Math.max(1, Math.ceil(cl / 60000));
       btn.disabled = true;
       btn.textContent = '다음 확인까지 ' + mins + '분';
-      sub.textContent = real
-        ? '한 번 확인하면 60분 동안 다시 못 눌러 · 오늘 추가 확인 ' + rem + '/3회 남음'
-        : '샘플 미리보기야 · 실제 시트는 읽지 않아 · 한 번 보면 60분 동안 다시 못 눌러 · 오늘 미리보기 ' + rem + '/3회 남음';
+      sub.textContent = '샘플 미리보기야 · 실제 시트는 읽지 않아 · 한 번 보면 60분 동안 다시 못 눌러 · 오늘 미리보기 ' + rem + '/3회 남음';
     } else if(rem <= 0){
       btn.disabled = true;
-      btn.textContent = real ? '오늘 추가 확인을 다 썼어' : '오늘 미리보기를 다 썼어';
-      sub.textContent = (real ? '추가 확인은 하루 3회까지야.' : '미리보기는 하루 3회까지야. 실제 확인은 예약 시각에 해.') + ' 다음 확인 10:00에 다시 만나.';
+      btn.textContent = '오늘 미리보기를 다 썼어';
+      sub.textContent = '미리보기는 하루 3회까지야. 실제 확인은 예약 시각에 해. 다음 확인 10:00에 다시 만나.';
     } else {
       btn.disabled = false;
-      btn.textContent = real ? '피클에게 지금 확인 요청' : '지금 확인 장면 미리보기 (샘플)';
-      sub.textContent = real
-        ? '오늘 추가 확인 ' + rem + '/3회 남음 · 한 번 하면 60분 동안 다시 못 눌러'
-        : '샘플 미리보기 · 실제 시트는 읽지 않아 · 오늘 미리보기 ' + rem + '/3회 남음 · 한 번 보면 60분 동안 다시 못 눌러';
+      btn.textContent = '지금 확인 장면 미리보기 (샘플)';
+      sub.textContent = '샘플 미리보기 · 실제 시트는 읽지 않아 · 오늘 미리보기 ' + rem + '/3회 남음 · 한 번 보면 60분 동안 다시 못 눌러';
     }
   }
 
-  function openConfirm(){
-    if(cooldownLeft() > 0 || remainingToday() <= 0) return;
-    if(allConfirmed()){
+  function openConfirmSample(){
+    var st = states.sample;
+    if(cooldownLeft(st) > 0 || remainingToday(st) <= 0) return;
+    var allConfirmed = ITEMS.every(function(k){ return st.items[k].state === 'confirmed'; });
+    if(allConfirmed){
       toast('지금 확인해도 새로 바뀌는 건 없어. 다음 확인은 10:00이야.');
       return;
     }
-    var real = state.mode === 'real';
-    var sent = ITEMS.filter(function(k){ return state.items[k].state === 'sent'; }).length;
-    var untouched = ITEMS.filter(function(k){ return state.items[k].state === 'none'; }).length;
+    var sent = ITEMS.filter(function(k){ return st.items[k].state === 'sent'; }).length;
+    var untouched = ITEMS.filter(function(k){ return st.items[k].state === 'none'; }).length;
     var note;
-    if(!real){
-      if(sent > 0) note = '전달해 둔 ' + sent + '건이 다음 확인 장면에서 확인된 모습으로 바뀌는 걸 앞당겨 보여 줄게.' + (untouched > 0 ? ' 아직 결정 전인 ' + untouched + '개는 그대로 보여져.' : '');
-      else note = '아직 결정 전인 ' + untouched + '개는 그대로 보여져. 샘플 장면이라 실제로 바뀌는 건 없어.';
-    } else if(sent > 0 && untouched > 0) note = '전달해 둔 ' + sent + '건이 기록 확인됨으로 바뀌는지 같이 보고, 아직 결정 전인 ' + untouched + '개도 새 상태로 정리해 와.';
-    else if(sent > 0) note = '전달해 둔 ' + sent + '건이 기록 확인됨으로 바뀌었는지 이번 확인에서 같이 봐.';
-    else note = '아직 결정 전인 ' + untouched + '개와 막힌 일을 새 상태로 정리해 와.';
+    if(sent > 0) note = '전달해 둔 ' + sent + '건이 다음 확인 장면에서 확인된 모습으로 바뀌는 걸 앞당겨 보여 줄게.' + (untouched > 0 ? ' 아직 결정 전인 ' + untouched + '개는 그대로 보여져.' : '');
+    else note = '아직 결정 전인 ' + untouched + '개는 그대로 보여져. 샘플 장면이라 실제로 바뀌는 건 없어.';
     $('#modalPending').textContent = note;
-    $('#modalQuota').textContent = remainingToday() + '/3회';
-    $('#modalQuotaLabel').textContent = real ? '오늘 남은 추가 확인' : '오늘 남은 미리보기';
-    $('#modalCooldownLabel').textContent = real ? '확인 후 다시 요청까지' : '미리보기 후 다시 보기까지';
-    $('#confirmTitle').textContent = real ? '지금 확인 요청할까?' : '샘플 미리보기 · 다음 확인 장면을 앞당겨 보여줄까?';
-    $('#confirmWarn').textContent = real
-      ? '지금 확인하면 선택한 에이전트들이 시트를 한 번씩 다시 읽어요. 토큰이 추가로 나갑니다.'
-      : '샘플 미리보기 · 다음 확인 장면을 앞당겨 보여주는 중이야. 실제 시트를 읽거나 토큰이 나가지는 않아.';
-    $('#modalSampleNote').hidden = real;
-    $('#confirmOk').hidden = real;
-    $('#confirmOkReal').hidden = !real;
+    $('#modalQuota').textContent = remainingToday(st) + '/3회';
+    $('#modalQuotaLabel').textContent = '오늘 남은 미리보기';
+    $('#modalCooldownLabel').textContent = '미리보기 후 다시 보기까지';
+    $('#confirmTitle').textContent = '샘플 미리보기 · 다음 확인 장면을 앞당겨 보여줄까?';
+    $('#confirmWarn').textContent = '샘플 미리보기 · 다음 확인 장면을 앞당겨 보여주는 중이야. 실제 시트를 읽거나 토큰이 나가지는 않아.';
+    $('#modalSampleNote').hidden = false;
+    $('#confirmOk').hidden = false;
+    $('#confirmOkReal').hidden = true;
     openSheet($('#confirmModal'));
   }
-
-  function doCheck(kind){
+  function doSampleCheck(){
+    var st = states.sample;
     var now = new Date();
-    var c = state.check;
-    c.n = Math.min(3, (c.n || 0) + 1);
-    c.last = now.getTime();
-    saveCheck();
+    st.check.n = Math.min(3, (st.check.n || 0) + 1);
+    st.check.last = now.getTime();
+    saveCheckFor('sample');
     var advanced = 0;
-    if(kind === 'sample'){
-      ITEMS.forEach(function(k){
-        var it = state.items[k];
-        if(it.state === 'sent'){ it.state = 'confirmed'; it.at = hhmm(now); saveItem(k); advanced++; }
-      });
-      toast(advanced
-        ? ('샘플 미리보기 · 다음 확인 장면을 앞당겨 보여주는 중 · 전달한 ' + advanced + '건이 다음 확인 장면으로 바뀌었어')
-        : '샘플 미리보기 · 다음 확인 장면을 앞당겨 보여주는 중 · 최신 영수증 장면을 다시 보여줬어');
-    } else {
-      toast('피클 채팅으로 확인 요청을 보냈어. 결과는 다음 확인 때 반영돼.');
-    }
+    ITEMS.forEach(function(k){
+      var it = st.items[k];
+      if(it.state === 'sent'){ it.state = 'confirmed'; it.at = hhmm(now); saveModeItem('sample', k); advanced++; }
+    });
+    toast(advanced
+      ? ('샘플 미리보기 · 다음 확인 장면을 앞당겨 보여주는 중 · 전달한 ' + advanced + '건이 다음 확인 장면으로 바뀌었어')
+      : '샘플 미리보기 · 다음 확인 장면을 앞당겨 보여주는 중 · 최신 영수증 장면을 다시 보여줬어');
     renderAll();
   }
 
-  /* ---------- ring preview ---------- */
-  function renderRing(){
-    var t = $('#ringToggle');
-    t.setAttribute('aria-checked', String(state.ring));
-    $('#ringToggleLabel').textContent = state.ring ? '토큰 링 ON (샘플 예시)' : '토큰 링 OFF (기본)';
-    $('#ringCards').hidden = !state.ring;
-    $('#ringPartnerName').textContent = PARTNER_NAMES[state.partner] || '파트너 AI';
-  }
-
-  /* ---------- team ---------- */
-  function setStepState(id, done, txt){
-    var el = document.getElementById(id);
-    el.classList.toggle('is-done', !!done);
-    el.querySelector('.step-state').textContent = txt;
-  }
-  function sheetRefLabel(){
-    var v = String(state.sheetRef || '').trim();
+  /* ---------- live track ---------- */
+  function sheetRefFor(m){
+    var v = String(states[m].sheetRef || '').trim();
     return v || SHEET_PLACEHOLDER;
   }
+  function syncPromptFor(m){
+    return '매일 07:00과 10:00에 시트(' + sheetRefFor(m) + ')의 협업 결정함을 동기화하는 예약을 등록해 줘. 예약이 돌 때마다 시트의 작업·영수증 탭을 읽어 결정할 것·막힌 일·영수증을 정리하고, 앱 상태(live_snapshot)에 동기화 시각과 함께 넣어 줘. 읽기에 실패하면 원인을 live_snapshot에 남겨서 실패 영수증이 보이게 해 줘.';
+  }
+  function retryPrompt(){
+    return '시트 협업 결정함 동기화 재시도: 시트(' + sheetRefFor('live') + ')를 다시 읽고 결정할 것·막힌 일·영수증을 정리해서 앱 상태(live_snapshot)에 넣어 줘. 실패하면 원인을 다시 live_snapshot에 남겨 줘.';
+  }
+  function liveCheckPrompt(){
+    return '시트 협업 결정함 동기화를 지금 한 번 해 줘. 시트(' + sheetRefFor('live') + ')를 읽고 결정할 것·막힌 일·영수증을 정리해서 앱 상태(live_snapshot)에 넣어 줘.';
+  }
+
+  function el(tag, cls, text){
+    var e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(text !== undefined && text !== null) e.textContent = String(text);
+    return e;
+  }
+
+  function buildFailReceipt(){
+    var err = snapError();
+    var box = el('div', 'fail-receipt');
+    box.setAttribute('data-role', 'fail');
+    box.appendChild(el('span', 'fail-title', '실패 영수증'));
+    var errAt = typeOfNum(err.at);
+    var t = errAt > 0 ? hhmm(new Date(errAt)) : '';
+    var reason = String(err.reason || err.message || '원인 불명');
+    box.appendChild(el('p', 'fail-text', (t ? t + ' ' : '') + '동기화 실패 · ' + reason));
+    box.appendChild(el('p', 'fail-meta', '시트를 다시 읽지 못했어. 원인을 고친 뒤 재시도 지시문을 복사해 피클 채팅에 보내 줘.'));
+    var btn = el('button', 'fail-copy', '재시도 지시문 복사');
+    btn.type = 'button';
+    btn.addEventListener('click', function(){
+      copyText(retryPrompt()).then(function(ok){
+        if(ok){ toast('재시도 지시문을 복사했어. 피클 채팅에 붙여 넣어 줘.'); flashCopied(btn, '재시도 지시문 복사'); }
+        else toast('복사가 안 됐어. 문구를 길게 눌러 직접 복사해 줘.');
+      });
+    });
+    box.appendChild(btn);
+    return box;
+  }
+
+  function promptFor(item, act, choiceKey){
+    var id = String(item.id);
+    var title = String(item.title || '');
+    if(act === 'approve'){
+      var ch = null;
+      if(Array.isArray(item.choices)){
+        ch = item.choices.filter(function(c){ return c && String(c.key) === String(choiceKey); })[0];
+      }
+      if(ch) return '시트 협업 결정함 #' + id + ' 승인: \'' + ch.key + '. ' + ch.text + '\'으로 정해. 시트에 기록하고 다음 동기화 때 영수증으로 보여 줘.';
+      return '시트 협업 결정함 #' + id + ' 승인: ' + title + '. 시트에 기록하고 다음 동기화 때 영수증으로 보여 줘.';
+    }
+    if(act === 'hold') return '시트 협업 결정함 #' + id + ' 보류: 지금 정하지 말고 다음 동기화 때 다시 물어봐 줘.';
+    return '시트 협업 결정함 #' + id + ' 다시 확인: ' + title + '. 시트에서 다시 확인해서 다음 동기화 때 영수증으로 보여 줘.';
+  }
+
+  function buildLiveCard(item){
+    var key = liveKey(item.id);
+    var merged = liveCardState(item);
+    var st = merged.state;
+    var isBlocked = item.kind === 'blocked';
+    var choices = Array.isArray(item.choices) ? item.choices.filter(function(c){ return c && (c.key !== undefined || c.text !== undefined); }) : [];
+    var tasks = Array.isArray(item.tasks) ? item.tasks.filter(function(t){ return t && typeof t === 'object'; }) : [];
+
+    var card = el('article', 'card decision live-card');
+    card.id = 'liveCard-' + key;
+    card.setAttribute('data-id', '#' + item.id);
+    card.setAttribute('data-key', key);
+    card.setAttribute('data-state', st);
+
+    var head = el('div', 'item-head');
+    head.appendChild(el('span', 'item-id', '#' + item.id));
+    if(isBlocked) head.appendChild(el('span', 'item-kind', '막힌 일'));
+    var badge = el('span', 'badge ' + (st === 'confirmed' ? 'done' : st === 'sent' ? 'sent' : 'neutral'));
+    badge.setAttribute('data-role', 'state');
+    badge.textContent = st === 'confirmed' ? '기록 확인됨' : st === 'sent' ? '전달됨 · 다음 동기화 때 확인' : '결정 전';
+    head.appendChild(badge);
+    card.appendChild(head);
+
+    var syncLine = el('p', 'card-sync', liveSep() ? ('마지막 동기화 ' + liveSep()) : '동기화 대기');
+    syncLine.setAttribute('data-role', 'sync');
+    card.appendChild(syncLine);
+
+    card.appendChild(el('h3', 'item-title', item.title || ''));
+
+    /* options */
+    var hint = null;
+    if(choices.length){
+      var opts = el('div', 'options');
+      opts.setAttribute('role', 'radiogroup');
+      opts.setAttribute('aria-label', String(item.title || '선택지'));
+      choices.forEach(function(c){
+        var ck = String(c.key === undefined ? '' : c.key);
+        var ob = el('button', 'option');
+        ob.type = 'button';
+        ob.setAttribute('role', 'radio');
+        ob.setAttribute('data-choice', ck);
+        ob.setAttribute('aria-checked', String(merged.choice === ck));
+        ob.disabled = st !== 'none';
+        ob.appendChild(el('span', 'opt-key', ck + '.'));
+        ob.appendChild(el('span', 'opt-text', c.text === undefined ? '' : c.text));
+        ob.insertAdjacentHTML('beforeend', '<svg class="opt-check" aria-hidden="true"><use href="#ic-check"/></svg>');
+        ob.addEventListener('click', function(){
+          if(st !== 'none') return;
+          var cur = parseItem(ls.get('live_' + key));
+          saveLiveAct(key, {state: cur.state === 'sent' ? 'sent' : 'none', act: cur.act, choice: ck, at: cur.at});
+          renderAll();
+        });
+        opts.appendChild(ob);
+      });
+      card.appendChild(opts);
+      hint = el('p', 'hint', '먼저 ' + choices.map(function(c){ return String(c.key); }).join('·') + ' 중 하나를 골라 줘.');
+      hint.hidden = true;
+      hint.id = 'liveHint-' + key;
+      card.appendChild(hint);
+    }
+
+    /* tasks */
+    if(tasks.length){
+      var ul = el('ul', 'task-list');
+      ul.setAttribute('aria-label', '할 일 목록');
+      tasks.forEach(function(t){
+        var li = el('li');
+        li.appendChild(el('span', 'task-num', t.n || ''));
+        li.appendChild(el('span', '', t.text || ''));
+        if(t.badge) li.appendChild(el('span', 'task-badge', String(t.badge)));
+        ul.appendChild(li);
+      });
+      card.appendChild(ul);
+    }
+
+    /* actions */
+    var actions = isBlocked
+      ? [['request', '피클에게 다시 확인 요청', 'primary']]
+      : [['approve', '피클에게 승인 전달', 'primary'], ['hold', '피클에게 보류 전달', 'secondary']];
+    var acts = el('div', 'acts' + (isBlocked ? ' single' : ''));
+
+    function doneLabel(act){
+      if(act === 'approve') return '승인 전달됨' + (merged.choice ? ' · ' + merged.choice : '');
+      if(act === 'hold') return '보류 전달됨';
+      return '다시 확인 요청됨';
+    }
+
+    actions.forEach(function(def){
+      var act = def[0], label = def[1], tone = def[2];
+      if(st === 'none'){
+        var needsChoice = (act === 'approve' && choices.length && !choices.some(function(c){ return String(c.key) === String(merged.choice); }));
+        if(needsChoice){
+          var dummy = el('button', 'btn ' + tone + ' act-live-dummy', label);
+          dummy.type = 'button';
+          dummy.addEventListener('click', function(){
+            if(hint){ hint.hidden = false; }
+            var firstOpt = card.querySelector('.option');
+            if(firstOpt) firstOpt.focus({preventScroll:true});
+          });
+          acts.appendChild(dummy);
+        } else {
+          var a = el('a', 'btn ' + tone + ' act-live', label);
+          a.setAttribute('data-act', act);
+          if(merged.choice) a.setAttribute('data-choice', merged.choice);
+          a.setAttribute('href', 'prompt:' + promptFor(item, act, merged.choice));
+          a.addEventListener('click', function(){
+            var cur = parseItem(ls.get('live_' + key));
+            if(cur.state === 'sent') return;
+            saveLiveAct(key, {state:'sent', act: act, choice: (merged.choice || ''), at: String(Date.now())});
+            renderAll();
+            toast('피클 채팅으로 전달했어. 다음 동기화 때 결과가 반영돼.');
+          });
+          acts.appendChild(a);
+        }
+      } else {
+        var b = el('button', 'btn ' + tone + (st !== 'none' && merged.act === act ? ' done' : ''), st !== 'none' && merged.act === act ? doneLabel(act) : label);
+        b.type = 'button';
+        b.disabled = true;
+        b.setAttribute('data-act', act);
+        acts.appendChild(b);
+      }
+    });
+    card.appendChild(acts);
+
+    /* notice */
+    if(st !== 'none'){
+      var notice = el('div', 'notice');
+      notice.setAttribute('data-role', 'notice');
+      var what = actWord(merged.act) + (merged.choice ? ' ' + merged.choice : '');
+      if(st === 'sent'){
+        notice.appendChild(el('p', 'notice-text', '피클 채팅으로 전달했어. 다음 동기화 때 결과가 반영돼.'));
+        notice.appendChild(el('p', 'notice-meta', ['#' + item.id, what, '전달됨 · 다음 동기화 때 확인'].join(' · ')));
+      } else {
+        notice.appendChild(el('p', 'notice-text', '기록 확인됨 · 시트에 반영된 걸 확인했어.'));
+        notice.appendChild(el('p', 'notice-meta', ['#' + item.id, what, (merged.at ? merged.at + ' 확인' : '다음 동기화에서 확인')].join(' · ')));
+      }
+      card.appendChild(notice);
+    }
+
+    /* failure receipt inside every card */
+    if(snapError()){
+      card.appendChild(buildFailReceipt());
+    }
+    return card;
+  }
+
+  function renderLive(){
+    if(mode !== 'live') return;
+    var items = liveItems();
+    var err = snapError();
+
+    /* empty state */
+    var empty = $('#liveEmpty');
+    empty.hidden = items.length > 0;
+    if(items.length === 0){
+      var syncBadge = empty.querySelector('[data-role="sync"]');
+      syncBadge.textContent = liveSep() ? ('마지막 동기화 ' + liveSep()) : '동기화 대기';
+      var ef = $('#liveEmptyFail');
+      ef.innerHTML = '';
+      if(err){ ef.hidden = false; ef.appendChild(buildFailReceipt()); }
+      else { ef.hidden = true; }
+    }
+
+    /* cards */
+    var wrap = $('#liveCards');
+    wrap.innerHTML = '';
+    items.forEach(function(item){ wrap.appendChild(buildLiveCard(item)); });
+
+    /* receipt card */
+    var rcard = $('#liveReceiptCard');
+    var receipts = (snap && Array.isArray(snap.receipts)) ? snap.receipts.filter(function(r){ return r && typeof r === 'object' && (r.title || r.name); }) : [];
+    if(!snap || (receipts.length === 0 && (!err || items.length === 0))){
+      rcard.hidden = true;
+      return;
+    }
+    rcard.hidden = false;
+    if(err){
+      /* 조용한 실패 금지: 실패 영수증은 접지 않고 바로 보여 준다 */
+      $('#liveReceiptBody').hidden = false;
+      $('#liveReceiptToggle').setAttribute('aria-expanded', 'true');
+    }
+    var latest = receipts[0];
+    if(latest){
+      $('#liveReceiptTitle').textContent = latest.title || latest.name || '';
+      $('#liveReceiptMeta').textContent = latest.meta || '';
+      var lb = $('#liveReceiptBadge');
+      lb.className = 'badge ' + (latest.levelClass || 'info');
+      lb.textContent = latest.level || '기록 있음';
+    } else {
+      $('#liveReceiptTitle').textContent = err ? '영수증을 받지 못했어' : '아직 영수증이 없어';
+      $('#liveReceiptMeta').textContent = err ? '동기화 실패 · 아래 실패 영수증을 확인해 줘' : '';
+      var lb2 = $('#liveReceiptBadge');
+      lb2.className = 'badge ' + (err ? 'warn' : 'neutral');
+      lb2.textContent = err ? '실패' : '대기';
+    }
+    var failBox = $('#liveReceiptFail');
+    failBox.innerHTML = '';
+    if(err){ failBox.hidden = false; failBox.appendChild(buildFailReceipt()); }
+    else { failBox.hidden = true; }
+
+    var list = $('#liveReceiptList');
+    list.innerHTML = '';
+    receipts.forEach(function(r){
+      var li = el('li', 'rcpt');
+      var top = el('div', 'rcpt-top');
+      top.appendChild(el('span', 'rcpt-name', r.title || r.name || ''));
+      if(r.level){ top.appendChild(el('span', 'badge ' + (r.levelClass || 'info'), String(r.level))); }
+      li.appendChild(top);
+      if(r.meta) li.appendChild(el('p', 'rcpt-meta', String(r.meta)));
+      if(Array.isArray(r.tags) && r.tags.length){
+        var tg = el('div', 'rcpt-tags');
+        r.tags.forEach(function(t){ tg.appendChild(el('span', 'tag', String(t))); });
+        li.appendChild(tg);
+      }
+      list.appendChild(li);
+    });
+    $('#liveReceiptEmpty').hidden = receipts.length > 0;
+  }
+
+  function renderLiveCheck(){
+    if(mode !== 'live') return;
+    var st = states.live;
+    var btn = $('#checkNowLiveBtn'), sub = $('#checkNowLiveSub');
+    var cl = cooldownLeft(st), rem = remainingToday(st);
+    if(cl > 0){
+      var mins = Math.max(1, Math.ceil(cl / 60000));
+      btn.disabled = true;
+      btn.textContent = '다음 확인까지 ' + mins + '분';
+      sub.textContent = '한 번 확인하면 60분 동안 다시 못 눌러 · 오늘 추가 확인 ' + rem + '/3회 남음';
+    } else if(rem <= 0){
+      btn.disabled = true;
+      btn.textContent = '오늘 추가 확인을 다 썼어';
+      sub.textContent = '추가 확인은 하루 3회까지야. 다음 동기화는 예약 시각에 해.';
+    } else {
+      btn.disabled = false;
+      btn.textContent = '피클에게 지금 확인 요청';
+      sub.textContent = '오늘 추가 확인 ' + rem + '/3회 남음 · 한 번 하면 60분 동안 다시 못 눌러';
+    }
+  }
+
+  function openConfirmLive(){
+    var st = states.live;
+    if(cooldownLeft(st) > 0 || remainingToday(st) <= 0) return;
+    var items = liveItems();
+    var sentN = items.filter(function(it){ return liveCardState(it).state === 'sent'; }).length;
+    var note;
+    if(!snap || !(typeOfNum(snap.syncedAt) > 0)) note = '아직 첫 동기화 전이야. 지금 요청하면 피클이 시트를 읽어 첫 카드와 영수증을 앱 상태로 넣어 줄 거야.';
+    else if(sentN > 0) note = '전달해 둔 ' + sentN + '건이 시트에 반영됐는지 이번 확인에서 같이 봐.';
+    else note = '지금 시트를 다시 읽어 결정할 것·막힌 일·영수증을 새 상태로 정리해.';
+    $('#modalPending').textContent = note;
+    $('#modalQuota').textContent = remainingToday(st) + '/3회';
+    $('#modalQuotaLabel').textContent = '오늘 남은 추가 확인';
+    $('#modalCooldownLabel').textContent = '확인 후 다시 요청까지';
+    $('#confirmTitle').textContent = '지금 확인 요청할까?';
+    $('#confirmWarn').textContent = '지금 확인을 요청하면 피클이 시트를 한 번 더 읽어 앱 상태에 반영해. 토큰이 추가로 나가.';
+    $('#modalSampleNote').hidden = true;
+    $('#confirmOk').hidden = true;
+    var link = $('#confirmOkReal');
+    link.hidden = false;
+    link.setAttribute('href', 'prompt:' + liveCheckPrompt());
+    openSheet($('#confirmModal'));
+  }
+  function doLiveCheck(){
+    var st = states.live;
+    st.check.n = Math.min(3, (st.check.n || 0) + 1);
+    st.check.last = Date.now();
+    saveCheckFor('live');
+    toast('피클 채팅으로 확인 요청을 보냈어. 결과는 다음 동기화 때 반영돼.');
+    renderAll();
+  }
+
+  /* ---------- team onboarding (현재 모드 네임스페이스) ---------- */
+  function setStepState(id, done, txt){
+    var node = document.getElementById(id);
+    node.classList.toggle('is-done', !!done);
+    node.querySelector('.step-state').textContent = txt;
+  }
+  function sheetRefLabel(){ return sheetRefFor(mode); }
   function updatePrompts(){
     var ref = sheetRefLabel();
-    $('#reservePromptText').textContent = '매일 07:00과 10:00에 시트(' + ref + ')의 협업 결정함을 확인하는 예약을 등록해 줘. 시트를 한 번씩 읽고, 결정할 것과 막힌 일이 있을 때만 짧게 알려 주고, 확인 시각과 교차 영수증도 함께 남겨 줘.';
+    var sync = syncPromptFor(mode);
+    $('#reservePromptText').textContent = sync;
+    $('#syncPromptText').textContent = sync;
     $('#firstRecPromptText').textContent = '첫 기록 시험이야. 시트(' + ref + ')에 \'테스트 작업\' 한 줄을 남기고 작업번호·작업명·담당·상태·기록시각을 적어 줘.';
     $('#firstRecPickleText').textContent = '첫 기록 시험이야. 시트(' + ref + ')의 \'테스트 작업\' 줄을 검수하고 검수자·검수 시각·상태를 채워 줘.';
-    var has = !!String(state.sheetRef || '').trim();
+    var has = !!String(S().sheetRef || '').trim();
     $('#sheetRefNote').textContent = has
       ? '이 기기에만 저장되고, 복사한 지시문에 포함돼. 비밀번호·API 키 같은 민감한 값은 넣지 마.'
       : '이 기기에만 저장되고, 복사한 지시문에 포함돼. 비워 두면 Step 3·4 지시문 복사가 막혀. 비밀번호·API 키 같은 민감한 값은 넣지 마.';
   }
   function renderTeam(){
-    var done1 = ITEMS.some(function(k){ return state.items[k].state !== 'none'; });
-    var hasSheet = !!String(state.sheetRef || '').trim();
-    var picks2 = (state.partner ? 1 : 0) + (state.preset ? 1 : 0) + (state.google ? 1 : 0) + (hasSheet ? 1 : 0);
+    var st = S();
+    var real = mode === 'live';
+    var done1 = real ? !!snap : ITEMS.some(function(k){ return states.sample.items[k].state !== 'none'; });
+    var hasSheet = !!String(st.sheetRef || '').trim();
+    var picks2 = (st.partner ? 1 : 0) + (st.preset ? 1 : 0) + (st.google ? 1 : 0) + (hasSheet ? 1 : 0);
     var done2 = picks2 === 4;
-    var done3 = state.reserve;
-    var done4 = state.chkPartner && state.chkPickle;
+    var done3 = st.reserve;
+    var done4 = st.chkPartner && st.chkPickle;
     var done = [done1, done2, done3, done4].filter(Boolean).length;
     $('#teamProgress').innerHTML = '4단계 중 <b>' + done + '</b>단계 완료';
-    var chk = (state.chkPartner ? 1 : 0) + (state.chkPickle ? 1 : 0);
+    var chk = (st.chkPartner ? 1 : 0) + (st.chkPickle ? 1 : 0);
     setStepState('step1', done1, done1 ? '완료' : '대기');
     setStepState('step2', done2, done2 ? '완료' : (picks2 + '/4'));
     setStepState('step3', done3, done3 ? '완료' : '대기');
     setStepState('step4', done4, done4 ? '완료' : (chk + '/2'));
-    $('#step1Desc').textContent = done1
-      ? '샘플 결정을 눌러 봤어. 이제 팀을 만들 차례야.'
-      : '결정함에서 아무 결정이나 하나 눌러 보면 체험이 끝나.';
 
-    $$('#partnerGrid .choice').forEach(function(b){ b.setAttribute('aria-checked', String(state.partner === b.dataset.partner)); });
+    if(real){
+      $('#step1Title').textContent = '첫 동기화 받기';
+      $('#step1Desc').textContent = done1
+        ? '첫 동기화를 받았어. 이제 팀 설정을 확인할 차례야.'
+        : '피클이 첫 동기화를 넣어 주면 결정 카드가 나타나고 이 단계가 끝나.';
+      $('#goSampleBtn').textContent = '결정함 열기';
+    } else {
+      $('#step1Title').textContent = '30초 샘플 결정함 체험';
+      $('#step1Desc').textContent = done1
+        ? '샘플 결정을 눌러 봤어. 이제 팀을 만들 차례야.'
+        : '결정함에서 아무 결정이나 하나 눌러 보면 체험이 끝나.';
+      $('#goSampleBtn').textContent = '샘플 결정함 열기';
+    }
+
+    $$('#partnerGrid .choice').forEach(function(b){
+      b.setAttribute('aria-checked', String(st.partner === b.dataset.partner));
+    });
     var pn = $('#partnerNote');
-    if(state.partner && PARTNER_NOTES[state.partner]){ pn.hidden = false; pn.textContent = PARTNER_NOTES[state.partner]; }
+    if(st.partner && PARTNER_NOTES[st.partner]){ pn.hidden = false; pn.textContent = PARTNER_NOTES[st.partner]; }
     else { pn.hidden = true; pn.textContent = ''; }
+    var sn = $('#partnerSoonNote');
+    if(soonNote && PARTNER_SOON[soonNote]){ sn.hidden = false; sn.textContent = PARTNER_SOON[soonNote]; }
+    else { sn.hidden = true; sn.textContent = ''; }
 
-    $$('#presetList .preset').forEach(function(b){ b.setAttribute('aria-checked', String(state.preset === b.dataset.preset)); });
-    $$('[data-detail]').forEach(function(d){ d.hidden = d.dataset.detail !== state.preset; });
-    $('#presetHint').hidden = !!state.preset;
+    $$('#presetList .preset').forEach(function(b){ b.setAttribute('aria-checked', String(st.preset === b.dataset.preset)); });
+    $$('[data-detail]').forEach(function(d){ d.hidden = d.dataset.detail !== st.preset; });
+    $('#presetHint').hidden = !!st.preset;
 
-    $$('#googleGroup .choice').forEach(function(b){ b.setAttribute('aria-checked', String(state.google === b.dataset.google)); });
-    $('#googleSame').hidden = state.google !== 'same';
-    $('#googleDiff').hidden = state.google !== 'diff';
+    $$('#googleGroup .choice').forEach(function(b){ b.setAttribute('aria-checked', String(st.google === b.dataset.google)); });
+    $('#googleSame').hidden = st.google !== 'same';
+    $('#googleDiff').hidden = st.google !== 'diff';
 
-    $('#reserveConfirm').setAttribute('aria-checked', String(state.reserve));
-    $('#chkPartner').setAttribute('aria-checked', String(state.chkPartner));
-    $('#chkPickle').setAttribute('aria-checked', String(state.chkPickle));
+    $('#reserveConfirm').setAttribute('aria-checked', String(st.reserve));
+    $('#chkPartner').setAttribute('aria-checked', String(st.chkPartner));
+    $('#chkPickle').setAttribute('aria-checked', String(st.chkPickle));
     var pr = $('#firstRecProgress');
     if(chk === 2){ pr.textContent = '2/2 내 확인 체크 완료 · 실제 기록은 다음 확인 때 검증'; pr.classList.add('done'); }
     else { pr.textContent = '내 확인 체크 ' + chk + '/2 · 실제 기록은 다음 확인 때 검증'; pr.classList.remove('done'); }
+
+    var field = $('#sheetRef');
+    if(field.value !== (st.sheetRef || '')) field.value = st.sheetRef || '';
     updatePrompts();
-    renderRing();
   }
 
   /* ---------- settings ---------- */
   function renderSettings(){
+    var st = S();
+    var sample = mode !== 'live';
     var sw = $('#sampleModeSwitch');
-    var sample = state.mode !== 'real';
     sw.setAttribute('aria-checked', String(sample));
     $('#sampleModeDesc').textContent = sample
-      ? '켜짐 · 버튼을 눌러도 이 화면 안에서만 바뀌어. 실제 시트에는 쓰지 않아.'
-      : '꺼짐 · 버튼을 누르면 피클 채팅으로 넘어가. 피클 채팅으로 기록을 요청해.';
-    $$('#freqGroup [data-freq]').forEach(function(b){ b.setAttribute('aria-checked', String(b.dataset.freq === state.freq)); });
+      ? '켜짐 · 버튼을 눌러도 이 화면 안에서만 바뀌어. 실제 시트에는 쓰지 않아. 샘플 기록과 실제 기록은 완전히 따로 저장돼.'
+      : '꺼짐 · 실제 모드야. 피클이 하루 2회 시트를 읽어 앱 상태로 넣어 줘. 샘플 기록과 실제 기록은 완전히 따로 저장돼.';
+    $$('#freqGroup [data-freq]').forEach(function(b){ b.setAttribute('aria-checked', String(b.dataset.freq === st.freq)); });
     var fw = $('#freqWarn');
-    if(state.freq === '4' || state.freq === '6'){
+    if(st.freq === '4' || st.freq === '6'){
       $('#freqRequest').hidden = false;
-      fw.textContent = '하루 ' + state.freq + '회를 골라도 실제 예약은 바뀌지 않아. 아래 변경 요청 지시문을 복사해 피클 채팅에 붙여 넣어 줘. 하루 ' + state.freq + '회 예약은 복사한 날이 아니라 피클이 실제로 예약을 바꾼 날부터 7일 뒤 자동 만료돼. 확인을 늘린 만큼 에이전트가 시트를 더 자주 읽어서 토큰이 더 나가.';
-      $('#freqPromptText').textContent = '시트 협업 결정함 확인 예약을 하루 ' + state.freq + '회로 바꿔 줘. 만료는 복사한 날이 아니라 피클이 실제로 예약을 바꾼 날부터 7일 뒤야. 7일 뒤 하루 2회로 되돌리고, 변경 결과를 영수증으로 남겨줘.';
+      fw.textContent = '하루 ' + st.freq + '회를 골라도 실제 예약은 바뀌지 않아. 아래 변경 요청 지시문을 복사해 피클 채팅에 붙여 넣어 줘. 하루 ' + st.freq + '회 예약은 복사한 날이 아니라 피클이 실제로 예약을 바꾼 날부터 7일 뒤 자동 만료돼. 확인을 늘린 만큼 에이전트가 시트를 더 자주 읽어서 토큰이 더 나가.';
+      $('#freqPromptText').textContent = '시트 협업 결정함 확인 예약을 하루 ' + st.freq + '회로 바꿔 줘. 만료는 복사한 날이 아니라 피클이 실제로 예약을 바꾼 날부터 7일 뒤야. 7일 뒤 하루 2회로 되돌리고, 변경 결과를 영수증으로 남겨줘.';
     } else {
       $('#freqRequest').hidden = true; fw.textContent = ''; $('#freqPromptText').textContent = '';
     }
@@ -1341,24 +1735,25 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
     renderTabs();
     renderMode();
     renderSummary();
-    ITEMS.forEach(renderItem);
-    renderCheck();
-    renderRing();
+    renderSampleItems();
+    renderSampleCheck();
+    renderLive();
+    renderLiveCheck();
     renderTeam();
     renderSettings();
   }
 
   /* ---------- sheets ---------- */
   var openSheetEl = null, lastFocus = null;
-  function openSheet(el){
+  function openSheet(node){
     lastFocus = document.activeElement;
-    if(openSheetEl && openSheetEl !== el){ openSheetEl.classList.remove('open'); openSheetEl.setAttribute('aria-hidden', 'true'); }
-    openSheetEl = el;
+    if(openSheetEl && openSheetEl !== node){ openSheetEl.classList.remove('open'); openSheetEl.setAttribute('aria-hidden', 'true'); }
+    openSheetEl = node;
     $('#scrim').classList.add('open');
-    el.classList.add('open');
-    el.setAttribute('aria-hidden', 'false');
+    node.classList.add('open');
+    node.setAttribute('aria-hidden', 'false');
     document.body.classList.add('lock');
-    var f = el.querySelector('[data-autofocus]') || el.querySelector('button, a');
+    var f = node.querySelector('[data-autofocus]') || node.querySelector('button, a');
     if(f) setTimeout(function(){ try{ f.focus({preventScroll:true}); }catch(e){} }, 80);
   }
   function closeSheet(){
@@ -1373,8 +1768,8 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
 
   /* ================= listeners ================= */
   $('#themeBtn').addEventListener('click', function(){
-    state.theme = state.theme === 'dark' ? 'light' : 'dark';
-    ls.set('s7_theme', state.theme);
+    theme = theme === 'dark' ? 'light' : 'dark';
+    ls.set(THEME_KEY, theme);
     applyTheme();
   });
   $('#settingsBtn').addEventListener('click', function(){ openSheet($('#settingsSheet')); });
@@ -1395,164 +1790,193 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
   });
 
   $('#reservePill').addEventListener('click', function(){
-    if(state.mode === 'real') return;
-    state.reserve = !state.reserve;
-    ls.set('s7_reserve', state.reserve ? 'on' : 'off');
+    if(mode === 'live') return;
+    var st = S();
+    st.reserve = !st.reserve;
+    pset('reserve', st.reserve ? 'on' : 'off');
     renderSummary(); renderTeam();
-    toast(state.reserve ? '미리보기 전환 · 실제 등록 아님 (샘플 예약됨 표시)' : '미리보기 전환 · 실제 등록 아님 (샘플 미등록 표시)');
+    toast(st.reserve ? '미리보기 전환 · 실제 등록 아님 (샘플 예약됨 표시)' : '미리보기 전환 · 실제 등록 아님 (샘플 미등록 표시)');
   });
 
-  // decision options
+  /* sample options + actions */
   $$('#cardD01 .option').forEach(function(btn){
-    btn.addEventListener('click', function(){ pickOption(btn.dataset.choice); });
+    btn.addEventListener('click', function(){ pickSampleOption(btn.dataset.choice); });
   });
-  // sample-mode actions
   $$('.act-sample').forEach(function(btn){
     btn.addEventListener('click', function(){ sampleAct(btn.dataset.key, btn.dataset.act); });
   });
-  // dummy approve in real mode when no option chosen
-  var dummyBtn = $('#approveDummyD01');
-  if(dummyBtn) dummyBtn.addEventListener('click', function(){
-    var hint = $('#hintD01'); hint.hidden = false;
-    var first = $('#cardD01 .option'); if(first) first.focus({preventScroll:true});
-  });
-  // real prompt anchors (mini-app prompt: bridge). The default action is not prevented.
-  $$('.act-real').forEach(function(a){
-    a.addEventListener('click', function(){
-      var key = a.dataset.key, act = a.dataset.act;
-      var it = state.items[key];
-      if(it.state !== 'none') return;
-      if(key === 'd01' && act === 'approve' && !it.choice) return;
-      it.state = 'sent'; it.act = act; it.at = '';
-      if(a.dataset.choice && key === 'd01') it.choice = a.dataset.choice;
-      saveItem(key);
-      renderAll();
-    });
-  });
 
-  // receipt expand
+  /* receipt expand (sample + live) */
   $('#receiptToggle').addEventListener('click', function(){
     var body = $('#receiptBody');
     var open = body.hidden;
     body.hidden = !open;
     $('#receiptToggle').setAttribute('aria-expanded', String(open));
   });
+  $('#liveReceiptToggle').addEventListener('click', function(){
+    var body = $('#liveReceiptBody');
+    var open = body.hidden;
+    body.hidden = !open;
+    $('#liveReceiptToggle').setAttribute('aria-expanded', String(open));
+  });
 
-  // check now
-  $('#checkNowBtn').addEventListener('click', openConfirm);
+  /* check now (sample) */
+  $('#checkNowBtn').addEventListener('click', openConfirmSample);
   $('#confirmCancel').addEventListener('click', closeSheet);
-  $('#confirmOk').addEventListener('click', function(){ closeSheet(); doCheck('sample'); });
-  $('#confirmOkReal').addEventListener('click', function(){ closeSheet(); doCheck('real'); });
+  $('#confirmOk').addEventListener('click', function(){ closeSheet(); doSampleCheck(); });
+  /* check now (live) */
+  $('#checkNowLiveBtn').addEventListener('click', openConfirmLive);
+  $('#confirmOkReal').addEventListener('click', function(){ closeSheet(); doLiveCheck(); });
 
-  // copy next instruction
+  /* copy next instruction (sample) */
   $('#copyNextBtn').addEventListener('click', function(){
     var btn = this;
     copyText(NEXT_PROMPT).then(function(ok){
-      if(ok){ toast(btn.dataset.toast || '복사했어.'); flashCopied(btn); }
+      if(ok){ toast(btn.dataset.toast || '복사했어.'); flashCopied(btn, '다음 지시 복사'); }
       else toast('복사가 안 됐어. 문구를 길게 눌러 직접 복사해 줘.');
     });
   });
-  // generic copy buttons
+  /* generic copy buttons (현재 모드 네임스페이스의 시트 주소 사용) */
   $$('[data-copy]').forEach(function(btn){
     btn.addEventListener('click', function(){
-      var el = document.getElementById(btn.dataset.copy);
-      if(!el) return;
-      if(btn.dataset.requiresSheet && !String(state.sheetRef || '').trim()){
+      var node = document.getElementById(btn.dataset.copy);
+      if(!node) return;
+      if(btn.dataset.requiresSheet && !String(S().sheetRef || '').trim()){
         var f = $('#sheetRef');
-        if(f){ try{ f.scrollIntoView({block:'center'}); f.focus({preventScroll:true}); }catch(e){} }
+        setTab('team');
+        setTimeout(function(){
+          if(f){ try{ f.scrollIntoView({block:'center'}); f.focus({preventScroll:true}); }catch(e){} }
+        }, 60);
         toast('먼저 시트 이름 또는 주소를 넣어 줘. 비어 있으면 지시문에 [내 시트 이름/주소]가 그대로 들어가.');
         return;
       }
-      var text = el.textContent.replace(/\s+/g, ' ').trim();
+      var text = node.textContent.replace(/\s+/g, ' ').trim();
+      var label = btn.textContent.trim();
       copyText(text).then(function(ok){
-        if(ok){ toast(btn.dataset.toast || '복사했어.'); flashCopied(btn); }
+        if(ok){ toast(btn.dataset.toast || '복사했어.'); flashCopied(btn, label); }
         else toast('복사가 안 됐어. 문구를 길게 눌러 직접 복사해 줘.');
       });
     });
   });
 
-  // ring preview
-  $('#ringToggle').addEventListener('click', function(){
-    state.ring = !state.ring;
-    ls.set('s7_ring', state.ring ? 'on' : 'off');
-    renderRing();
-  });
-
-  // team: partner / preset / google
+  /* team: partner (Q6: 뮤즈·제미나이만 활성, 버드·기타는 준비 중 로컬 안내) */
   $$('#partnerGrid .choice').forEach(function(b){
-    b.addEventListener('click', function(){ state.partner = b.dataset.partner; ls.set('s7_partner', state.partner); renderTeam(); });
+    b.addEventListener('click', function(){
+      if(b.dataset.soon === '1'){
+        soonNote = b.dataset.partner;
+        renderTeam();
+        return;
+      }
+      soonNote = '';
+      S().partner = b.dataset.partner;
+      pset('partner', S().partner);
+      renderTeam();
+    });
   });
   $$('#presetList .preset').forEach(function(b){
-    b.addEventListener('click', function(){ state.preset = b.dataset.preset; ls.set('s7_preset', state.preset); renderTeam(); });
+    b.addEventListener('click', function(){
+      S().preset = b.dataset.preset;
+      pset('preset', S().preset);
+      renderTeam();
+    });
   });
   $$('#googleGroup .choice').forEach(function(b){
-    b.addEventListener('click', function(){ state.google = b.dataset.google; ls.set('s7_google', state.google); renderTeam(); });
+    b.addEventListener('click', function(){
+      S().google = b.dataset.google;
+      pset('google', S().google);
+      renderTeam();
+    });
   });
   $('#sheetRef').addEventListener('input', function(){
-    state.sheetRef = this.value;
-    ls.set('s7_sheet_ref', state.sheetRef);
+    S().sheetRef = this.value;
+    pset('sheet_ref', S().sheetRef);
     renderTeam();
   });
   $('#goSampleBtn').addEventListener('click', function(){ setTab('sheet'); });
 
   $('#reserveConfirm').addEventListener('click', function(){
-    state.reserve = !state.reserve;
-    ls.set('s7_reserve', state.reserve ? 'on' : 'off');
+    S().reserve = !S().reserve;
+    pset('reserve', S().reserve ? 'on' : 'off');
     renderAll();
   });
   $('#chkPartner').addEventListener('click', function(){
-    state.chkPartner = !state.chkPartner;
-    ls.set('s7_chk_partner', state.chkPartner ? '1' : null);
+    S().chkPartner = !S().chkPartner;
+    pset('chk_partner', S().chkPartner ? '1' : null);
     renderTeam();
   });
   $('#chkPickle').addEventListener('click', function(){
-    state.chkPickle = !state.chkPickle;
-    ls.set('s7_chk_pickle', state.chkPickle ? '1' : null);
+    S().chkPickle = !S().chkPickle;
+    pset('chk_pickle', S().chkPickle ? '1' : null);
     renderTeam();
   });
 
-  // settings: sample mode switch
+  /* settings: sample <-> live mode switch (namespaces are never shared) */
   $('#sampleModeSwitch').addEventListener('click', function(){
-    state.mode = state.mode === 'real' ? 'sample' : 'real';
-    ls.set('s7_mode', state.mode);
+    mode = mode === 'live' ? 'sample' : 'live';
+    ls.set(MODE_KEY, mode);
+    soonNote = '';
+    loadSnap();
     renderAll();
-    toast(state.mode === 'real' ? '실제 전달 모드야. 버튼이 피클 채팅으로 넘어가.' : '샘플 체험 모드야. 버튼을 눌러도 화면 안에서만 바뀌어.');
+    toast(mode === 'live'
+      ? '실제 모드야. 샘플 기록과 따로 저장돼. 피클이 하루 2회 시트를 읽어 앱 상태로 넣어 줘.'
+      : '샘플 체험 모드야. 버튼을 눌러도 화면 안에서만 바뀌어.');
   });
-  // settings: frequency
+
+  /* settings: frequency */
   $$('#freqGroup [data-freq]').forEach(function(b){
     b.addEventListener('click', function(){
+      var st = S();
       var f = b.dataset.freq;
-      if(f === '2'){ state.freq = '2'; state.freqExp = 0; }
-      else { state.freq = f; state.freqExp = Date.now() + FREQ_SPAN; }
-      ls.set('s7_freq', state.freq);
-      ls.set('s7_freq_exp', state.freqExp ? String(state.freqExp) : null);
+      if(f === '2'){ st.freq = '2'; st.freqExp = 0; }
+      else { st.freq = f; st.freqExp = Date.now() + FREQ_SPAN; }
+      pset('freq', st.freq);
+      pset('freq_exp', st.freqExp ? String(st.freqExp) : null);
       renderSettings();
       if(f !== '2') toast('하루 ' + f + '회 선택됨 · 실제 예약은 그대로야. 변경 요청 지시문을 복사해 요청해 줘.');
     });
   });
+
+  /* reset: sample_* keys만 지운다 (live_* 는 절대 건드리지 않음) */
   $('#resetSampleBtn').addEventListener('click', function(){
-    ['s7_d01','s7_d02','s7_b01','s7_check','s7_reserve','s7_ring','s7_partner','s7_preset','s7_google','s7_sheet_ref','s7_chk_partner','s7_chk_pickle','s7_freq','s7_freq_exp','s7_mode'].forEach(function(k){ ls.del(k); });
-    ss.del('s7_tab');
+    try{
+      var kill = [];
+      for(var i = 0; i < window.localStorage.length; i++){
+        var k = window.localStorage.key(i);
+        if(k && k.indexOf('sample_') === 0) kill.push(k);
+      }
+      kill.forEach(function(k){ window.localStorage.removeItem(k); });
+    }catch(e){}
+    ss.del('app_tab');
     location.reload();
   });
 
   /* ---------- timers ---------- */
   function tick(){
     var today = dayKey(new Date());
-    if(!state.check || state.check.day !== today){ loadCheck(); saveCheck(); renderAll(); return; }
-    if((state.freq === '4' || state.freq === '6') && state.freqExp && state.freqExp <= Date.now()){
-      loadFreq(); renderSettings(); return;
-    }
-    renderCheck();
+    var changed = false;
+    ['sample','live'].forEach(function(m){
+      var st = states[m];
+      if(!st.check || st.check.day !== today){
+        st.check = {day: today, n: 0, last: 0};
+        ls.set(m + '_check', JSON.stringify(st.check));
+        changed = true;
+      }
+      if((st.freq === '4' || st.freq === '6') && st.freqExp && st.freqExp <= Date.now()){
+        st.freq = '2'; st.freqExp = 0;
+        ls.set(m + '_freq', '2'); ls.del(m + '_freq_exp');
+        changed = true;
+      }
+    });
+    if(changed) renderAll();
+    else { renderSampleCheck(); renderLiveCheck(); }
   }
   setInterval(tick, 30000);
   document.addEventListener('visibilitychange', function(){ if(!document.hidden) tick(); });
 
   /* ---------- init ---------- */
-  loadCheck();
-  loadFreq();
-  ITEMS.forEach(function(k){ state.items[k] = parseItem(ls.get('s7_' + k)); });
-  $('#sheetRef').value = state.sheetRef || '';
+  loadMode('sample');
+  loadMode('live');
+  loadSnap();
   initTheme();
   renderAll();
 })();
