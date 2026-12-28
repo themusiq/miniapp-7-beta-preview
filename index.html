@@ -128,6 +128,7 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
 .summary-title{margin:0; font-size:22px; line-height:1.32; font-weight:800; letter-spacing:-.025em; text-wrap:balance}
 .summary-meta{margin:7px 0 0; font-size:14px; color:var(--quiet); font-weight:500}
 .summary-meta b{color:var(--text); font-weight:700}
+.summary-flow{margin:8px 0 0; font-size:13.5px; font-weight:700; color:var(--key-ink); letter-spacing:-.01em}
 .summary-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:10px}
 .state-pill{display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 14px; border:0; border-radius:999px; font-size:13px; font-weight:700; letter-spacing:-.01em; transition:transform .12s ease-out}
 .state-pill:active{transform:scale(.97)}
@@ -153,6 +154,11 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
 .badge.ok{background:var(--ok-soft); color:var(--ok-ink)}
 .item-title{margin:12px 0 0; font-size:18px; line-height:1.42; font-weight:700; letter-spacing:-.02em; text-wrap:balance}
 .item-detail{margin:6px 0 0; font-size:14.5px; line-height:1.55; color:var(--quiet)}
+.task-list{display:flex; flex-direction:column; gap:6px; margin-top:12px}
+.task-list li{display:flex; align-items:baseline; gap:9px; background:var(--fill); border-radius:10px; padding:9px 12px; font-size:14px; font-weight:600; line-height:1.45; letter-spacing:-.01em}
+.task-num{flex:0 0 auto; font-weight:800; color:var(--quiet)}
+.task-badge{margin-left:auto; flex:0 0 auto; font-size:11.5px; font-weight:700; color:var(--warn-ink); background:var(--warn-soft); padding:2px 8px; border-radius:8px; white-space:nowrap; line-height:1.5}
+.state-pill:disabled{cursor:default; transform:none}
 
 /* options */
 .options{display:flex; flex-direction:column; gap:8px; margin-top:14px}
@@ -214,6 +220,7 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
 .ring-switch::after{content:""; position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:50%; background:var(--card); transition:transform .16s ease-out}
 .ring-toggle[aria-checked="true"] .ring-switch{background:var(--key)}
 .ring-toggle[aria-checked="true"] .ring-switch::after{transform:translateX(14px); background:var(--on-key)}
+.ring-review{margin:0 2px 6px; font-size:12px; font-weight:700; color:var(--quiet); line-height:1.5}
 .ring-caption{margin:8px 2px 0; font-size:12px; color:var(--quiet); line-height:1.5}
 .rings{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px}
 .ring-card{display:flex; align-items:center; gap:10px; background:var(--card); border-radius:16px; padding:12px 11px; min-width:0}
@@ -259,6 +266,13 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
 .choice:active{transform:scale(.98)}
 .choice-note{margin:10px 0 0; background:var(--fill); border-radius:12px; padding:11px 13px; font-size:13px; line-height:1.55; color:var(--quiet)}
 .choice-note.warn{background:var(--warn-soft); color:var(--warn-ink); font-weight:600}
+.sub-tag{display:inline-block; font-size:11.5px; font-weight:700; color:var(--quiet); background:var(--fill); padding:2px 7px; border-radius:8px; margin-left:4px; vertical-align:middle; line-height:1.4}
+.field-label{display:block; margin:14px 2px 0; font-size:13.5px; font-weight:700; color:var(--text)}
+.text-field{display:block; width:100%; min-height:48px; margin-top:6px; padding:10px 14px; border:1.5px solid var(--fill-hi); border-radius:12px; background:var(--card); color:var(--text); font-size:15px; font-weight:600; letter-spacing:-.01em}
+.text-field::placeholder{color:var(--faint); font-weight:500; opacity:1}
+.text-field:focus{outline:2px solid var(--focus); outline-offset:1px; border-color:var(--focus)}
+.field-note{margin:6px 2px 0; font-size:12.5px; color:var(--quiet); line-height:1.5}
+.check-caption{margin:14px 0 0; font-size:13px; font-weight:700; color:var(--quiet)}
 .preset-list{display:flex; flex-direction:column; gap:8px; margin-top:10px}
 .preset{display:flex; flex-direction:column; align-items:flex-start; gap:1px; width:100%; min-height:58px; padding:11px 14px; border:0; border-radius:12px; background:var(--fill); color:var(--text); text-align:left; transition:transform .12s ease-out}
 .preset:active{transform:scale(.985)}
@@ -328,6 +342,8 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
 .seg button{flex:1; min-height:44px; border:0; border-radius:999px; background:transparent; color:var(--quiet); font-size:12.5px; font-weight:700; padding:0 4px; white-space:nowrap}
 .seg button[aria-checked="true"]{background:var(--key); color:var(--on-key)}
 .freq-warn{margin:10px 0 0; background:var(--warn-soft); color:var(--warn-ink); border-radius:12px; padding:11px 13px; font-size:13px; line-height:1.55; font-weight:600}
+.freq-req .prompt-box{margin-top:8px}
+.freq-req .btn{margin-top:8px}
 .safety{margin-top:2px}
 #resetSampleBtn{margin-top:10px}
 
@@ -411,12 +427,13 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
 
       <section class="summary" aria-label="오늘 요약">
         <h2 class="summary-title">오늘 결정할 것 2개 · 막힌 일 1개</h2>
-        <p class="summary-meta">마지막 확인 <b id="lastCheck">07:03</b> · 다음 확인 <b>10:00</b></p>
+        <p class="summary-meta" id="summaryMeta">샘플 기준 <b id="lastCheck">07:03</b> · 다음 확인 <b>10:00</b></p>
+        <p class="summary-flow">고르기 → 피클에게 전달 → 다음 확인 때 영수증</p>
         <div class="summary-row">
-          <button type="button" class="state-pill warn" id="reservePill" aria-pressed="false" title="눌러서 예약 상태 미리보기">
+          <button type="button" class="state-pill warn" id="reservePill" aria-pressed="false" title="미리보기 전환 · 실제 등록 아님">
             <span class="dot" aria-hidden="true"></span><span id="reservePillText">예약 미등록 · 수동 확인만 가능</span>
           </button>
-          <span class="pill-hint">눌러서 예약 상태 미리보기</span>
+          <span class="pill-hint" id="pillHint">미리보기 전환 · 실제 등록 아님</span>
         </div>
       </section>
 
@@ -449,7 +466,7 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
             <a class="btn secondary act-real" data-key="d01" data-act="hold" href="prompt:시트 협업 결정함 #D-01 보류: 오늘 글 제목은 지금 정하지 말고 다음 확인 때 다시 물어봐 줘." hidden>피클에게 보류 전달</a>
           </div>
           <div class="notice" data-role="notice" hidden>
-            <p class="notice-text">피클 채팅으로 전달했어. 시트 기록은 다음 확인 때 반영돼.</p>
+            <p class="notice-text"></p>
             <p class="notice-meta"></p>
           </div>
         </article>
@@ -461,15 +478,22 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
             <span class="badge neutral" data-role="state">결정 전</span>
           </div>
           <h3 class="item-title">이번 주 할 일 5개 중 하나는 미뤄야 해</h3>
-          <p class="item-detail">마감 임박한 것부터 남기고, 나머지는 다음 주로 넘길까?</p>
+          <p class="item-detail">③ 오래된 파일 폴더 정리를 다음 주로 미루고, 나머지 4개는 이번 주에 남길까?</p>
+          <ul class="task-list" aria-label="이번 주 할 일 5개">
+            <li><span class="task-num">①</span><span>견적서 초안 정리</span></li>
+            <li><span class="task-num">②</span><span>블로그 글감 3개 고르기</span></li>
+            <li><span class="task-num">③</span><span>오래된 파일 폴더 정리</span><span class="task-badge">미루기 후보</span></li>
+            <li><span class="task-num">④</span><span>지난주 영수증 분류</span></li>
+            <li><span class="task-num">⑤</span><span>다음 달 일정 메모</span></li>
+          </ul>
           <div class="acts">
             <button type="button" class="btn primary act-sample" data-key="d02" data-act="approve" data-label="피클에게 승인 전달">피클에게 승인 전달</button>
             <button type="button" class="btn secondary act-sample" data-key="d02" data-act="hold" data-label="피클에게 보류 전달">피클에게 보류 전달</button>
-            <a class="btn primary act-real" data-key="d02" data-act="approve" href="prompt:시트 협업 결정함 #D-02 승인: 이번 주 할 일은 마감 임박한 것부터 남기고 나머지는 다음 주로 넘겨. 시트에 기록해 줘." hidden>피클에게 승인 전달</a>
+            <a class="btn primary act-real" data-key="d02" data-act="approve" href="prompt:시트 협업 결정함 #D-02 승인: 이번 주 할 일 중 '오래된 파일 폴더 정리'를 다음 주로 미루고 나머지 4개는 이번 주에 남겨. 시트에 기록해 줘." hidden>피클에게 승인 전달</a>
             <a class="btn secondary act-real" data-key="d02" data-act="hold" href="prompt:시트 협업 결정함 #D-02 보류: 이번 주 할 일 정리는 지금 하지 말고 다음 확인 때 다시 물어봐 줘." hidden>피클에게 보류 전달</a>
           </div>
           <div class="notice" data-role="notice" hidden>
-            <p class="notice-text">피클 채팅으로 전달했어. 시트 기록은 다음 확인 때 반영돼.</p>
+            <p class="notice-text"></p>
             <p class="notice-meta"></p>
           </div>
         </article>
@@ -488,7 +512,7 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
             <a class="btn primary act-real" data-key="b01" data-act="request" href="prompt:시트 협업 결정함 #B-01 다시 확인: 파트너 AI 기록에 시각이 없어. 담당과 기록 시각을 다시 확인해서 시트에 남겨 줘." hidden>피클에게 다시 확인 요청</a>
           </div>
           <div class="notice" data-role="notice" hidden>
-            <p class="notice-text">피클 채팅으로 전달했어. 시트 기록은 다음 확인 때 반영돼.</p>
+            <p class="notice-text"></p>
             <p class="notice-meta"></p>
           </div>
         </article>
@@ -553,21 +577,22 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
 
       <!-- token ring preview -->
       <section class="ring-sec" aria-label="토큰 링 미리보기">
+        <p class="ring-review">검수용 비교 토글 · 출시본은 15:00 시험 후 확정</p>
         <button type="button" class="ring-toggle" id="ringToggle" role="switch" aria-checked="false">
           <span class="ring-switch" aria-hidden="true"></span>
           <span id="ringToggleLabel">토큰 링 OFF (기본)</span>
         </button>
-        <p class="ring-caption">토큰 링은 15:00 연결 시험을 통과하면 하단 보조로만 붙어. 꺼도 결정함은 그대로 완성돼.</p>
+        <p class="ring-caption" id="ringCaption">샘플 기준 · 실제 사용량이 아닌 예시 숫자야. 토큰 링은 15:00 연결 시험을 통과하면 하단 보조로만 붙어. 꺼도 결정함은 그대로 완성돼.</p>
         <div class="rings" id="ringCards" hidden>
           <div class="ring-card">
             <div class="ring-viz" aria-hidden="true">
-              <svg viewBox="0 0 42 42"><circle class="ring-track" cx="21" cy="21" r="17"/><circle class="ring-bar" cx="21" cy="21" r="17" stroke-dasharray="81.2 106.8"/></svg>
-              <span class="ring-val">76</span>
+              <svg viewBox="0 0 42 42"><circle class="ring-track" cx="21" cy="21" r="17"/><circle class="ring-bar" cx="21" cy="21" r="17" stroke-dasharray="72.6 106.8"/></svg>
+              <span class="ring-val">68</span>
             </div>
             <div class="ring-info">
-              <span class="ring-name">뮤즈</span>
-              <span class="ring-pct">76%</span>
-              <span class="ring-sub">출처 조회 · 리셋 12/31</span>
+              <span class="ring-name"><span id="ringPartnerName">파트너 AI</span> · 샘플 예시</span>
+              <span class="ring-pct">68%</span>
+              <span class="ring-sub">샘플 기준 · 출처 조회</span>
             </div>
           </div>
           <div class="ring-card">
@@ -621,18 +646,18 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
             <h3>파트너 AI 1개와 결과 프리셋 고르기</h3>
             <span class="step-state">대기</span>
           </div>
-          <p class="step-desc">파트너 AI 1개와 결과 프리셋 1개를 고르면 돼.</p>
+          <p class="step-desc">파트너 AI 1개, 결과 프리셋 1개, 구글 계정 질문(예/아니오), 시트 이름 또는 주소까지 네 가지를 채우면 Step 2가 완료돼.</p>
 
-          <h4 class="sub-h">파트너 AI 1개</h4>
+          <h4 class="sub-h">파트너 AI 1개 <span class="sub-tag">필수</span></h4>
           <div class="choice-grid" id="partnerGrid" role="radiogroup" aria-label="파트너 AI 고르기">
             <button type="button" class="choice" role="radio" aria-checked="false" data-partner="muse"><b>뮤즈</b><small>시트에 기록</small></button>
-            <button type="button" class="choice" role="radio" aria-checked="false" data-partner="gemini"><b>제미나이</b><small>시트에 기록</small></button>
+            <button type="button" class="choice" role="radio" aria-checked="false" data-partner="gemini"><b>제미나이</b><small>시트 기록 가능 여부 확인 필요 (안 되면 수동 전달)</small></button>
             <button type="button" class="choice" role="radio" aria-checked="false" data-partner="bird"><b>버드</b><small>독스 별도 경로</small></button>
             <button type="button" class="choice" role="radio" aria-checked="false" data-partner="other"><b>기타 무료 AI</b><small>수동 전달</small></button>
           </div>
           <p class="choice-note" id="partnerNote" hidden></p>
 
-          <h4 class="sub-h">결과 프리셋 1개</h4>
+          <h4 class="sub-h">결과 프리셋 1개 <span class="sub-tag">필수</span></h4>
           <p class="sub-desc">내일 아침 뭘 받게 되는지로 골라 봐.</p>
           <div class="preset-list" id="presetList" role="radiogroup" aria-label="결과 프리셋 고르기">
             <button type="button" class="preset" role="radio" aria-checked="false" data-preset="morning"><b>아침 수집</b><span>매일 볼 것만 모아줘</span></button>
@@ -677,13 +702,21 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
             <button type="button" class="btn secondary big" data-copy="instrWork" data-toast="복사했어. 파트너 AI에게 붙여 넣어 줘.">지시문 복사</button>
           </div>
 
-          <h4 class="sub-h">에이전트들이 같은 구글 계정을 쓰나요?</h4>
+          <h4 class="sub-h">에이전트들이 같은 구글 계정을 쓰나요? <span class="sub-tag">필수 · 예/아니오</span></h4>
           <div class="choice-grid" id="googleGroup" role="radiogroup" aria-label="같은 구글 계정 사용 여부">
             <button type="button" class="choice" role="radio" aria-checked="false" data-google="same"><b>예 · 권한 단계 단순화</b></button>
             <button type="button" class="choice" role="radio" aria-checked="false" data-google="diff"><b>아니오 · 공유 안내 표시</b></button>
           </div>
           <p class="choice-note" id="googleSame" hidden>같은 계정이면 시트 복사만 하면 돼. 권한 설정 단계가 거의 사라져. 시트를 복사한 뒤 파트너 AI에게 지시문을 그대로 전하면 돼.</p>
           <p class="choice-note warn" id="googleDiff" hidden>시트 공유 화면에서 파트너 AI가 쓰는 구글 계정 이메일을 편집자로 초대해. 링크가 있는 사람 누구나 편집은 기본값으로 쓰지 마. 누구나 열 수 있게 되면 보안 사고 위험이 커.</p>
+
+          <h4 class="sub-h">시트 준비 &amp; 주소 연결 <span class="sub-tag">필수</span></h4>
+          <p class="sub-desc">아직 시트가 없으면 아래 템플릿 지시문을 파트너 AI에게 보내 빈 시트를 먼저 만들어. 만든 시트 이름이나 주소를 아래 칸에 넣으면 Step 3·4 지시문에 그대로 들어가.</p>
+          <p class="prompt-box" id="sheetPromptText" style="margin-top:8px">새 빈 구글 시트 양식 만들어 줘. 탭 1 이름은 '작업'이고 첫 줄 열은 작업번호, 작업명, 담당, 검수자, 상태, 기록시각, 원본링크 순서로 넣어 줘. 상태는 대기·진행·완료 중 하나로 적어 줘. 탭 2 이름은 '영수증'이고 첫 줄 열은 확인시각, 작업번호, 검수결과, 비고 순서로 넣어 줘.</p>
+          <button type="button" class="btn secondary big" data-copy="sheetPromptText" data-toast="복사했어. 파트너 AI에게 붙여 넣어 줘.">시트 템플릿 지시문 복사</button>
+          <label class="field-label" for="sheetRef">내 시트 이름 또는 주소 <span class="sub-tag">필수</span></label>
+          <input class="text-field" id="sheetRef" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="내 시트 이름 또는 주소" aria-describedby="sheetRefNote">
+          <p class="field-note" id="sheetRefNote">이 기기에만 저장되고, 복사한 지시문에 포함돼. 비워 두면 Step 3·4 지시문 복사가 막혀. 비밀번호·API 키 같은 민감한 값은 넣지 마.</p>
         </li>
 
         <!-- Step 3 -->
@@ -694,12 +727,12 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
             <span class="step-state">대기</span>
           </div>
           <p class="warn-line">앱은 예약을 대신 등록할 수 없어. 아래 문구를 복사해서 피클 채팅에 붙여 넣으면 등록돼.</p>
-          <p class="prompt-box" id="reservePromptText" style="margin-top:10px">매일 07:00과 10:00에 시트 협업 결정함을 확인하는 예약을 등록해 줘. 시트를 한 번씩 읽고, 결정할 것과 막힌 일이 있을 때만 짧게 알려 주고, 확인 시각과 교차 영수증도 함께 남겨 줘.</p>
-          <button type="button" class="btn primary big" data-copy="reservePromptText" data-toast="복사했어. 피클 채팅에 붙여 넣어서 예약을 등록해 줘.">예약 지시문 복사</button>
+          <p class="prompt-box" id="reservePromptText" style="margin-top:10px">매일 07:00과 10:00에 시트([내 시트 이름/주소])의 협업 결정함을 확인하는 예약을 등록해 줘. 시트를 한 번씩 읽고, 결정할 것과 막힌 일이 있을 때만 짧게 알려 주고, 확인 시각과 교차 영수증도 함께 남겨 줘.</p>
+          <button type="button" class="btn primary big" data-copy="reservePromptText" data-requires-sheet="1" data-toast="복사했어. 피클 채팅에 붙여 넣어서 예약을 등록해 줘.">예약 지시문 복사</button>
           <div class="check-list">
             <button type="button" class="check-row" id="reserveConfirm" role="checkbox" aria-checked="false">
               <span class="check-box" aria-hidden="true"><svg><use href="#ic-check"/></svg></span>
-              <span class="check-text"><b>피클 채팅에 붙여 넣고 등록 확인했어</b><small>체크하면 결정함에 예약됨 07:00 · 10:00으로 표시돼</small></span>
+              <span class="check-text"><b>피클 채팅에 붙여 넣고 등록 확인했어</b><small>체크하면 결정함 예약 표시가 바뀌어 (내 확인 체크 · 실제 등록은 피클 채팅에서 확인)</small></span>
             </button>
           </div>
         </li>
@@ -711,21 +744,25 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
             <h3>첫 기록 시험</h3>
             <span class="step-state">0/2</span>
           </div>
-          <p class="step-desc">파트너 AI와 피클이 각각 한 줄씩 기록을 남기면 돼. 2개 AI가 첫 기록 남기면 완료야.</p>
-          <p class="pd-cap mt">첫 기록 시험 지시문</p>
-          <p class="prompt-box" id="firstRecPromptText">첫 기록 시험이야. 시트에 '테스트 작업' 한 줄을 남기고 작업 이름·담당·기록 시각을 적어 줘. 이어서 피클이 검수자와 검수 시각을 남겨 줘.</p>
-          <button type="button" class="btn secondary big" data-copy="firstRecPromptText" data-toast="복사했어. 파트너 AI와 피클에게 붙여 넣어 줘.">첫 기록 시험 지시문 복사</button>
+          <p class="step-desc">첫 기록 시험 지시문을 파트너 AI와 피클에게 각각 따로 보내서 한 줄씩 기록을 남기게 해. 시트에 두 기록이 보이면 아래 내 확인 체크를 눌러.</p>
+          <p class="pd-cap mt">파트너 AI에게 보낼 지시문</p>
+          <p class="prompt-box" id="firstRecPromptText">첫 기록 시험이야. 시트([내 시트 이름/주소])에 '테스트 작업' 한 줄을 남기고 작업번호·작업명·담당·상태·기록시각을 적어 줘.</p>
+          <button type="button" class="btn secondary big" data-copy="firstRecPromptText" data-requires-sheet="1" data-toast="복사했어. 파트너 AI에게 붙여 넣어 줘.">파트너 AI 지시문 복사</button>
+          <p class="pd-cap mt">피클에게 보낼 지시문</p>
+          <p class="prompt-box" id="firstRecPickleText">첫 기록 시험이야. 시트([내 시트 이름/주소])의 '테스트 작업' 줄을 검수하고 검수자·검수 시각·상태를 채워 줘.</p>
+          <button type="button" class="btn secondary big" data-copy="firstRecPickleText" data-requires-sheet="1" data-toast="복사했어. 피클 채팅에 붙여 넣어 줘.">피클 지시문 복사</button>
+          <p class="check-caption" id="firstRecCaption">내 확인 체크 (실제 기록은 다음 확인 때 검증)</p>
           <div class="check-list">
             <button type="button" class="check-row" id="chkPartner" role="checkbox" aria-checked="false">
               <span class="check-box" aria-hidden="true"><svg><use href="#ic-check"/></svg></span>
-              <span class="check-text"><b>파트너 AI 첫 기록</b><small>시트에 작업 이름·기록 시각이 있어</small></span>
+              <span class="check-text"><b>파트너 AI 첫 기록</b><small>시트에 작업명·담당·기록시각이 보여</small></span>
             </button>
             <button type="button" class="check-row" id="chkPickle" role="checkbox" aria-checked="false">
               <span class="check-box" aria-hidden="true"><svg><use href="#ic-check"/></svg></span>
-              <span class="check-text"><b>피클 검수 기록</b><small>시트에 검수자·검수 시각이 있어</small></span>
+              <span class="check-text"><b>피클 검수 기록</b><small>시트에 검수자·검수 시각이 보여</small></span>
             </button>
           </div>
-          <p class="progress-line" id="firstRecProgress">0/2 기록됨</p>
+          <p class="progress-line" id="firstRecProgress">내 확인 체크 0/2 · 실제 기록은 다음 확인 때 검증</p>
         </li>
 
         <!-- Error help -->
@@ -758,17 +795,17 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
 
 <div class="sheet" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" aria-hidden="true">
   <div class="grab" aria-hidden="true"></div>
-  <h2 id="confirmTitle">지금 확인 요청할까?</h2>
-  <p class="confirm-warn">지금 확인하면 선택한 에이전트들이 시트를 한 번씩 다시 읽어요. 토큰이 추가로 나갑니다.</p>
+  <h2 id="confirmTitle">샘플 미리보기 · 다음 확인 장면을 앞당겨 보여줄까?</h2>
+  <p class="confirm-warn" id="confirmWarn">샘플 미리보기 · 다음 확인 장면을 앞당겨 보여주는 중이야. 실제 시트를 읽거나 토큰이 나가지는 않아.</p>
   <p class="confirm-note" id="modalPending"></p>
   <div class="confirm-facts">
-    <p><span>오늘 남은 추가 확인</span><b id="modalQuota">3/3회</b></p>
-    <p><span>확인 후 다시 요청까지</span><b>60분</b></p>
+    <p><span id="modalQuotaLabel">오늘 남은 미리보기</span><b id="modalQuota">3/3회</b></p>
+    <p><span id="modalCooldownLabel">미리보기 후 다시 보기까지</span><b>60분</b></p>
   </div>
-  <p class="confirm-sample" id="modalSampleNote">샘플 미리보기라 실제로 시트를 읽거나 토큰이 나가지는 않아.</p>
+  <p class="confirm-sample" id="modalSampleNote">샘플 기준 횟수 1회를 써서 다음 확인 장면을 지금 미리 보여줘.</p>
   <div class="modal-acts">
     <button type="button" class="btn secondary big" id="confirmCancel" data-autofocus>취소</button>
-    <button type="button" class="btn primary big" id="confirmOk">피클에게 확인 요청</button>
+    <button type="button" class="btn primary big" id="confirmOk">다음 확인 장면 보기 (샘플)</button>
     <a class="btn primary big" id="confirmOkReal" href="prompt:시트 협업 결정함을 지금 한 번 확인해 줘. 시트를 다시 읽고 오늘 결정할 것과 막힌 일을 정리해서 알려 줘." hidden>피클에게 확인 요청</a>
   </div>
 </div>
@@ -795,13 +832,17 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
   <section class="set-block">
     <details class="adv" id="advDetails">
       <summary>고급 · 하루 4·6회 예약</summary>
-      <p class="set-desc">기본은 하루 2회야. 확인 횟수를 늘리는 만큼 에이전트가 시트를 더 자주 읽어서 토큰이 더 나가. 바쁜 날에만 켜는 걸 추천해.</p>
+      <p class="set-desc">기본은 하루 2회야. 여기서 4·6회를 골라도 실제 예약은 바뀌지 않고, 변경 요청 지시문을 피클 채팅에 보내야 바뀌어. 확인 횟수를 늘리는 만큼 에이전트가 시트를 더 자주 읽어서 토큰이 더 나가. 바쁜 날에만 쓰는 걸 추천해.</p>
       <div class="seg" id="freqGroup" role="radiogroup" aria-label="하루 확인 횟수">
         <button type="button" role="radio" aria-checked="true" data-freq="2">하루 2회 (기본)</button>
         <button type="button" role="radio" aria-checked="false" data-freq="4">하루 4회</button>
         <button type="button" role="radio" aria-checked="false" data-freq="6">하루 6회</button>
       </div>
-      <p class="freq-warn" id="freqWarn" hidden></p>
+      <div class="freq-req" id="freqRequest" hidden>
+        <p class="freq-warn" id="freqWarn"></p>
+        <p class="prompt-box" id="freqPromptText"></p>
+        <button type="button" class="btn secondary big" id="freqCopyBtn" data-copy="freqPromptText" data-toast="복사했어. 피클 채팅에 붙여 넣어 변경을 요청해 줘.">변경 요청 지시문 복사</button>
+      </div>
     </details>
   </section>
 
@@ -834,9 +875,12 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
 
   var ITEMS = ['d01','d02','b01'];
   var NEXT_PROMPT = '시트 협업 결정함에서 승인한 건을 시트에 반영하고, 다음 확인 때 담당·검수자·기록 시각·원본 링크가 담긴 교차 영수증으로 보여 줘.';
+  var D02_POSTPONE = '오래된 파일 폴더 정리';
+  var SHEET_PLACEHOLDER = '[내 시트 이름/주소]';
+  var PARTNER_NAMES = {muse:'뮤즈', gemini:'제미나이', bird:'버드', other:'기타 무료 AI'};
   var PARTNER_NOTES = {
     muse: '뮤즈는 시트에 직접 기록하는 파트너야. 같은 구글 계정이면 권한 설정이 거의 필요 없어.',
-    gemini: '제미나이가 시트를 읽고 쓸 수 있는지 먼저 확인해 줘. 안 되면 기타 무료 AI처럼 수동 전달로 기록돼.',
+    gemini: '제미나이는 시트 기록 가능 여부를 먼저 확인해야 해. 시트에 못 쓰면 수동 전달로 기록해.',
     bird: '버드는 시트 대신 독스에 기록해 (독스 별도 경로). 영수증에도 독스 경로로 표시돼.',
     other: '시트를 직접 읽고 쓰지 못하는 AI는 결과를 붙여 넣는 수동 전달로 기록돼. 영수증에도 수동 전달로 표시돼.'
   };
@@ -855,6 +899,7 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
     partner: ls.get('s7_partner') || '',
     preset: ls.get('s7_preset') || '',
     google: ls.get('s7_google') || '',
+    sheetRef: ls.get('s7_sheet_ref') || '',
     chkPartner: ls.get('s7_chk_partner') === '1',
     chkPickle: ls.get('s7_chk_pickle') === '1'
   };
@@ -982,20 +1027,34 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
     var bar = $('#sampleBar');
     bar.classList.toggle('real', real);
     $('#samplePill').textContent = real ? '실제 전달 모드' : '샘플 체험 · 0토큰';
+    var previewed = !real && state.check && state.check.n > 0;
     $('#sampleText').textContent = real
-      ? '버튼을 누르면 피클 채팅으로 넘어가 (prompt 전달). 시트 기록은 피클이 확인할 때 반영돼.'
-      : '로컬 미리보기야. 실제 시트나 피클 채팅으로는 아무것도 보내지 않아.';
+      ? '버튼을 누르면 피클 채팅으로 넘어가. 피클 채팅으로 기록을 요청해.'
+      : (previewed ? '샘플 미리보기 · 다음 확인 장면을 앞당겨 보여주는 중이야. 실제 시트는 읽지 않았어.' : '로컬 미리보기야. 실제 시트나 피클 채팅으로는 아무것도 보내지 않아.');
   }
 
   /* ---------- summary ---------- */
   function renderSummary(){
     var pill = $('#reservePill');
+    var real = state.mode === 'real';
     pill.classList.toggle('ok', state.reserve);
     pill.classList.toggle('warn', !state.reserve);
     pill.setAttribute('aria-pressed', String(state.reserve));
-    $('#reservePillText').textContent = state.reserve ? '예약됨 07:00 · 10:00' : '예약 미등록 · 수동 확인만 가능';
-    var last = (state.check && state.check.last) ? hhmm(new Date(state.check.last)) : '07:03';
-    $('#lastCheck').textContent = last;
+    pill.disabled = real;
+    pill.title = real ? '예약 상태는 Step 3 예약 등록 확인 체크로만 바뀌어' : '미리보기 전환 · 실제 등록 아님';
+    if(state.reserve){
+      $('#reservePillText').textContent = real ? '예약됨 07:00 · 10:00' : '예약됨 07:00 · 10:00 (샘플 미리보기)';
+    } else {
+      $('#reservePillText').textContent = '예약 미등록 · 수동 확인만 가능';
+    }
+    $('#pillHint').hidden = real;
+    var last = (state.check && state.check.last) ? hhmm(new Date(state.check.last)) : '';
+    var meta = $('#summaryMeta');
+    if(real){
+      meta.innerHTML = '마지막 확인 <b>' + (last || '없음') + '</b> · 다음 확인 <b>' + (state.reserve ? '07:00 · 10:00' : '미등록') + '</b>';
+    } else {
+      meta.innerHTML = '샘플 기준 <b>' + (last || '07:03') + '</b> · 다음 확인 <b>10:00</b>';
+    }
   }
 
   /* ---------- decision items ---------- */
@@ -1012,8 +1071,8 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
     var badge = card.querySelector('[data-role="state"]');
     var real = state.mode === 'real';
 
-    if(st === 'sent'){ badge.className = 'badge sent'; badge.textContent = '전달됨 · 기록 확인 대기'; }
-    else if(st === 'confirmed'){ badge.className = 'badge done'; badge.textContent = '기록 확인됨'; }
+    if(st === 'sent'){ badge.className = 'badge sent'; badge.textContent = real ? '전달됨 · 기록 확인 대기' : '샘플 전달됨'; }
+    else if(st === 'confirmed'){ badge.className = 'badge done'; badge.textContent = real ? '기록 확인됨' : '샘플 · 다음 확인 장면'; }
     else { badge.className = 'badge neutral'; badge.textContent = '결정 전'; }
     card.dataset.state = st;
     card.classList.toggle('is-locked', st !== 'none');
@@ -1061,14 +1120,21 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
       var nm = notice.querySelector('.notice-meta');
       var idTxt = card.dataset.id;
       var what = actWord(it.act) + (it.choice ? ' ' + it.choice : '');
+      if(key === 'd02' && it.act === 'approve') what = '승인 · 미루기 후보: ' + D02_POSTPONE;
       if(st === 'sent'){
-        nt.textContent = '피클 채팅으로 전달했어. 시트 기록은 다음 확인 때 반영돼.';
+        nt.textContent = real
+          ? '피클 채팅으로 기록을 요청했어. 결과는 다음 확인 때 반영돼.'
+          : '샘플 미리보기야. 피클에게 전달된 장면이야. 실제 시트나 피클 채팅으로는 아무것도 보내지 않아.';
         nm.textContent = real
-          ? [idTxt, what, '피클 채팅으로 전달됨'].join(' · ')
+          ? [idTxt, what, '피클 채팅으로 기록 요청됨'].join(' · ')
           : [idTxt, what, '샘플 미리보기 · 실제 시트에는 쓰지 않아'].join(' · ');
       } else {
-        nt.textContent = '기록 확인됨 · 시트에 반영된 걸 확인했어.';
-        nm.textContent = [idTxt, what, (it.at || '') + ' 확인', '샘플 미리보기 · 실제 시트에는 쓰지 않아'].join(' · ');
+        nt.textContent = real
+          ? '기록 확인됨 · 시트에 반영된 걸 확인했어.'
+          : '샘플 미리보기 · 다음 확인 장면을 앞당겨 보여주는 중이야. 실제 시트를 읽거나 쓰지 않았어.';
+        nm.textContent = real
+          ? [idTxt, what, (it.at || '') + ' 확인'].join(' · ')
+          : [idTxt, what, (it.at || '') + ' 샘플 장면', '실제 시트에는 쓰지 않아'].join(' · ');
       }
     }
   }
@@ -1109,19 +1175,24 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
   function renderCheck(){
     var btn = $('#checkNowBtn'), sub = $('#checkNowSub');
     var cl = cooldownLeft(), rem = remainingToday();
+    var real = state.mode === 'real';
     if(cl > 0){
       var mins = Math.max(1, Math.ceil(cl / 60000));
       btn.disabled = true;
       btn.textContent = '다음 확인까지 ' + mins + '분';
-      sub.textContent = '한 번 확인하면 60분 동안 다시 못 눌러 · 오늘 추가 확인 ' + rem + '/3회 남음';
+      sub.textContent = real
+        ? '한 번 확인하면 60분 동안 다시 못 눌러 · 오늘 추가 확인 ' + rem + '/3회 남음'
+        : '샘플 미리보기야 · 실제 시트는 읽지 않아 · 한 번 보면 60분 동안 다시 못 눌러 · 오늘 미리보기 ' + rem + '/3회 남음';
     } else if(rem <= 0){
       btn.disabled = true;
-      btn.textContent = '오늘 추가 확인을 다 썼어';
-      sub.textContent = '추가 확인은 하루 3회까지야. 다음 확인 10:00에 다시 만나.';
+      btn.textContent = real ? '오늘 추가 확인을 다 썼어' : '오늘 미리보기를 다 썼어';
+      sub.textContent = (real ? '추가 확인은 하루 3회까지야.' : '미리보기는 하루 3회까지야. 실제 확인은 예약 시각에 해.') + ' 다음 확인 10:00에 다시 만나.';
     } else {
       btn.disabled = false;
-      btn.textContent = '피클에게 지금 확인 요청';
-      sub.textContent = '오늘 추가 확인 ' + rem + '/3회 남음 · 한 번 하면 60분 동안 다시 못 눌러';
+      btn.textContent = real ? '피클에게 지금 확인 요청' : '지금 확인 장면 미리보기 (샘플)';
+      sub.textContent = real
+        ? '오늘 추가 확인 ' + rem + '/3회 남음 · 한 번 하면 60분 동안 다시 못 눌러'
+        : '샘플 미리보기 · 실제 시트는 읽지 않아 · 오늘 미리보기 ' + rem + '/3회 남음 · 한 번 보면 60분 동안 다시 못 눌러';
     }
   }
 
@@ -1131,15 +1202,24 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
       toast('지금 확인해도 새로 바뀌는 건 없어. 다음 확인은 10:00이야.');
       return;
     }
+    var real = state.mode === 'real';
     var sent = ITEMS.filter(function(k){ return state.items[k].state === 'sent'; }).length;
     var untouched = ITEMS.filter(function(k){ return state.items[k].state === 'none'; }).length;
     var note;
-    if(sent > 0 && untouched > 0) note = '전달해 둔 ' + sent + '건이 기록 확인됨으로 바뀌는지 같이 보고, 아직 결정 전인 ' + untouched + '개도 새 상태로 정리해 와.';
+    if(!real){
+      if(sent > 0) note = '전달해 둔 ' + sent + '건이 다음 확인 장면에서 확인된 모습으로 바뀌는 걸 앞당겨 보여 줄게.' + (untouched > 0 ? ' 아직 결정 전인 ' + untouched + '개는 그대로 보여져.' : '');
+      else note = '아직 결정 전인 ' + untouched + '개는 그대로 보여져. 샘플 장면이라 실제로 바뀌는 건 없어.';
+    } else if(sent > 0 && untouched > 0) note = '전달해 둔 ' + sent + '건이 기록 확인됨으로 바뀌는지 같이 보고, 아직 결정 전인 ' + untouched + '개도 새 상태로 정리해 와.';
     else if(sent > 0) note = '전달해 둔 ' + sent + '건이 기록 확인됨으로 바뀌었는지 이번 확인에서 같이 봐.';
     else note = '아직 결정 전인 ' + untouched + '개와 막힌 일을 새 상태로 정리해 와.';
     $('#modalPending').textContent = note;
     $('#modalQuota').textContent = remainingToday() + '/3회';
-    var real = state.mode === 'real';
+    $('#modalQuotaLabel').textContent = real ? '오늘 남은 추가 확인' : '오늘 남은 미리보기';
+    $('#modalCooldownLabel').textContent = real ? '확인 후 다시 요청까지' : '미리보기 후 다시 보기까지';
+    $('#confirmTitle').textContent = real ? '지금 확인 요청할까?' : '샘플 미리보기 · 다음 확인 장면을 앞당겨 보여줄까?';
+    $('#confirmWarn').textContent = real
+      ? '지금 확인하면 선택한 에이전트들이 시트를 한 번씩 다시 읽어요. 토큰이 추가로 나갑니다.'
+      : '샘플 미리보기 · 다음 확인 장면을 앞당겨 보여주는 중이야. 실제 시트를 읽거나 토큰이 나가지는 않아.';
     $('#modalSampleNote').hidden = real;
     $('#confirmOk').hidden = real;
     $('#confirmOkReal').hidden = !real;
@@ -1158,7 +1238,9 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
         var it = state.items[k];
         if(it.state === 'sent'){ it.state = 'confirmed'; it.at = hhmm(now); saveItem(k); advanced++; }
       });
-      toast(advanced ? ('확인 완료 · 전달한 ' + advanced + '건이 기록 확인됨으로 바뀌었어 (샘플)') : '확인 완료 · 최신 영수증을 다시 읽었어 (샘플)');
+      toast(advanced
+        ? ('샘플 미리보기 · 다음 확인 장면을 앞당겨 보여주는 중 · 전달한 ' + advanced + '건이 다음 확인 장면으로 바뀌었어')
+        : '샘플 미리보기 · 다음 확인 장면을 앞당겨 보여주는 중 · 최신 영수증 장면을 다시 보여줬어');
     } else {
       toast('피클 채팅으로 확인 요청을 보냈어. 결과는 다음 확인 때 반영돼.');
     }
@@ -1169,8 +1251,9 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
   function renderRing(){
     var t = $('#ringToggle');
     t.setAttribute('aria-checked', String(state.ring));
-    $('#ringToggleLabel').textContent = state.ring ? '토큰 링 ON (시험 통과 시)' : '토큰 링 OFF (기본)';
+    $('#ringToggleLabel').textContent = state.ring ? '토큰 링 ON (샘플 예시)' : '토큰 링 OFF (기본)';
     $('#ringCards').hidden = !state.ring;
+    $('#ringPartnerName').textContent = PARTNER_NAMES[state.partner] || '파트너 AI';
   }
 
   /* ---------- team ---------- */
@@ -1179,16 +1262,32 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
     el.classList.toggle('is-done', !!done);
     el.querySelector('.step-state').textContent = txt;
   }
+  function sheetRefLabel(){
+    var v = String(state.sheetRef || '').trim();
+    return v || SHEET_PLACEHOLDER;
+  }
+  function updatePrompts(){
+    var ref = sheetRefLabel();
+    $('#reservePromptText').textContent = '매일 07:00과 10:00에 시트(' + ref + ')의 협업 결정함을 확인하는 예약을 등록해 줘. 시트를 한 번씩 읽고, 결정할 것과 막힌 일이 있을 때만 짧게 알려 주고, 확인 시각과 교차 영수증도 함께 남겨 줘.';
+    $('#firstRecPromptText').textContent = '첫 기록 시험이야. 시트(' + ref + ')에 \'테스트 작업\' 한 줄을 남기고 작업번호·작업명·담당·상태·기록시각을 적어 줘.';
+    $('#firstRecPickleText').textContent = '첫 기록 시험이야. 시트(' + ref + ')의 \'테스트 작업\' 줄을 검수하고 검수자·검수 시각·상태를 채워 줘.';
+    var has = !!String(state.sheetRef || '').trim();
+    $('#sheetRefNote').textContent = has
+      ? '이 기기에만 저장되고, 복사한 지시문에 포함돼. 비밀번호·API 키 같은 민감한 값은 넣지 마.'
+      : '이 기기에만 저장되고, 복사한 지시문에 포함돼. 비워 두면 Step 3·4 지시문 복사가 막혀. 비밀번호·API 키 같은 민감한 값은 넣지 마.';
+  }
   function renderTeam(){
     var done1 = ITEMS.some(function(k){ return state.items[k].state !== 'none'; });
-    var done2 = !!(state.partner && state.preset);
+    var hasSheet = !!String(state.sheetRef || '').trim();
+    var picks2 = (state.partner ? 1 : 0) + (state.preset ? 1 : 0) + (state.google ? 1 : 0) + (hasSheet ? 1 : 0);
+    var done2 = picks2 === 4;
     var done3 = state.reserve;
     var done4 = state.chkPartner && state.chkPickle;
     var done = [done1, done2, done3, done4].filter(Boolean).length;
     $('#teamProgress').innerHTML = '4단계 중 <b>' + done + '</b>단계 완료';
     var chk = (state.chkPartner ? 1 : 0) + (state.chkPickle ? 1 : 0);
     setStepState('step1', done1, done1 ? '완료' : '대기');
-    setStepState('step2', done2, done2 ? '완료' : '대기');
+    setStepState('step2', done2, done2 ? '완료' : (picks2 + '/4'));
     setStepState('step3', done3, done3 ? '완료' : '대기');
     setStepState('step4', done4, done4 ? '완료' : (chk + '/2'));
     $('#step1Desc').textContent = done1
@@ -1212,8 +1311,10 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
     $('#chkPartner').setAttribute('aria-checked', String(state.chkPartner));
     $('#chkPickle').setAttribute('aria-checked', String(state.chkPickle));
     var pr = $('#firstRecProgress');
-    if(chk === 2){ pr.textContent = '2/2 · 첫 기록 완료 — 2개 AI가 기록을 남겼어.'; pr.classList.add('done'); }
-    else { pr.textContent = chk + '/2 기록됨'; pr.classList.remove('done'); }
+    if(chk === 2){ pr.textContent = '2/2 내 확인 체크 완료 · 실제 기록은 다음 확인 때 검증'; pr.classList.add('done'); }
+    else { pr.textContent = '내 확인 체크 ' + chk + '/2 · 실제 기록은 다음 확인 때 검증'; pr.classList.remove('done'); }
+    updatePrompts();
+    renderRing();
   }
 
   /* ---------- settings ---------- */
@@ -1223,15 +1324,15 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
     sw.setAttribute('aria-checked', String(sample));
     $('#sampleModeDesc').textContent = sample
       ? '켜짐 · 버튼을 눌러도 이 화면 안에서만 바뀌어. 실제 시트에는 쓰지 않아.'
-      : '꺼짐 · 버튼이 피클 채팅으로 넘어가 (prompt 전달). 실제 시트에 기록돼.';
+      : '꺼짐 · 버튼을 누르면 피클 채팅으로 넘어가. 피클 채팅으로 기록을 요청해.';
     $$('#freqGroup [data-freq]').forEach(function(b){ b.setAttribute('aria-checked', String(b.dataset.freq === state.freq)); });
     var fw = $('#freqWarn');
     if(state.freq === '4' || state.freq === '6'){
-      var exp = new Date(state.freqExp);
-      fw.hidden = false;
-      fw.textContent = '하루 ' + state.freq + '회 예약은 7일 뒤 자동 만료돼 (만료 ' + (exp.getMonth() + 1) + '/' + exp.getDate() + ' ' + hhmm(exp) + '). 확인을 늘린 만큼 에이전트가 시트를 더 자주 읽어서 토큰이 더 나가.';
+      $('#freqRequest').hidden = false;
+      fw.textContent = '하루 ' + state.freq + '회를 골라도 실제 예약은 바뀌지 않아. 아래 변경 요청 지시문을 복사해 피클 채팅에 붙여 넣어 줘. 하루 ' + state.freq + '회 예약은 복사한 날이 아니라 피클이 실제로 예약을 바꾼 날부터 7일 뒤 자동 만료돼. 확인을 늘린 만큼 에이전트가 시트를 더 자주 읽어서 토큰이 더 나가.';
+      $('#freqPromptText').textContent = '시트 협업 결정함 확인 예약을 하루 ' + state.freq + '회로 바꿔 줘. 만료는 복사한 날이 아니라 피클이 실제로 예약을 바꾼 날부터 7일 뒤야. 7일 뒤 하루 2회로 되돌리고, 변경 결과를 영수증으로 남겨줘.';
     } else {
-      fw.hidden = true; fw.textContent = '';
+      $('#freqRequest').hidden = true; fw.textContent = ''; $('#freqPromptText').textContent = '';
     }
   }
 
@@ -1294,10 +1395,11 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
   });
 
   $('#reservePill').addEventListener('click', function(){
+    if(state.mode === 'real') return;
     state.reserve = !state.reserve;
     ls.set('s7_reserve', state.reserve ? 'on' : 'off');
     renderSummary(); renderTeam();
-    toast(state.reserve ? '미리보기: 예약됨 07:00 · 10:00' : '미리보기: 예약 미등록 · 수동 확인만 가능');
+    toast(state.reserve ? '미리보기 전환 · 실제 등록 아님 (샘플 예약됨 표시)' : '미리보기 전환 · 실제 등록 아님 (샘플 미등록 표시)');
   });
 
   // decision options
@@ -1355,6 +1457,12 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
     btn.addEventListener('click', function(){
       var el = document.getElementById(btn.dataset.copy);
       if(!el) return;
+      if(btn.dataset.requiresSheet && !String(state.sheetRef || '').trim()){
+        var f = $('#sheetRef');
+        if(f){ try{ f.scrollIntoView({block:'center'}); f.focus({preventScroll:true}); }catch(e){} }
+        toast('먼저 시트 이름 또는 주소를 넣어 줘. 비어 있으면 지시문에 [내 시트 이름/주소]가 그대로 들어가.');
+        return;
+      }
       var text = el.textContent.replace(/\s+/g, ' ').trim();
       copyText(text).then(function(ok){
         if(ok){ toast(btn.dataset.toast || '복사했어.'); flashCopied(btn); }
@@ -1379,6 +1487,11 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
   });
   $$('#googleGroup .choice').forEach(function(b){
     b.addEventListener('click', function(){ state.google = b.dataset.google; ls.set('s7_google', state.google); renderTeam(); });
+  });
+  $('#sheetRef').addEventListener('input', function(){
+    state.sheetRef = this.value;
+    ls.set('s7_sheet_ref', state.sheetRef);
+    renderTeam();
   });
   $('#goSampleBtn').addEventListener('click', function(){ setTab('sheet'); });
 
@@ -1414,11 +1527,11 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
       ls.set('s7_freq', state.freq);
       ls.set('s7_freq_exp', state.freqExp ? String(state.freqExp) : null);
       renderSettings();
-      if(f !== '2') toast('하루 ' + f + '회 예약으로 바꿨어. 7일 뒤 자동 만료돼.');
+      if(f !== '2') toast('하루 ' + f + '회 선택됨 · 실제 예약은 그대로야. 변경 요청 지시문을 복사해 요청해 줘.');
     });
   });
   $('#resetSampleBtn').addEventListener('click', function(){
-    ['s7_d01','s7_d02','s7_b01','s7_check','s7_reserve','s7_ring','s7_partner','s7_preset','s7_google','s7_chk_partner','s7_chk_pickle','s7_freq','s7_freq_exp','s7_mode'].forEach(function(k){ ls.del(k); });
+    ['s7_d01','s7_d02','s7_b01','s7_check','s7_reserve','s7_ring','s7_partner','s7_preset','s7_google','s7_sheet_ref','s7_chk_partner','s7_chk_pickle','s7_freq','s7_freq_exp','s7_mode'].forEach(function(k){ ls.del(k); });
     ss.del('s7_tab');
     location.reload();
   });
@@ -1439,6 +1552,7 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
   loadCheck();
   loadFreq();
   ITEMS.forEach(function(k){ state.items[k] = parseItem(ls.get('s7_' + k)); });
+  $('#sheetRef').value = state.sheetRef || '';
   initTheme();
   renderAll();
 })();
