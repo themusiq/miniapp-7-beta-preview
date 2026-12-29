@@ -184,12 +184,7 @@ ul,ol{list-style:none;padding:0}
 .gauge[data-level="1"] i.on{background:var(--g1)}
 .gauge[data-level="2"] i.on{background:var(--g2)}
 .gauge[data-level="3"] i.on{background:var(--g3)}
-.gauge-labels{display:flex;margin-top:4px;font-size:11.5px;font-weight:600;color:var(--mute);line-height:1.4}
-.gauge-labels span{flex:1;text-align:center}
-.gauge-labels span:first-child{text-align:left}
-.gauge-labels span:last-child{text-align:right}
-.gauge-labels span[data-on="1"]{color:var(--ink);font-weight:800}
-.modes{display:flex;flex-direction:column;gap:7px;margin-top:9px}
+.modes{display:flex;flex-direction:column;gap:7px;margin-top:12px}
 .mode{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;min-height:48px;padding:7px 12px 8px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;text-align:left;transition:border-color .12s,background .12s}
 .mode-l{display:flex;align-items:center;gap:6px}
 .mode-l b{font-size:14px;font-weight:800;letter-spacing:-.01em;color:var(--ink);line-height:1.35}
@@ -201,6 +196,8 @@ ul,ol{list-style:none;padding:0}
 .mode[aria-pressed="true"]{border-color:var(--mc);background:var(--mbg)}
 .mode[aria-pressed="true"] .mode-l b{color:var(--mi)}
 .caution{margin:8px 0 10px;font-size:12.5px;font-weight:700;line-height:1.45;color:var(--amber-d);letter-spacing:-.01em}
+.time-link{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:2px;color:var(--ac);font-size:13px;font-weight:700;letter-spacing:-.01em;line-height:1.4;text-decoration:underline;text-underline-offset:3px;text-align:center}
+.time-link:active{opacity:.65}
 .linkrows{display:flex;flex-direction:column}
 .linkrow{display:flex;align-items:center;width:100%;min-height:48px;padding:0 2px;border:0;border-top:1px solid var(--line);background:transparent;color:var(--ink);font-size:14.5px;font-weight:700;letter-spacing:-.01em;text-decoration:none;text-align:left}
 .linkrow:last-child{border-bottom:1px solid var(--line)}
@@ -373,7 +370,6 @@ ul,ol{list-style:none;padding:0}
 <div class="gauge" id="modeGauge" data-level="1" role="img" aria-label="토큰 사용량 1단계, 3단계 중 여유">
 <i class="on"></i><i></i><i></i>
 </div>
-<div class="gauge-labels" aria-hidden="true"><span data-freq="2" data-on="1">여유</span><span data-freq="4" data-on="0">자주</span><span data-freq="6" data-on="0">집중</span></div>
 <div class="modes" role="group" aria-label="점검 모드">
 <button type="button" class="mode" data-freq="2" aria-pressed="true">
 <span class="mode-l"><b>여유</b><span class="mode-n">하루 2회</span></span>
@@ -390,6 +386,7 @@ ul,ol{list-style:none;padding:0}
 </div>
 <p class="caution">단계가 올라갈수록 토큰 사용량이 늘어요</p>
 <a class="btn line" id="applyModeLink" href="prompt:시트 협업 키트 점검 모드를 '여유'로 바꿔 줘. 하루 2회(07:00·15:00)로 확인해 줘.">이 모드로 바꿔 달라고 하기</a>
+<a class="time-link" id="customTimeLink" href="prompt:시트 협업 키트 자동 확인 시간을 내가 원하는 시간으로 직접 바꾸고 싶어. 원하는 시간을 알려 줄게.">직접 시간 지정하기 →</a>
 </section>
 <section class="sec" aria-labelledby="connTitle">
 <h3 id="connTitle">연결 관리</h3>
@@ -773,7 +770,6 @@ g.setAttribute('data-level', String(m.level));
 $$('i', g).forEach(function(seg, i){ seg.className = i < m.level ? 'on' : ''; });
 g.setAttribute('aria-label', '토큰 사용량 ' + m.level + '단계, 3단계 중 ' + m.name);
 $('#modeNow').textContent = m.name + ' · 하루 ' + f + '회';
-$$('.gauge-labels span').forEach(function(s){ s.setAttribute('data-on', s.getAttribute('data-freq') === f ? '1' : '0'); });
 $('#applyModeLink').setAttribute('href', 'prompt:' + applyPrompt(f));
 }
 function syncSettings(){
