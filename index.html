@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FAF8F4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">
-<title>시트 협업 키트</title>
+<title>AI 서칭 협업툴</title>
 <link rel="icon" href="data:,">
 <style>
 :root{
@@ -79,8 +79,13 @@ ul,ol{list-style:none;padding:0}
 .bat{flex:0 0 auto;font-size:12px;font-weight:600;color:var(--mute);white-space:nowrap}
 .bline{margin-top:2px;font-size:14px;font-weight:400;line-height:1.5;letter-spacing:-.005em;color:var(--ink);overflow-wrap:anywhere}
 
-.hubwrap{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0}
+.hubwrap{display:flex;flex-direction:column;align-items:center;min-width:0}
 .hub{position:relative;width:100%;max-width:338px;aspect-ratio:350/264}
+.hubwrap[data-compact="1"] .hub{max-width:280px}
+.hubwrap[data-compact="1"] .hnode{padding:3px 8px;border-radius:12px}
+.hubwrap[data-compact="1"] .hn-top b{font-size:13.5px}
+.hubwrap[data-compact="1"] .hn-sub,.hubwrap[data-compact="1"] .hn-top .st{font-size:11px}
+.hubwrap[data-compact="1"] .hpath .ln{stroke-width:1.5}
 .hsvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .hpath .ln{fill:none;stroke:var(--line2);stroke-width:1.6;stroke-dasharray:3 5;stroke-linecap:round}
 .hpath .hd{fill:var(--line2)}
@@ -103,7 +108,6 @@ ul,ol{list-style:none;padding:0}
 #node-gemini{left:52.571%;top:0;width:46.857%;height:21.212%}
 #node-hub{left:24.857%;top:39.394%;width:50.286%;height:21.212%}
 #node-pickle{left:24.857%;top:78.788%;width:50.286%;height:21.212%}
-.hleg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;font-size:12px;font-weight:600;color:var(--mute);line-height:1.4}
 
 .recover{display:flex;align-items:center;gap:10px;background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:16px;padding:8px 9px 8px 14px}
 .recover-txt{flex:1;min-width:0;font-size:12.5px;line-height:1.4;font-weight:700;color:var(--amber-d);letter-spacing:-.01em}
@@ -118,9 +122,18 @@ ul,ol{list-style:none;padding:0}
 
 .flow-top h1{font-size:17px;font-weight:700}
 .btn.once{min-height:56px;font-size:16.5px;border-radius:16px}
-.honest{margin:10px 0 10px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:9px 12px;font-size:13px;font-weight:700;line-height:1.45;color:var(--sub);text-align:center;letter-spacing:-.01em}
-.flow-done{font-size:13.5px;font-weight:700;color:var(--ac);margin:0 2px 10px;line-height:1.45}
-.alt{font-size:12.5px;font-weight:800;color:var(--mute);letter-spacing:.01em;line-height:1.4;padding:0 2px 6px}
+.first1{margin:8px 0 0;background:var(--ac-soft);border-radius:14px;padding:10px 12px;font-size:13.5px;font-weight:700;line-height:1.45;color:var(--ink);text-align:center;letter-spacing:-.01em}
+.first1 b{font-weight:800;color:var(--ac-d)}
+.honest{margin:8px 0 8px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:9px 12px;font-size:13px;font-weight:700;line-height:1.45;color:var(--sub);text-align:center;letter-spacing:-.01em}
+.flow-done{font-size:13.5px;font-weight:700;color:var(--ac);margin:0 2px 8px;line-height:1.45}
+.manual{margin-top:2px;border-top:1px solid var(--line)}
+.manual summary{display:flex;align-items:center;justify-content:center;gap:5px;min-height:48px;list-style:none;cursor:pointer;color:var(--sub);font-size:13.5px;font-weight:700;letter-spacing:-.01em;border-radius:12px}
+.manual summary::-webkit-details-marker{display:none}
+.manual summary::marker{content:""}
+.manual summary:active{background:var(--soft)}
+.mchev{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.manual[open] .mchev{transform:rotate(180deg)}
+.manual[open] summary{margin-bottom:8px}
 .steps{display:flex;flex-direction:column;gap:7px}
 .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px 11px}
 .step-head{display:flex;align-items:center;gap:8px}
@@ -186,18 +199,18 @@ ul,ol{list-style:none;padding:0}
 .gauge[data-level="3"] i.on{background:var(--g3)}
 .modes{display:flex;flex-direction:column;gap:7px;margin-top:12px}
 .mode{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;min-height:48px;padding:7px 12px 8px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;text-align:left;transition:border-color .12s,background .12s}
-.mode-l{display:flex;align-items:center;gap:6px}
+.mode-l{display:flex;align-items:center;gap:6px;width:100%}
 .mode-l b{font-size:14px;font-weight:800;letter-spacing:-.01em;color:var(--ink);line-height:1.35}
 .mode-n{font-size:12px;font-weight:700;color:var(--sub);line-height:1.35}
 .mode-t{font-size:12px;font-weight:600;color:var(--mute);line-height:1.4}
+.tok{margin-left:auto;flex:0 0 auto;font-size:12px;font-weight:700;letter-spacing:-.01em;line-height:1.35;color:var(--sub);white-space:nowrap}
 .mode[data-freq="2"]{--mc:var(--g1);--mbg:var(--g1-bg);--mi:var(--g1-ink)}
 .mode[data-freq="4"]{--mc:var(--g2);--mbg:var(--g2-bg);--mi:var(--g2-ink)}
 .mode[data-freq="6"]{--mc:var(--g3);--mbg:var(--g3-bg);--mi:var(--g3-ink)}
 .mode[aria-pressed="true"]{border-color:var(--mc);background:var(--mbg)}
 .mode[aria-pressed="true"] .mode-l b{color:var(--mi)}
+.mode[aria-pressed="true"] .tok{color:var(--mi)}
 .caution{margin:8px 0 10px;font-size:12.5px;font-weight:700;line-height:1.45;color:var(--amber-d);letter-spacing:-.01em}
-.time-link{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:2px;color:var(--ac);font-size:13px;font-weight:700;letter-spacing:-.01em;line-height:1.4;text-decoration:underline;text-underline-offset:3px;text-align:center}
-.time-link:active{opacity:.65}
 .linkrows{display:flex;flex-direction:column}
 .linkrow{display:flex;align-items:center;width:100%;min-height:48px;padding:0 2px;border:0;border-top:1px solid var(--line);background:transparent;color:var(--ink);font-size:14.5px;font-weight:700;letter-spacing:-.01em;text-decoration:none;text-align:left}
 .linkrow:last-child{border-bottom:1px solid var(--line)}
@@ -228,7 +241,7 @@ ul,ol{list-style:none;padding:0}
 <div class="wrap">
 <div id="viewHome">
 <header class="top">
-<h1>시트 협업 키트</h1>
+<h1>AI 서칭 협업툴</h1>
 <button type="button" class="set-pill" id="settingsBtn" aria-haspopup="dialog" aria-controls="settingsScrim">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
 <span>설정</span>
@@ -238,8 +251,8 @@ ul,ol{list-style:none;padding:0}
 <main class="home-main">
 <section class="board" id="board" aria-label="시트에 쌓이는 줄">
 <div class="board-head">
-<p class="board-t" id="boardTitle">12월 연말 커피·상품권 이벤트</p>
-<span class="board-tag" id="boardTag" data-real="0">예시</span>
+<p class="board-t" id="boardTitle">예시 · 12월 커피 이벤트 조사</p>
+<span class="board-tag" id="boardTag" data-real="0" hidden>예시</span>
 </div>
 <ol class="brows">
 <li class="brow" id="brow-muse">
@@ -252,11 +265,11 @@ ul,ol{list-style:none;padding:0}
 </li>
 <li class="brow" id="brow-pickle">
 <p class="brow-top"><i class="adot" data-ai="pickle" aria-hidden="true"></i><b class="bname">피클</b><span class="bsep" aria-hidden="true">·</span><span class="brole">교차검수 · 실행</span><span class="bright"><span class="xchip" id="xchip">크로스체크</span><time class="bat">07:05</time></span></p>
-<p class="bline">중복·로그인 필수 제외, 바로 응모 2건 정리</p>
+<p class="bline">중복·로그인 필수 제외, 비교표 2건 정리</p>
 </li>
 </ol>
 </section>
-<section class="hubwrap" id="hubwrap" aria-label="연결 구조">
+<section class="hubwrap" id="hubwrap" data-compact="1" aria-label="연결 구조">
 <div class="hub" id="hub">
 <svg class="hsvg" viewBox="0 0 350 264" preserveAspectRatio="none" aria-hidden="true">
 <g class="hpath" data-link="muse" data-on="0">
@@ -295,7 +308,6 @@ ul,ol{list-style:none;padding:0}
 <p class="hn-sub">교차검수 · 실행</p>
 </div>
 </div>
-<p class="hleg"><span>요청 ↓</span><span>수집 ↑</span><span>대조 ↔ 기록</span></p>
 </section>
 <div class="recover" id="recover" role="status" hidden>
 <p class="recover-txt"><b id="recoverLead"></b><span id="recoverGuide"></span></p>
@@ -314,18 +326,20 @@ ul,ol{list-style:none;padding:0}
 </button>
 <h1>시트 연결</h1>
 </header>
-<a class="btn primary once" id="oneTapLink" href="prompt:시트 협업 키트용 구글 시트를 새로 만들어 주고, 그 주소가 들어간 뮤즈용·제미나이용 단독 복붙 프롬프트 2개를 마크다운 코드블록으로 각각 따로 줘. 둘 다 완료 뜨면 내가 알려 줄 테니 연결 확인까지 끝내 줘.">한 번에 세팅 시작하기</a>
+<a class="btn primary once" id="oneTapLink" href="prompt:AI 서칭 협업툴용 구글 시트를 새로 만들어 주고, 주소가 들어간 뮤즈용·제미나이용 단독 복붙 프롬프트 2개를 마크다운 코드블록으로 각각 따로 줘. 둘 다 완료 뜨면 내가 알려 줄 테니 연결 확인까지 끝내 줘.">한 번에 세팅 시작하기</a>
 <p class="hint">탭하면 피클에게 보내는 창이 열려요</p>
+<p class="first1" id="firstOne"><b>뮤즈 먼저 연결해도 바로 동작해요</b><br>· 제미나이는 나중에 추가</p>
 <p class="honest" id="honest">외부 AI는 직접 복붙 1회씩 필요해요 · 이후엔 자동 확인</p>
 <p class="flow-done" id="flowDone" hidden>세 파트너 모두 연결됐어요. 첫 화면에서 지금 확인을 눌러 보세요.</p>
-<p class="alt" id="altLabel">직접 단계별로 할 때</p>
+<details class="manual" id="manualSteps">
+<summary><span id="altLabel">직접 단계별로 보기</span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
 <ol class="steps">
 <li class="step">
 <div class="step-head"><span class="step-n" aria-hidden="true">1</span><h2>시트 만들기</h2></div>
 <p class="step-desc">피클이 구글 시트를 새로 만들어요.</p>
-<a class="btn line" id="createSheetLink" href="prompt:시트 협업 키트용 구글 시트를 새로 만들어 줘. 이름은 시트 협업 키트, 첫 탭은 작업, 1행 열 제목은 담당 | 구분 | 내용 | 링크 | 기록 시각 순서로 넣어 줘. 만든 시트 주소를 알려 줘.">피클에게 시트 만들어 달라고 하기</a>
+<a class="btn line" id="createSheetLink" href="prompt:AI 서칭 협업툴용 구글 시트를 새로 만들어 줘. 이름은 AI 서칭 협업툴, 첫 탭은 작업, 1행 열 제목은 담당 | 구분 | 내용 | 링크 | 기록 시각 순서로 넣어 줘. 만든 시트 주소를 알려 줘.">피클에게 시트 만들어 달라고 하기</a>
 <label class="field-l" for="sheetRef">만든 시트 이름 또는 주소</label>
-<input class="field" id="sheetRef" type="text" autocomplete="off" placeholder="예: 시트 협업 키트" value="">
+<input class="field" id="sheetRef" type="text" autocomplete="off" placeholder="예: AI 서칭 협업툴" value="">
 <p class="note-amber">다른 구글 계정이면 편집자 공유 필수</p>
 </li>
 <li class="step">
@@ -346,10 +360,11 @@ ul,ol{list-style:none;padding:0}
 <p class="step-desc">피클이 시트를 읽고 연결을 확인해요.</p>
 <div class="prow" data-partner="pickle">
 <div class="pinfo"><b>피클</b><span class="pstate" data-role="pstate" data-state="none"><i class="sdot" aria-hidden="true"></i><span data-role="ptext">미연결</span></span></div>
-<a class="btn line" id="confirmLink" href="prompt:시트 협업 키트의 구글 시트를 열어 뮤즈·제미나이 연결 테스트 줄을 확인하고, 적힌 파트너만 연결됨(live_snapshot)으로 갱신해 줘. 시트 주소는 live_sheet_ref에 있어.">피클에게 연결 확인 시키기</a>
+<a class="btn line" id="confirmLink" href="prompt:AI 서칭 협업툴의 구글 시트를 열어 뮤즈·제미나이 연결 테스트 줄을 확인하고, 적힌 파트너만 연결됨(live_snapshot)으로 갱신해 줘. 시트 주소는 live_sheet_ref에 있어.">피클에게 연결 확인 시키기</a>
 </div>
 </li>
 </ol>
+</details>
 <button type="button" class="btn plain" id="flowHome">첫 화면으로</button>
 </div>
 </div>
@@ -372,28 +387,28 @@ ul,ol{list-style:none;padding:0}
 </div>
 <div class="modes" role="group" aria-label="점검 모드">
 <button type="button" class="mode" data-freq="2" aria-pressed="true">
-<span class="mode-l"><b>여유</b><span class="mode-n">하루 2회</span></span>
+<span class="mode-l"><b>여유</b><span class="mode-n">하루 2회</span><span class="tok">토큰 부담 적음</span></span>
 <span class="mode-t">07:00 · 15:00</span>
 </button>
 <button type="button" class="mode" data-freq="4" aria-pressed="false">
-<span class="mode-l"><b>자주</b><span class="mode-n">하루 4회</span></span>
+<span class="mode-l"><b>자주</b><span class="mode-n">하루 4회</span><span class="tok">토큰 부담 보통</span></span>
 <span class="mode-t">07:00 · 10:00 · 15:00 · 19:00</span>
 </button>
 <button type="button" class="mode" data-freq="6" aria-pressed="false">
-<span class="mode-l"><b>집중</b><span class="mode-n">하루 6회</span></span>
+<span class="mode-l"><b>집중</b><span class="mode-n">하루 6회</span><span class="tok">토큰 부담 높음</span></span>
 <span class="mode-t">07:00 · 09:00 · 11:00 · 13:00 · 15:00 · 17:00</span>
 </button>
 </div>
 <p class="caution">단계가 올라갈수록 토큰 사용량이 늘어요</p>
-<a class="btn line" id="applyModeLink" href="prompt:시트 협업 키트 점검 모드를 '여유'로 바꿔 줘. 하루 2회(07:00·15:00)로 확인해 줘.">이 모드로 바꿔 달라고 하기</a>
-<a class="time-link" id="customTimeLink" href="prompt:시트 협업 키트 자동 확인 시간을 내가 원하는 시간으로 직접 바꾸고 싶어. 원하는 시간을 알려 줄게.">직접 시간 지정하기 →</a>
+<a class="btn line" id="applyModeLink" href="prompt:AI 서칭 협업툴 점검 모드를 '여유'로 바꿔 줘. 하루 2회(07:00·15:00)로 확인해 줘.">이 모드로 바꿔 달라고 하기</a>
 </section>
 <section class="sec" aria-labelledby="connTitle">
 <h3 id="connTitle">연결 관리</h3>
-<p class="cap">시트를 다시 읽게 하거나, 연결을 처음부터 다시 세팅해요.</p>
+<p class="cap">시트를 다시 읽게 하거나, 연결과 확인 시간을 다시 세팅해요.</p>
 <div class="linkrows">
-<a class="linkrow" id="settingsCheck" href="prompt:시트 협업 키트의 연결된 구글 시트를 열어 뮤즈·제미나이 상태를 확인하고 live_snapshot을 갱신해 줘."><span>지금 연결 확인</span><svg class="lchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+<a class="linkrow" id="settingsCheck" href="prompt:AI 서칭 협업툴의 연결된 구글 시트를 열어 뮤즈·제미나이 상태를 확인하고 live_snapshot을 갱신해 줘."><span>지금 연결 확인</span><svg class="lchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
 <button type="button" class="linkrow" id="settingsReconnect"><span>연결 다시 세팅</span><svg class="lchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+<a class="linkrow" id="customTimeLink" href="prompt:AI 서칭 협업툴 자동 확인 시간을 내가 원하는 시간으로 직접 바꾸고 싶어. 원하는 시간을 알려 줄게."><span>직접 시간 지정하기</span><svg class="lchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
 </div>
 </section>
 <section class="sec sec-reset">
@@ -417,7 +432,7 @@ ul,ol{list-style:none;padding:0}
 </button>
 </div>
 <p class="sheet-lead" id="checkLead"></p>
-<a class="btn primary" id="checkPrompt" href="prompt:시트 협업 키트에서 지금 확인을 눌렀어. 시트를 한 번 읽어서 파트너별 마지막 기록 시각과 줄 수를 확인해 줘. 못 읽으면 이유도 알려 줘.">피클에게 지금 확인 보내기</a>
+<a class="btn primary" id="checkPrompt" href="prompt:AI 서칭 협업툴에서 지금 확인을 눌렀어. 시트를 한 번 읽어서 파트너별 마지막 기록 시각과 줄 수를 확인해 줘. 못 읽으면 이유도 알려 줘.">피클에게 지금 확인 보내기</a>
 <button type="button" class="btn line" id="checkFlow" hidden>2단계 테스트 줄 다시 보내기</button>
 </div>
 </div>
@@ -444,11 +459,11 @@ var ROLE = { muse: '스레드 · 인스타', gemini: '구글 · 유튜브', pick
 var STL = { none: '미연결', pending: '확인 대기', connected: '연결됨', blocked: '막힘' };
 var ORDER = ['muse', 'gemini', 'pickle'];
 var STALL_MS = 24 * 3600 * 1000;
-var EX_TOPIC = '12월 연말 커피·상품권 이벤트';
+var EX_TOPIC = '예시 · 12월 커피 이벤트 조사';
 var EX = {
 muse: { line: '스레드에 올라온 신규 커피 이벤트 4건 발견', at: '07:03' },
 gemini: { line: '유튜브 댓글 마감일·정답 조건 원문 확인', at: '07:04' },
-pickle: { line: '중복·로그인 필수 제외, 바로 응모 2건 정리', at: '07:05' }
+pickle: { line: '중복·로그인 필수 제외, 비교표 2건 정리', at: '07:05' }
 };
 var COPY_BASE = { muse: '뮤즈에 보낼 말 복사', gemini: '제미나이에 보낼 말 복사' };
 var COPY_RETRY = { muse: '뮤즈에 보낼 말 다시 복사', gemini: '제미나이에 보낼 말 다시 복사' };
@@ -460,7 +475,7 @@ var scrimOpen = null, lastFocus = null;
 function getFreq(){ var v = LS.get('live_freq'); return TIMES[v] ? v : '2'; }
 function applyPrompt(f){
 var m = MODES[f];
-return '시트 협업 키트 점검 모드를 \'' + m.name + '\'' + m.jo + ' 바꿔 줘. 하루 ' + f + '회(' + TIMES[f].join('·') + ')로 확인해 줘.';
+return 'AI 서칭 협업툴 점검 모드를 \'' + m.name + '\'' + m.jo + ' 바꿔 줘. 하루 ' + f + '회(' + TIMES[f].join('·') + ')로 확인해 줘.';
 }
 function parseSnap(){
 var raw = LS.get('live_snapshot');
@@ -596,6 +611,7 @@ var sn = parseSnap();
 var real = realBoard(sn);
 var tag = $('#boardTag');
 tag.textContent = real ? '실측' : '예시';
+tag.hidden = !real;
 tag.setAttribute('data-real', real ? '1' : '0');
 $('#boardTitle').textContent = real ? '내 시트 최근 기록' : EX_TOPIC;
 $('#xchip').hidden = real;
@@ -627,14 +643,17 @@ at.textContent = lastMs > 0 ? fmtSheetAt(lastMs) : '—';
 });
 }
 function renderHub(){
+var lit = false;
 ORDER.forEach(function(k){
 var st = partnerState(k);
+if (st === 'connected') lit = true;
 var n = $('#node-' + k);
 n.setAttribute('data-state', st);
 n.querySelector('.st').textContent = STL[st];
 var on = st === 'connected' ? '1' : ((st === 'pending' || st === 'blocked') ? 'warn' : '0');
 $$('#hub .hpath[data-link="' + k + '"]').forEach(function(g){ g.setAttribute('data-on', on); });
 });
+$('#hubwrap').setAttribute('data-compact', lit ? '0' : '1');
 }
 function setPstate(el, st){
 el.setAttribute('data-state', st);
@@ -670,7 +689,6 @@ $('#scheduleNote').textContent = m.name + ' 모드 · 하루 ' + f + '회 (' + T
 function refRaw(){ return (LS.get('live_sheet_ref') || ''); }
 function refText(){ var v = refRaw().trim(); return v || PLACEHOLDER; }
 function testPrompt(ai){ var who = ai === 'muse' ? '뮤즈' : '제미나이'; return who + ', "연결 테스트" 한 줄을 이 시트에 적어 줘. 시트: ' + refText() + ' (담당: ' + who + ').'; }
-function confirmPrompt(){ return '시트(' + refText() + ')를 열어 뮤즈와 제미나이의 "연결 테스트" 줄이 실제로 적혔는지 읽고, 적힌 파트너만 "연결됨"으로 바꿔 줘. 결과는 시트 협업 키트의 live_snapshot에 넣어 줘. 형식: {"checkedAt": 지금 시각 ms, "partners": {"muse": {"state": "connected", "lastWriteAt": ms, "lines": 줄 수}, "gemini": {"state": "connected", "lastWriteAt": ms, "lines": 줄 수}}, "lastRow": {"who": 담당, "kind": 구분, "text": 내용, "link": 링크, "at": 기록 시각 ms}}'; }
 function copyLabel(kind, st){
 if (st === 'blocked' && COPY_RETRY[kind]) return COPY_RETRY[kind];
 return COPY_BASE[kind];
@@ -798,13 +816,15 @@ setView('home');
 renderAll();
 toast('초기화했어요');
 }
-function setView(v){
+function setView(v, openManual){
 view = v;
 $('#viewHome').hidden = v !== 'home';
 $('#viewFlow').hidden = v !== 'flow';
+if (v === 'flow') $('#manualSteps').open = !!openManual;
 window.scrollTo(0, 0);
 if (v === 'flow') renderFlow(); else renderHome();
 }
+$('#manualSteps').addEventListener('toggle', function(){ $('#altLabel').textContent = this.open ? '직접 단계별로 접기' : '직접 단계별로 보기'; });
 function renderAll(){ renderHome(); renderFlow(); }
 $('#settingsBtn').addEventListener('click', openSettings);
 $('#backBtn').addEventListener('click', function(){ setView('home'); });
@@ -846,7 +866,7 @@ $('#recoverBtn').addEventListener('click', function(){
 if (typeof navigator !== 'undefined' && navigator.onLine === false) { toast('인터넷이 연결되면 다시 확인할 수 있어요.'); return; }
 openCheck();
 });
-$('#checkFlow').addEventListener('click', function(){ closeScrim(); setView('flow'); });
+$('#checkFlow').addEventListener('click', function(){ closeScrim(); setView('flow', true); });
 window.addEventListener('offline', function(){ renderAll(); });
 window.addEventListener('online', function(){ renderAll(); });
 document.addEventListener('visibilitychange', function(){ if (!document.hidden) renderAll(); });
